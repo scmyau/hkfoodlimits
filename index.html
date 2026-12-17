@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK Food Limits: free search tools for Hong Kong food legislation | 香港食物規例搜尋工具</title>
+<meta name="description" content="Free, unofficial search tools for Hong Kong food legislation: preservative limits (Cap. 132BD), pesticide residue limits (Cap. 132CM) and nutrient content claim conditions (Cap. 132W). English and Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa8b2);--red:light-dark(#c40f09,#ff6b5e);--slate:light-dark(#2e6f8e,#7fb8d3);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#d4dde2,#2a3a44)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4","Noto Serif TC","PMingLiU",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--slate)}
+.top{border-top:6px solid var(--red);padding-top:28px;padding-bottom:28px}
+.top h1{font-size:clamp(34px,5vw,54px)}
+.top h1 span{display:block;font-size:.55em;color:var(--mute);margin-top:8px}
+.lede{margin:16px 0 0;max-width:68ch;font-size:17px}
+.lede+.lede{color:var(--mute);font-size:15px;margin-top:6px}
+.tools{background:var(--panel);padding-top:32px;padding-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--ink);border-radius:4px;padding:20px 22px 22px;text-decoration:none;color:inherit;transition:border-color .15s}
+.card:hover,.card:focus-visible{border-top-color:var(--red)}
+.card:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.cap{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--red);text-transform:uppercase}
+.card h2{font-size:24px;margin-top:8px}
+.card h2 span{display:block;font-size:.7em;color:var(--mute);margin-top:4px}
+.card p{margin:12px 0 0;font-size:15px}
+.card p.zh{color:var(--mute);margin-top:4px}
+.card .meta{margin-top:auto;padding-top:16px;font-size:13px;color:var(--mute)}
+.go{display:block;margin-top:8px;font-weight:600;color:var(--slate)}
+.notes{padding-top:30px;padding-bottom:40px}
+.notes h2{font-size:22px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px}
+.notes p{margin:0 0 10px;font-size:15px;max-width:62ch}
+.notes p.zh{color:var(--mute)}
+footer{border-top:1px solid var(--rule);padding-top:16px;padding-bottom:28px;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <h1>Hong Kong food limits<span>香港食物規例搜尋工具</span></h1>
+  <p class="lede">Free search tools for the limits and conditions in Hong Kong food legislation. Find a figure in seconds instead of paging through the schedules.</p>
+  <p class="lede">免費搜尋香港食物規例中的限量及條件，毋須逐頁翻閱附表。</p>
+</div></header>
+
+<main>
+<section class="band tools" aria-label="Tools 工具"><div class="wrap grid">
+
+  <a class="card" href="preservatives.html">
+    <span class="cap">Cap. 132BD · Schedule 1</span>
+    <h2>Preservatives and antioxidants<span>防腐劑及抗氧化劑</span></h2>
+    <p>Maximum permitted levels by INS number, additive name or food.</p>
+    <p class="zh">按國際編碼系統（INS）編號、添加劑名稱或食物搜尋最高准許含量。</p>
+    <div class="meta">Built 4 December 2026<span class="go">Open tool 開啟 &rarr;</span></div>
+  </a>
+
+  <a class="card" href="pesticides.html">
+    <span class="cap">Cap. 132CM · Schedules 1 and 2</span>
+    <h2>Pesticide residues<span>除害劑殘餘</span></h2>
+    <p>Maximum residue limits by pesticide or food. A food is linked to the groups it belongs to, so "Fruiting vegetables, other than Cucurbits" covers aubergine.</p>
+    <p class="zh">按除害劑或食物搜尋最高殘餘限量，並會連結食物所屬類別。</p>
+    <div class="meta">Text last updated 10 March 2022 · Built 4 December 2026<span class="go">Open tool 開啟 &rarr;</span></div>
+  </a>
+
+  <a class="card" href="nutrient-claims.html">
+    <span class="cap">Cap. 132W · Schedule 8</span>
+    <h2>Nutrient content claims<span>營養素含量聲稱</span></h2>
+    <p>Conditions for "low", "free", "source" and "high" claims, for solid and liquid food.</p>
+    <p class="zh">「低」、「不含」、「來源」及「高」聲稱的條件，分固體及液體食物。</p>
+    <div class="meta">Text last updated 17 September 2026 · Built 5 December 2026<span class="go">Open tool 開啟 &rarr;</span></div>
+  </a>
+
+</div></section>
+
+<section class="band notes"><div class="wrap">
+  <h2>Before you rely on a result 使用須知</h2>
+  <div class="cols">
+    <div>
+      <p>These tools are unofficial and are not legal advice. They are not produced or endorsed by the HKSAR Government. The law is what appears on <a href="https://www.elegislation.gov.hk" rel="noopener">Hong Kong e-Legislation</a>, so check the current text before making a decision.</p>
+      <p>Each tool shows the date of the legal text it was built from. Amendments made after that date are not included.</p>
+    </div>
+    <div>
+      <p class="zh">本網站工具並非官方資料，亦不構成法律意見，與香港特別行政區政府無關。法例以<a href="https://www.elegislation.gov.hk" rel="noopener">電子版香港法例</a>所載為準，作出決定前請核對現行文本。</p>
+      <p class="zh">每個工具均註明所依據法例文本的日期，其後的修訂並未包括在內。</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  Free to use. No fees, no advertising. Legislation text from Hong Kong e-Legislation, used for non-commercial purposes.<br>
+  免費使用，不收費、不設廣告。法例文本取自電子版香港法例，僅作非商業用途。
+</div></footer>
+
+</body>
+</html>
