@@ -15,14 +15,36 @@ import urllib.request
 OUT = pathlib.Path(__file__).resolve().parents[2] / 'stocks' / 'data.js'
 PREFIX = 'window.STOCKS='
 KEEP = 2500          # trading days kept per fund
+KEEP_CRYPTO = 3650   # crypto trades every day, so ten years is more days
 # The funds, and the days without a new price before it counts as a fault: long
 # enough for each market's longest holiday (Lunar New Year in Taiwan).
-# To add a fund, add it here and to GROUPS, NAMES and SHORT in stocks/index.html.
+# To add a fund, add it here (or to CRYPTO) and to GROUPS, NAMES and SHORT in stocks/index.html.
 MAX_AGE = {'SPY': 6, 'QQQ': 6, 'DIA': 6, 'IWM': 6, '2800.HK': 9, '0050.TW': 14, 'EWJ': 6,
            'ISF.L': 7, 'VGK': 6, 'GLD': 6, 'SLV': 6, 'USO': 6, 'TLT': 6}
-# A bigger one-day move than this is treated as bad data. Silver and oil have
-# really moved more than 25% in a day.
-MAX_JUMP = {'SLV': 0.4, 'USO': 0.4}
+CRYPTO = ['BTC-USD', 'ETH-USD', 'BNB-USD', 'SOL-USD', 'XRP-USD', 'ADA-USD', 'DOGE-USD', 'LTC-USD', 'ETC-USD', 'ZEC-USD']
+MAX_AGE.update({t: 4 for t in CRYPTO})
+# A price that changes by more than this many times in a day, up or down, is
+# treated as bad data. Silver, oil and crypto have had very large real moves.
+MAX_JUMP = {'SLV': 1.6, 'USO': 1.6, **{t: 5 for t in CRYPTO}}
+
+
+def load(text):
+    data = json.loads(text[len(PREFIX):].rstrip().rstrip(';'))
+    for v in data['prices'].values():
+        if isinstance(v['dates'], str):  # same dates as another fund
+            v['dates'] = data['prices'][v['dates']]['dates'][-len(v['close']):]
+    return data
+
+
+def dump(data):
+    rows, full = [], []
+    for t, v in data['prices'].items():
+        same = next((x for x in full if data['prices'][x]['dates'][-len(v['close']):] == v['dates']), None)
+        if not same:
+            full.append(t)
+        rows.append(f'{json.dumps(t)}:{json.dumps({"dates": same or v["dates"], "close": v["close"]}, separators=(",", ":"))}')
+    head = json.dumps({k: data[k] for k in ('updated', 'checked', 'failed')})[:-1]
+    return f'{PREFIX}{head},"prices":{{\n' + ',\n'.join(rows) + '\n}};\n'
 
 
 def download(ticker, now):
@@ -42,7 +64,7 @@ def download(ticker, now):
     raise RuntimeError(f'download failed: {last}')
 
 
-def parse(raw, now):
+def parse(raw, now, keep=KEEP):
     res = raw['chart']['result'][0]
     meta = res['meta']
     off = meta['gmtoffset']
@@ -56,21 +78,23 @@ def parse(raw, now):
     # Leave out today's price while that market is still trading.
     if now < meta['currentTradingPeriod']['regular']['end'] + 1200:
         prices.pop(day(now), None)
-    dates = sorted(prices)[-KEEP:]
-    return {'dates': dates, 'close': [round(prices[d], 4) for d in dates]}
+    dates = sorted(prices)[-keep:]
+    return {'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates]}
 
 
 def check(ticker, new, old, now):
     d, c = new['dates'], new['close']
-    if len(d) < KEEP:
-        raise ValueError(f'only {len(d)} days of prices, expected {KEEP}')
+    # Newer coins have a shorter history, but it should never shrink.
+    least = min(len(old['dates']) if old else 1500, KEEP_CRYPTO) if ticker in CRYPTO else KEEP
+    if len(d) < least:
+        raise ValueError(f'only {len(d)} days of prices, expected {least}')
     age = (dt.datetime.fromtimestamp(now, dt.timezone.utc).date() - dt.date.fromisoformat(d[-1])).days
     if age > MAX_AGE[ticker]:
         raise ValueError(f'latest price is {d[-1]}, {age} days old')
-    jump = MAX_JUMP.get(ticker, 0.25)
+    jump = MAX_JUMP.get(ticker, 1.35)
     for i in range(1, len(c)):
-        if abs(c[i] / c[i - 1] - 1) > jump:
-            raise ValueError(f'price jumps more than {jump:.0%} on {d[i]}, possibly an unadjusted split')
+        if max(c[i] / c[i - 1], c[i - 1] / c[i]) > jump:
+            raise ValueError(f'price changes more than {jump} times over on {d[i]}, possibly an unadjusted split')
     if old:
         if d[-1] < old['dates'][-1]:
             raise ValueError(f'latest price {d[-1]} is older than the {old["dates"][-1]} already shown')
@@ -84,11 +108,11 @@ def check(ticker, new, old, now):
 
 def run(fetch=download, now=None, out=OUT):
     now = now or time.time()
-    data = json.loads(out.read_text(encoding='utf-8')[len(PREFIX):].rstrip().rstrip(';'))
+    data = load(out.read_text(encoding='utf-8'))
     failed = {}
     for t in MAX_AGE:
         try:
-            new = parse(fetch(t, now), now)
+            new = parse(fetch(t, now), now, KEEP_CRYPTO if t in CRYPTO else KEEP)
             check(t, new, data['prices'].get(t), now)
             data['prices'][t] = new
             print(f'OK     {t}: up to {new["dates"][-1]}')
@@ -99,9 +123,7 @@ def run(fetch=download, now=None, out=OUT):
     if len(failed) < len(MAX_AGE):
         data['updated'] = stamp
     data['checked'], data['failed'] = stamp, sorted(failed)
-    body = ',\n'.join(f'{json.dumps(t)}:{json.dumps(v, separators=(",", ":"))}' for t, v in data['prices'].items())
-    head = json.dumps({k: data[k] for k in ('updated', 'checked', 'failed')})[:-1]
-    out.write_text(f'{PREFIX}{head},"prices":{{\n{body}\n}}}};\n', encoding='utf-8', newline='\n')
+    out.write_text(dump(data), encoding='utf-8', newline='\n')
     return failed
 
 
