@@ -41,7 +41,14 @@ input{width:84px}label{display:inline-flex;align-items:center;gap:8px;font-size:
 .gap+p{color:var(--mute);font-size:15px;margin-top:4px}
 table{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}
 td{padding:8px 0;border-top:1px solid var(--rule)}td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-canvas{width:100%;height:auto;display:block}.note{color:var(--mute);font-size:13.5px;margin-top:8px}
+.say{font-size:15px;margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:16px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.key b{color:var(--ink);font-weight:600}.key i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px;vertical-align:middle;margin-right:6px}
+.key .day{flex-basis:100%;color:var(--ink);font-weight:600}
+.plot{margin-top:6px;touch-action:pan-y;cursor:crosshair;border-radius:4px}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot text{font:12px var(--sans);fill:var(--mute)}
+.note{color:var(--mute);font-size:13.5px;margin-top:8px}.up{color:#1f7a4d}.down{color:#b23b3b}
 .read{background:var(--panel);padding-block:clamp(32px,4vw,52px)}.read h2{font-size:24px;margin:0 0 10px}.read p{max-width:46em}
 footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 .msg{color:var(--amber)}
@@ -58,9 +65,10 @@ footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 <label>自訂短線 <input id="fast" type="number" min="2" max="1000" value="50"></label>
 <label>長線 <input id="slow" type="number" min="3" max="1500" value="200"></label>
 <select id="type" aria-label="平均類型"><option value="SMA">SMA 簡單平均</option><option value="EMA">EMA 指數平均</option><option value="WMA">WMA 加權平均</option></select>
+<div class="seg" role="group" aria-label="圖表時段"><button data-r="126">半年</button><button data-r="252">1年</button><button data-r="756">3年</button><button data-r="2500">10年</button></div>
 </div></div>
 <div class="cards band"><div class="wrap grid" id="grid"></div></div>
-<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
+<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>睇圖先：橙色線係短線平均，藍色線係長線平均，灰色線係調整後收市價。橙線由下面升穿藍線，就係黃金交叉（▲）；由上面跌穿藍線，就係死亡交叉（▼）。下面細圖係兩條線嘅距離：越近零線，越接近下一次交叉。</p><p style="margin-top:12px">交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
 </main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 <script src="data.js"></script>
@@ -72,6 +80,51 @@ function ma(c,n,type){const o=new Array(c.length).fill(null);
  else if(type==='EMA'){const k=2/(n+1);let e=c[0];for(let i=0;i<c.length;i++){e=i?c[i]*k+e*(1-k):c[0];if(i>=n-1)o[i]=e}}
  else{const den=n*(n+1)/2;for(let i=n-1;i<c.length;i++){let s=0;for(let j=0;j<n;j++)s+=c[i-j]*(n-j);o[i]=s/den}}
  return o}
+// ---- trend charts ----
+const V={},PRICE='#9aabc2',FAST='#c8640a',SLOW='#2b5db0',UP='#1f7a4d',DOWN='#b23b3b';
+let range=0;                                   // 0 = pick a period that suits the chosen averages
+const days=s=>range||(s<=50?252:756);
+const num=v=>v==null?'–':v.toFixed(2),sign=v=>v==null?'–':(v>=0?'+':'')+v.toFixed(2)+'%';
+function say(c,mf,ms,g){
+ const n=c.length-1,a=mf[n],b=ms[n],p=c[n],up=a>b,then=g[n-20];
+ const trend=then==null?'':(then>0)!==(g[n]>0)?'兩條線喺過去20個交易日內剛剛交叉。':'同20個交易日前比，兩線距離'+(Math.abs(g[n])<Math.abs(then)?'收窄緊。':'擴闊緊。');
+ const pos=p>Math.max(a,b)?'高過兩條平均線':p<Math.min(a,b)?'低過兩條平均線':'喺兩條平均線之間';
+ return '短線平均而家喺長線平均'+(up?'之上':'之下')+'，收市價'+pos+'。'+trend;
+}
+function ticks(lo,hi,n){const raw=(hi-lo)/n,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(k=>k*m>=raw)*m,o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-6;v+=st)o.push(+v.toFixed(8));return o}
+function draw(t){
+ const v=V[t],box=document.querySelector(`.plot[data-t="${t}"]`),N=v.close.length,i0=Math.max(0,N-days(v.s)),W=Math.max(240,box.clientWidth),H=220,G0=246,GH=76,R=46,X=i=>(i-i0)/(N-1-i0)*(W-R);
+ const win=a=>a.slice(i0).filter(x=>x!=null),all=[...win(v.close),...win(v.mf),...win(v.ms)];
+ let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+ const Y=p=>H-(p-lo)/(hi-lo)*H,gs=win(v.gaps);
+ let gl=Math.min(0,...gs),gh=Math.max(0,...gs);const gp=(gh-gl)*.08||1;gl-=gp;gh+=gp;
+ const GY=g=>G0+GH-(g-gl)/(gh-gl)*GH;
+ const path=(a,y)=>{let d='',on=0;for(let i=i0;i<N;i++){if(a[i]==null){on=0;continue}d+=(on?'L':'M')+X(i).toFixed(1)+' '+y(a[i]).toFixed(1);on=1}return d};
+ const line=(a,y,c,w)=>`<path d="${path(a,y)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ const grid=(vs,y,fmt)=>vs.map(p=>`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="#e6ebf2"/><text x="${W-R+6}" y="${y(p)+4}">${fmt(p)}</text>`).join('');
+ const cross=[];for(let i=i0+1;i<N;i++)if(v.gaps[i]!=null&&v.gaps[i-1]!=null&&(v.gaps[i]>0)!==(v.gaps[i-1]>0))cross.push(i);
+ const show=cross.length<=30;
+ const marks=show?cross.map(i=>{const u=v.gaps[i]>0,x=X(i),y=Y(v.ms[i]),k=u?1:-1;return `<path d="M${x} ${y-7*k}l6.5 ${12*k}h-13z" fill="${u?UP:DOWN}" stroke="#fff" stroke-width="2" paint-order="stroke"/>`}).join(''):'';
+ const nx=W<420?3:5,xt=[];for(let k=0;k<nx;k++){const i=Math.round(i0+(N-1-i0)*k/(nx-1)),x=X(i);xt.push(`<text x="${x}" y="${G0+GH+18}" text-anchor="${k?k===nx-1?'end':'middle':'start'}">${v.dates[i].slice(0,7)}</text>`)}
+ const first=v.gaps.findIndex(x=>x!=null),a0=Math.max(i0,first),area=path(v.gaps,GY)+`L${X(N-1)} ${GY(0)}L${X(a0)} ${GY(0)}Z`,id=t.replace(/\W/g,''),z=GY(0);
+ const gt=[...new Set([0,...ticks(gl,gh,3)])].filter(g=>g===0||Math.abs(GY(g)-z)>13);
+ box.innerHTML=`<svg width="${W}" height="${G0+GH+24}" viewBox="0 0 ${W} ${G0+GH+24}" aria-hidden="true"><clipPath id="u${id}"><rect x="0" y="${G0}" width="${W}" height="${Math.max(0,z-G0)}"/></clipPath><clipPath id="d${id}"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,G0+GH-z)}"/></clipPath>
+ ${grid(ticks(lo,hi,5),Y,p=>hi-lo<8?p.toFixed(1):Math.round(p))}${line(v.close,Y,PRICE,1.25)}${line(v.ms,Y,SLOW,2.25)}${line(v.mf,Y,FAST,2.25)}${marks}
+ ${grid(gt,GY,g=>+g.toFixed(1)+'%')}
+ ${[['u',UP],['d',DOWN]].map(([k,c])=>`<g clip-path="url(#${k}${id})"><path d="${area}" fill="${c}" opacity=".16"/>${line(v.gaps,GY,c,1.75)}</g>`).join('')}<line x1="0" x2="${W-R}" y1="${z}" y2="${z}" stroke="#8597b0"/>
+ ${xt.join('')}<g class="hair" visibility="hidden"><line y1="0" y2="${G0+GH}" stroke="#56657d" stroke-dasharray="3 3"/><circle r="4.5" fill="${SLOW}" stroke="#fff" stroke-width="2"/><circle r="4.5" fill="${FAST}" stroke="#fff" stroke-width="2"/></g></svg>`;
+ const key=document.querySelector(`[data-k="${t}"]`),hair=box.querySelector('.hair');let at=N-1;
+ const read=(i,on)=>{at=i;
+  key.innerHTML=`<span class="day">${v.dates[i]}${i===N-1?'（最新）':''}</span><span><i style="border-color:${PRICE}"></i>調整後收市價 <b>${num(v.close[i])}</b></span><span><i style="border-color:${FAST}"></i>${v.f}日${v.type} <b>${num(v.mf[i])}</b></span><span><i style="border-color:${SLOW}"></i>${v.s}日${v.type} <b>${num(v.ms[i])}</b></span><span>差距 <b>${sign(v.gaps[i])}</b></span>`;
+  hair.setAttribute('visibility',on?'visible':'hidden');if(!on)return;
+  const x=X(i),[l,c1,c2]=hair.children;l.setAttribute('x1',x);l.setAttribute('x2',x);
+  [[c1,v.ms],[c2,v.mf]].forEach(([c,a])=>{c.setAttribute('visibility',a[i]==null?'hidden':'inherit');if(a[i]!=null){c.setAttribute('cx',x);c.setAttribute('cy',Y(a[i]))}})};
+ read(N-1,false);
+ box.onpointermove=box.onpointerdown=e=>{const x=e.clientX-box.getBoundingClientRect().left;read(Math.min(N-1,Math.max(i0,Math.round(i0+x/(W-R)*(N-1-i0)))),true)};
+ box.onpointerleave=box.onblur=()=>read(N-1,false);
+ box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();read(Math.min(N-1,Math.max(i0,at+d*(e.shiftKey?20:1))),true)}};
+ document.querySelector(`[data-n="${t}"]`).innerHTML=(show?cross.length?'<span class="up">▲</span> 黃金交叉　<span class="down">▼</span> 死亡交叉。':'呢段時間內兩條線冇交叉。':`呢段時間有${cross.length}次交叉，太密所以唔逐個標示；揀短啲時段就會見到。`)+'細圖係兩線差距（%），零線以上為黃金交叉。';
+}
 function render(){
  let f=+document.getElementById('fast').value,s=+document.getElementById('slow').value,type=document.getElementById('type').value;
  if(!(f>=2&&s>f&&s<=1500)){document.getElementById('grid').innerHTML='<p class="msg">請輸入有效日數：短線至少2日，長線要大過短線，最多1500日。</p>';return}
@@ -84,18 +137,22 @@ function render(){
   let since=dates[dates.length-1];for(let i=gaps.length-1;i>0;i--){if(gaps[i]==null||gaps[i-1]==null)break;if((gaps[i]>0)!==(gaps[i-1]>0)){since=dates[i];break}since=dates[i-1]}
   html+=`<section class="card"><h2>${NAMES[t]}</h2><div class="state ${golden?'g':'d'}">${golden?'黃金交叉':'死亡交叉'}</div>
   <div class="gap">${last>=0?'+':''}${last.toFixed(2)}%</div><p>${f}日${type}相對${s}日${type}差距</p>
+  <p class="say">${say(close,mf,ms,gaps)}</p>
+  <div class="key" data-k="${t}"></div>
+  <div class="plot" data-t="${t}" tabindex="0" role="img" aria-label="${NAMES[t]} 收市價、${f}日${type}同${s}日${type}走勢圖。可用左右鍵逐日查看。"></div>
+  <p class="note" data-n="${t}"></p>
   <table><tr><td>調整後收市價</td><td>${close[close.length-1]}</td></tr><tr><td>${f}日${type}</td><td>${mf[mf.length-1].toFixed(2)}</td></tr>
   <tr><td>${s}日${type}</td><td>${ms[ms.length-1].toFixed(2)}</td></tr><tr><td>歷史百分位（近10年）</td><td>${pct}%</td></tr>
-  <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table>
-  <canvas role="img" aria-label="${NAMES[t]} ${f}/${s}日均線差距走勢" data-t="${t}" width="520" height="140"></canvas><p class="note">差距（%）走勢，零線以上為黃金交叉</p></section>`;
-  P[t]._gaps=gaps;}
+  <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
+  V[t]={dates,close,mf,ms,gaps,f,s,type};}
  document.getElementById('grid').innerHTML=html;
- document.querySelectorAll('canvas').forEach(cv=>{const s=P[cv.dataset.t]._gaps.filter(x=>x!=null).slice(-750),x=cv.getContext('2d'),W=cv.width,H=cv.height,mn=Math.min(...s,0),mx=Math.max(...s,0),Y=v=>H-(v-mn)/(mx-mn)*H;
-  x.strokeStyle='#9fb0c6';x.beginPath();x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();
-  x.strokeStyle=s[s.length-1]>0?'#1f7a4d':'#b23b3b';x.lineWidth=2;x.beginPath();s.forEach((v,i)=>{const px=i/(s.length-1)*W;i?x.lineTo(px,Y(v)):x.moveTo(px,Y(v))});x.stroke()});
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
+ for(const t in V)draw(t);
  document.getElementById('foot').textContent='數據來源：Yahoo Finance 調整後收市價（股息再投資），近2500個交易日。每日更新。本頁只供資訊，唔構成投資建議。過往表現唔代表將來回報。';
 }
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[f,s]=b.dataset.p.split(',');document.getElementById('fast').value=f;document.getElementById('slow').value=s;render()});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=+b.dataset.r;render()});
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;for(const t in V)if(document.querySelector(`.plot[data-t="${t}"]`))draw(t)}});
 ['fast','slow','type'].forEach(id=>document.getElementById(id).oninput=render);
 // Warn on the page itself when the daily update has stopped or a fund failed.
 function status(){
