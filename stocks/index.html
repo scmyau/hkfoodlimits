@@ -38,7 +38,7 @@ input{width:84px}label{display:inline-flex;align-items:center;gap:8px;font-size:
 .over a{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
 .over a:hover{border-color:var(--slate);background:var(--panel)}
 .over h3{grid-column:1/-1;font-size:14.5px;color:var(--mute);margin:10px 0 0;letter-spacing:0}.over h3:first-child{margin-top:0}
-.over b{font-weight:600}.over small{font-size:13.5px;color:var(--mute)}.over small.up{color:#1f7a4d}.over small.down{color:#b23b3b}.over a>:nth-child(2n){text-align:right}
+.over b{font-weight:600}.over small{font-size:13.5px;color:var(--mute)}.over small.up{color:#1f7a4d}.over small.down{color:#b23b3b}.over span,.over small.up,.over small.down{text-align:right}.over strong{grid-column:1/-1;font-size:18px;font-weight:600;line-height:1.5}
 .card{scroll-margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px}
 .card{border:1px solid var(--rule);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow)}
@@ -107,6 +107,8 @@ let range=0;                                   // 0 = pick a period that suits t
 const crypto=t=>t.endsWith('-USD');
 const days=s=>range||(s<=50?252:756);
 const span=(t,s)=>crypto(t)?Math.round(days(s)/252*365):days(s);   // crypto trades every calendar day
+// Latest actual price with its currency. London quotes in pence; cheap Hong Kong funds trade in thousandths.
+const money=({price:p,currency:c})=>p==null?'–':c==='GBp'?num(p)+'p':({USD:'US$',HKD:'HK$',TWD:'NT$'}[c]||c+' ')+(c==='HKD'&&p<10?p.toFixed(3):num(p));
 const num=v=>v==null?'–':v.toLocaleString('en-US',{minimumFractionDigits:v<1?4:2,maximumFractionDigits:v<1?4:2}),sign=v=>v==null?'–':(v>=0?'+':'')+v.toFixed(2)+'%';
 function say(c,mf,ms,g,u){
  const n=c.length-1,a=mf[n],b=ms[n],p=c[n],up=a>b,then=g[n-20];
@@ -199,8 +201,8 @@ function render(){
   <tr><td>${s}日${type}</td><td>${num(ms[ms.length-1])}</td></tr><tr><td>歷史百分位（近${Math.round(dates.length/(crypto(t)?365:250))}年）</td><td>${pct}%</td></tr>
   <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
   V[t]={dates,close,mf,ms,gaps,f,s,type};
-  over+=`<a href="#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
- document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">百分比係最新一個交易日嘅升跌，▲ ▼ 係均線交叉狀態。撳一下就會跳去嗰張走勢圖。</p><nav class="over" aria-label="基金一覽">'+over+'</nav>'+html;
+  over+=`<a href="#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
+ document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">價錢係最新實際收市價（未就股息調整；ISF 以便士報價），百分比係當日升跌，▲ ▼ 係均線交叉狀態。撳一下就會跳去嗰張走勢圖。</p><nav class="over" aria-label="基金一覽">'+over+'</nav>'+html;
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));
  for(const t in V)legend(t,V[t].close.length-1-back(t));

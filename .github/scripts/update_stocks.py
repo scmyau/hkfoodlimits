@@ -90,10 +90,11 @@ def parse(raw, now, keep=KEEP):
     if now < meta['currentTradingPeriod']['regular']['end'] + 1200:
         prices.pop(day(now), None)
     dates = sorted(prices)[-keep:]
-    # The latest day's change uses actual prices, as quoted in the news. Adjusted
+    # The latest price and the day's change use actual prices, as quoted in the news. Adjusted
     # prices would add the dividend on the day a fund pays one.
     change = round((actual[dates[-1]] / actual[dates[-2]] - 1) * 100, 2)
-    return {'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change}
+    return {'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change,
+            'price': round(actual[dates[-1]], 4 if actual[dates[-1]] >= 10 else 6), 'currency': meta['currency']}
 
 
 def check(ticker, new, old, now):
