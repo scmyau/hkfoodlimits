@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>均線交叉狀態 | SPY QQQ 2800.HK 0050 黃金交叉死亡交叉</title>
+<meta name="description" content="SPY、QQQ、2800.HK、0050 均線交叉狀態：自選5/10/20/50/100/200日，SMA、EMA、WMA，差距百分比與歷史百分位，每日更新。">
+<link rel="canonical" href="https://tools.simon-yau.com/stocks/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="均線交叉狀態 | SPY QQQ 2800.HK 0050 黃金交叉死亡交叉">
+<meta property="og:description" content="SPY、QQQ、2800.HK、0050 均線交叉狀態：自選5/10/20/50/100/200日，SMA、EMA、WMA，差距百分比與歷史百分位，每日更新。">
+<meta property="og:url" content="https://tools.simon-yau.com/stocks/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px}
+.top{padding-block:clamp(32px,4vw,52px) 26px}.top p{max-width:46em;color:var(--mute)}
+.top .status{display:inline-block;margin-top:16px;font-size:14.5px}
+.top .status.warn{background:var(--warnbg);color:var(--amber);padding:10px 14px;border-radius:6px;font-weight:600}
+.panel{background:var(--panel);border-block:1px solid var(--rule);padding-block:18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);border:1px solid #c6d1df;border-radius:6px}
+button{cursor:pointer;font-variant-numeric:tabular-nums}button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+input{width:84px}label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.cards{padding-block:clamp(24px,3vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow)}
+.card h2{font-size:20px;margin:0 0 10px}
+.state{display:inline-block;padding:3px 10px;border-radius:4px;font-weight:600;font-size:15px}
+.g{background:#e3f2ea;color:#17603c}.d{background:#fbe9e9;color:#962f2f}
+.gap{font-size:42px;line-height:1.1;font-weight:600;letter-spacing:-.03em;margin-top:14px;font-variant-numeric:tabular-nums}
+.gap+p{color:var(--mute);font-size:15px;margin-top:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}
+td{padding:8px 0;border-top:1px solid var(--rule)}td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;display:block}.note{color:var(--mute);font-size:13.5px;margin-top:8px}
+.read{background:var(--panel);padding-block:clamp(32px,4vw,52px)}.read h2{font-size:24px;margin:0 0 10px}.read p{max-width:46em}
+footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
+.msg{color:var(--amber)}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/", "name": "均線交叉狀態", "description": "SPY、QQQ、2800.HK、0050 均線交叉狀態：自選5/10/20/50/100/200日，SMA、EMA、WMA，差距百分比與歷史百分位，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+</head>
+<body>
+<header class="sh"><div class="sh-in"><a class="sh-brand" href="../">Simon Yau <span>Tools</span></a></div></header>
+<main>
+<div class="top band"><div class="wrap"><h1>均線交叉狀態</h1><p>短線平均高於長線平均為「黃金交叉」，低於為「死亡交叉」。自選日數同平均類型，即時重算差距、歷史百分位同狀態開始日期。</p><p id="status" class="status" role="status"></p></div></div>
+<div class="panel band"><div class="wrap controls">
+<div class="seg" role="group" aria-label="均線組合"><button data-p="5,20">5/20</button><button data-p="10,50">10/50</button><button data-p="20,50">20/50</button><button data-p="50,200">50/200</button><button data-p="100,200">100/200</button></div>
+<label>自訂短線 <input id="fast" type="number" min="2" max="1000" value="50"></label>
+<label>長線 <input id="slow" type="number" min="3" max="1500" value="200"></label>
+<select id="type" aria-label="平均類型"><option value="SMA">SMA 簡單平均</option><option value="EMA">EMA 指數平均</option><option value="WMA">WMA 加權平均</option></select>
+</div></div>
+<div class="cards band"><div class="wrap grid" id="grid"></div></div>
+<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
+</main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script src="data.js"></script>
+<script>
+const D=window.STOCKS,P=D&&D.prices;
+const NAMES={'SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）'};
+function ma(c,n,type){const o=new Array(c.length).fill(null);
+ if(type==='SMA'){let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];if(i>=n-1)o[i]=s/n}}
+ else if(type==='EMA'){const k=2/(n+1);let e=c[0];for(let i=0;i<c.length;i++){e=i?c[i]*k+e*(1-k):c[0];if(i>=n-1)o[i]=e}}
+ else{const den=n*(n+1)/2;for(let i=n-1;i<c.length;i++){let s=0;for(let j=0;j<n;j++)s+=c[i-j]*(n-j);o[i]=s/den}}
+ return o}
+function render(){
+ let f=+document.getElementById('fast').value,s=+document.getElementById('slow').value,type=document.getElementById('type').value;
+ if(!(f>=2&&s>f&&s<=1500)){document.getElementById('grid').innerHTML='<p class="msg">請輸入有效日數：短線至少2日，長線要大過短線，最多1500日。</p>';return}
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===f+','+s));
+ let html='';
+ for(const t in P){const{dates,close}=P[t],mf=ma(close,f,type),ms=ma(close,s,type),gaps=[];
+  for(let i=0;i<close.length;i++)gaps.push(mf[i]!=null&&ms[i]!=null?(mf[i]/ms[i]-1)*100:null);
+  const valid=gaps.filter(x=>x!=null),last=valid[valid.length-1],golden=last>0;
+  const pct=(valid.filter(x=>x<last).length/valid.length*100).toFixed(1);
+  let since=dates[dates.length-1];for(let i=gaps.length-1;i>0;i--){if(gaps[i]==null||gaps[i-1]==null)break;if((gaps[i]>0)!==(gaps[i-1]>0)){since=dates[i];break}since=dates[i-1]}
+  html+=`<section class="card"><h2>${NAMES[t]}</h2><div class="state ${golden?'g':'d'}">${golden?'黃金交叉':'死亡交叉'}</div>
+  <div class="gap">${last>=0?'+':''}${last.toFixed(2)}%</div><p>${f}日${type}相對${s}日${type}差距</p>
+  <table><tr><td>調整後收市價</td><td>${close[close.length-1]}</td></tr><tr><td>${f}日${type}</td><td>${mf[mf.length-1].toFixed(2)}</td></tr>
+  <tr><td>${s}日${type}</td><td>${ms[ms.length-1].toFixed(2)}</td></tr><tr><td>歷史百分位（近10年）</td><td>${pct}%</td></tr>
+  <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table>
+  <canvas role="img" aria-label="${NAMES[t]} ${f}/${s}日均線差距走勢" data-t="${t}" width="520" height="140"></canvas><p class="note">差距（%）走勢，零線以上為黃金交叉</p></section>`;
+  P[t]._gaps=gaps;}
+ document.getElementById('grid').innerHTML=html;
+ document.querySelectorAll('canvas').forEach(cv=>{const s=P[cv.dataset.t]._gaps.filter(x=>x!=null).slice(-750),x=cv.getContext('2d'),W=cv.width,H=cv.height,mn=Math.min(...s,0),mx=Math.max(...s,0),Y=v=>H-(v-mn)/(mx-mn)*H;
+  x.strokeStyle='#9fb0c6';x.beginPath();x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();
+  x.strokeStyle=s[s.length-1]>0?'#1f7a4d':'#b23b3b';x.lineWidth=2;x.beginPath();s.forEach((v,i)=>{const px=i/(s.length-1)*W;i?x.lineTo(px,Y(v)):x.moveTo(px,Y(v))});x.stroke()});
+ document.getElementById('foot').textContent='數據來源：Yahoo Finance 調整後收市價（股息再投資），近2500個交易日。每日更新。本頁只供資訊，唔構成投資建議。過往表現唔代表將來回報。';
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[f,s]=b.dataset.p.split(',');document.getElementById('fast').value=f;document.getElementById('slow').value=s;render()});
+['fast','slow','type'].forEach(id=>document.getElementById(id).oninput=render);
+// Warn on the page itself when the daily update has stopped or a fund failed.
+function status(){
+ const el=document.getElementById('status'),hk=t=>new Date(t).toLocaleString('zh-HK',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+ const late=Date.now()-new Date(D.updated)>48*36e5,bad=D.failed.map(t=>NAMES[t]);
+ el.className='status'+(late||bad.length?' warn':'');
+ el.textContent=late?'注意：數據已超過兩日未能更新。最後成功更新：'+hk(D.updated)+'（香港時間）。以下可能唔係最新狀態。'
+  :bad.length?'注意：'+bad.join('、')+'最近一次更新失敗，暫時顯示之前嘅數據。請留意各卡嘅數據日期。'
+  :'最後更新：'+hk(D.updated)+'（香港時間）';
+}
+if(D){status();render()}else{const e=document.getElementById('status');e.className='status warn';e.textContent='未能載入價格數據，請稍後再試。'}
+</script>
+</body>
+</html>

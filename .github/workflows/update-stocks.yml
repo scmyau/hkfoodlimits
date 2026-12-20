@@ -1,0 +1,87 @@
+name: Update stock prices
+
+on:
+  schedule:
+    - cron: '37 22 * * *'   # 06:37 Hong Kong time, after the US, Hong Kong and Taiwan markets close
+  workflow_dispatch:        # adds a "Run workflow" button on the Actions tab
+    inputs:
+      test_warning:
+        description: Send a test warning
+        type: boolean
+        default: false
+  push:                     # run once whenever the updater itself is changed
+    branches: [main]
+    paths: ['.github/workflows/update-stocks.yml', '.github/scripts/update_stocks.py']
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency: update-stocks
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: Stock price update failed
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get prices
+        id: prices
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 .github/scripts/update_stocks.py | tee result.txt
+
+      - name: Save and publish
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add stocks/data.js
+          git commit -m 'Update stock prices'
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+
+      - name: Check the live page has the new data
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "https://tools.simon-yau.com/stocks/data.js?run=$GITHUB_RUN_ID-$i" | cmp -s - stocks/data.js; then
+              echo 'Live page is up to date'; exit 0
+            fi
+            sleep 20
+          done
+          echo 'The new prices did not appear on the live site within 10 minutes' | tee -a result.txt
+          exit 1
+
+      - name: Fail if any fund did not update
+        if: steps.prices.outcome == 'failure'
+        run: exit 1
+
+      - name: Test warning
+        if: inputs.test_warning || contains(github.event.head_commit.message, '[test warning]')
+        run: |
+          echo 'This is only a test of the warning. The prices updated normally.' | tee -a result.txt
+          exit 1
+
+      - name: Open a warning issue
+        if: failure()
+        run: |
+          { echo "@$GITHUB_REPOSITORY_OWNER the daily update of https://tools.simon-yau.com/stocks/ had a problem."
+            echo; echo '```'; cat result.txt 2>/dev/null || echo 'Stopped before any prices were fetched'; echo '```'; echo
+            echo "Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo; echo 'Funds that failed keep their last good prices. This issue closes itself after the next good update.'
+          } > body.md
+          n=$(gh issue list --state open --limit 100 --json number,title --jq '[.[]|select(.title==env.TITLE)][0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md; else gh issue create --title "$TITLE" --body-file body.md; fi
+
+      - name: Close the warning after a good update
+        if: success()
+        run: |
+          for n in $(gh issue list --state open --limit 100 --json number,title --jq '.[]|select(.title==env.TITLE).number'); do
+            gh issue close "$n" --comment 'Updated successfully again.'
+          done
