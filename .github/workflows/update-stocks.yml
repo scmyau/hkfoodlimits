@@ -2,7 +2,7 @@ name: Update stock prices
 
 on:
   schedule:
-    - cron: '37 22 * * *'   # 06:37 Hong Kong time, after the US, Hong Kong and Taiwan markets close
+    - cron: '37 22 * * *'   # 06:37 Hong Kong time, after the US, London, Hong Kong and Taiwan markets close
   workflow_dispatch:        # adds a "Run workflow" button on the Actions tab
     inputs:
       test_warning:
@@ -22,7 +22,7 @@ concurrency: update-stocks
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       GH_TOKEN: ${{ github.token }}
       TITLE: Stock price update failed

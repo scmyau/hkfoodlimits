@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>均線交叉狀態 | SPY QQQ 2800.HK 0050 黃金交叉死亡交叉</title>
-<meta name="description" content="SPY、QQQ、2800.HK、0050 均線交叉狀態：自選5/10/20/50/100/200日，SMA、EMA、WMA，差距百分比與歷史百分位，每日更新。">
+<title>均線交叉狀態 | 美股、港股、黃金、白銀、原油 ETF 黃金交叉死亡交叉</title>
+<meta name="description" content="SPY、QQQ、IWM、2800.HK、0050、富時100、黃金、白銀、原油等13隻 ETF 嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。">
 <link rel="canonical" href="https://tools.simon-yau.com/stocks/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="均線交叉狀態 | SPY QQQ 2800.HK 0050 黃金交叉死亡交叉">
-<meta property="og:description" content="SPY、QQQ、2800.HK、0050 均線交叉狀態：自選5/10/20/50/100/200日，SMA、EMA、WMA，差距百分比與歷史百分位，每日更新。">
+<meta property="og:title" content="均線交叉狀態 | 美股、港股、黃金、白銀、原油 ETF 黃金交叉死亡交叉">
+<meta property="og:description" content="SPY、QQQ、IWM、2800.HK、0050、富時100、黃金、白銀、原油等13隻 ETF 嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。">
 <meta property="og:url" content="https://tools.simon-yau.com/stocks/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#3f5f94">
@@ -32,9 +32,15 @@ button{cursor:pointer;font-variant-numeric:tabular-nums}button:hover{background:
 button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
 input{width:84px}label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
 .cards{padding-block:clamp(24px,3vw,40px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.grp{font-size:24px;margin:clamp(28px,3.5vw,44px) 0 14px}
+.over{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.over a{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.over a:hover{border-color:var(--slate);background:var(--panel)}
+.over b{font-weight:600}.over small{font-size:13.5px;color:var(--mute)}.over small.up{color:#1f7a4d}.over small.down{color:#b23b3b}.over a>:nth-child(2n){text-align:right}
+.card{scroll-margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px}
 .card{border:1px solid var(--rule);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow)}
-.card h2{font-size:20px;margin:0 0 10px}
+.card h3{font-size:20px;margin:0 0 10px}
 .state{display:inline-block;padding:3px 10px;border-radius:4px;font-weight:600;font-size:15px}
 .g{background:#e3f2ea;color:#17603c}.d{background:#fbe9e9;color:#962f2f}
 .gap{font-size:42px;line-height:1.1;font-weight:600;letter-spacing:-.03em;margin-top:14px;font-variant-numeric:tabular-nums}
@@ -54,7 +60,7 @@ footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 .msg{color:var(--amber)}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/", "name": "均線交叉狀態", "description": "SPY、QQQ、2800.HK、0050 均線交叉狀態：自選5/10/20/50/100/200日，SMA、EMA、WMA，差距百分比與歷史百分位，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/", "name": "均線交叉狀態", "description": "SPY、QQQ、IWM、2800.HK、0050、富時100、黃金、白銀、原油等13隻 ETF 嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header class="sh"><div class="sh-in"><a class="sh-brand" href="../">Simon Yau <span>Tools</span></a></div></header>
@@ -67,14 +73,17 @@ footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 <select id="type" aria-label="平均類型"><option value="SMA">SMA 簡單平均</option><option value="EMA">EMA 指數平均</option><option value="WMA">WMA 加權平均</option></select>
 <div class="seg" role="group" aria-label="圖表時段"><button data-r="126">半年</button><button data-r="252">1年</button><button data-r="756">3年</button><button data-r="2500">10年</button></div>
 </div></div>
-<div class="cards band"><div class="wrap grid" id="grid"></div></div>
+<div class="cards band"><div class="wrap" id="grid"></div></div>
 <div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>睇圖先：橙色線係短線平均，藍色線係長線平均，灰色線係調整後收市價。橙線由下面升穿藍線，就係黃金交叉（▲）；由上面跌穿藍線，就係死亡交叉（▼）。下面細圖係兩條線嘅距離：越近零線，越接近下一次交叉。</p><p style="margin-top:12px">交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
 </main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 <script src="data.js"></script>
 <script>
 const D=window.STOCKS,P=D&&D.prices;
-const NAMES={'SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）'};
+// To add a fund, add it here and to MAX_AGE in .github/scripts/update_stocks.py.
+const GROUPS=[['美股',['SPY','QQQ','DIA','IWM']],['亞洲',['2800.HK','0050.TW','EWJ']],['歐洲',['ISF.L','VGK']],['商品',['GLD','SLV','USO']],['債券',['TLT']]];
+const NAMES={'SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','DIA':'DIA（道瓊斯工業平均 ETF）','IWM':'IWM（羅素2000小型股 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）','EWJ':'EWJ（MSCI日本 ETF）','ISF.L':'ISF（富時100 ETF，倫敦上市，以便士計）','VGK':'VGK（富時歐洲 ETF）','GLD':'GLD（黃金 ETF）','SLV':'SLV（白銀 ETF）','USO':'USO（原油基金，追蹤期貨）','TLT':'TLT（美國20年以上國債 ETF）'};
+const SHORT={'SPY':'標普500','QQQ':'納指100','DIA':'道指','IWM':'羅素2000','2800.HK':'恒生指數','0050.TW':'台灣50','EWJ':'日本','ISF.L':'富時100','VGK':'歐洲','GLD':'黃金','SLV':'白銀','USO':'原油','TLT':'美國長債'};
 function ma(c,n,type){const o=new Array(c.length).fill(null);
  if(type==='SMA'){let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];if(i>=n-1)o[i]=s/n}}
  else if(type==='EMA'){const k=2/(n+1);let e=c[0];for(let i=0;i<c.length;i++){e=i?c[i]*k+e*(1-k):c[0];if(i>=n-1)o[i]=e}}
@@ -129,13 +138,13 @@ function render(){
  let f=+document.getElementById('fast').value,s=+document.getElementById('slow').value,type=document.getElementById('type').value;
  if(!(f>=2&&s>f&&s<=1500)){document.getElementById('grid').innerHTML='<p class="msg">請輸入有效日數：短線至少2日，長線要大過短線，最多1500日。</p>';return}
  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===f+','+s));
- let html='';
- for(const t in P){const{dates,close}=P[t],mf=ma(close,f,type),ms=ma(close,s,type),gaps=[];
+ let html='',over='';
+ for(const[group,list]of GROUPS){const have=list.filter(t=>P[t]);if(!have.length)continue;html+=`<h2 class="grp">${group}</h2><div class="grid">`;for(const t of have){const{dates,close}=P[t],mf=ma(close,f,type),ms=ma(close,s,type),gaps=[];
   for(let i=0;i<close.length;i++)gaps.push(mf[i]!=null&&ms[i]!=null?(mf[i]/ms[i]-1)*100:null);
   const valid=gaps.filter(x=>x!=null),last=valid[valid.length-1],golden=last>0;
   const pct=(valid.filter(x=>x<last).length/valid.length*100).toFixed(1);
   let since=dates[dates.length-1];for(let i=gaps.length-1;i>0;i--){if(gaps[i]==null||gaps[i-1]==null)break;if((gaps[i]>0)!==(gaps[i-1]>0)){since=dates[i];break}since=dates[i-1]}
-  html+=`<section class="card"><h2>${NAMES[t]}</h2><div class="state ${golden?'g':'d'}">${golden?'黃金交叉':'死亡交叉'}</div>
+  html+=`<section class="card" id="c-${t}"><h3>${NAMES[t]}</h3><div class="state ${golden?'g':'d'}">${golden?'黃金交叉':'死亡交叉'}</div>
   <div class="gap">${last>=0?'+':''}${last.toFixed(2)}%</div><p>${f}日${type}相對${s}日${type}差距</p>
   <p class="say">${say(close,mf,ms,gaps)}</p>
   <div class="key" data-k="${t}"></div>
@@ -144,8 +153,9 @@ function render(){
   <table><tr><td>調整後收市價</td><td>${close[close.length-1]}</td></tr><tr><td>${f}日${type}</td><td>${mf[mf.length-1].toFixed(2)}</td></tr>
   <tr><td>${s}日${type}</td><td>${ms[ms.length-1].toFixed(2)}</td></tr><tr><td>歷史百分位（近10年）</td><td>${pct}%</td></tr>
   <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
-  V[t]={dates,close,mf,ms,gaps,f,s,type};}
- document.getElementById('grid').innerHTML=html;
+  V[t]={dates,close,mf,ms,gaps,f,s,type};
+  over+=`<a href="#c-${t}"><b>${t.split('.')[0]}</b><span>${sign(last)}</span><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
+ document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><nav class="over" aria-label="基金一覽">'+over+'</nav>'+html;
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  for(const t in V)draw(t);
  document.getElementById('foot').textContent='數據來源：Yahoo Finance 調整後收市價（股息再投資），近2500個交易日。每日更新。本頁只供資訊，唔構成投資建議。過往表現唔代表將來回報。';
