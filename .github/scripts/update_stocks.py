@@ -19,13 +19,15 @@ KEEP_CRYPTO = 3650   # crypto trades every day, so ten years is more days
 # The funds, and the days without a new price before it counts as a fault: long
 # enough for each market's longest holiday (Lunar New Year in Taiwan).
 # To add a fund, add it here (or to CRYPTO) and to GROUPS, NAMES and SHORT in stocks/index.html.
-MAX_AGE = {'SPY': 6, 'QQQ': 6, 'DIA': 6, 'IWM': 6, '2800.HK': 9, '0050.TW': 14, 'EWJ': 6,
-           'ISF.L': 7, 'VGK': 6, 'GLD': 6, 'SLV': 6, 'USO': 6, 'TLT': 6}
+US = ['SPY', 'QQQ', 'DIA', 'IWM', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'FXI', 'MCHI', 'ASHR',
+      'EWJ', 'EWY', 'INDA', 'EWS', 'EWG', 'EWQ', 'VGK', 'EWA', 'EWC', 'EWZ', 'GLD', 'SLV', 'USO', 'TLT']
+MAX_AGE = {**{t: 6 for t in US}, '2800.HK': 9, '3033.HK': 9, '0050.TW': 14, 'ISF.L': 7}
+YOUNG = ['3033.HK']  # less than ten years old
 CRYPTO = ['BTC-USD', 'ETH-USD', 'BNB-USD', 'SOL-USD', 'XRP-USD', 'ADA-USD', 'DOGE-USD', 'LTC-USD', 'ETC-USD', 'ZEC-USD']
 MAX_AGE.update({t: 4 for t in CRYPTO})
 # A price that changes by more than this many times in a day, up or down, is
-# treated as bad data. Silver, oil and crypto have had very large real moves.
-MAX_JUMP = {'SLV': 1.6, 'USO': 1.6, **{t: 5 for t in CRYPTO}}
+# treated as bad data. These have had very large real moves.
+MAX_JUMP = {**{t: 1.6 for t in ('SLV', 'USO', 'EWZ', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA')}, **{t: 5 for t in CRYPTO}}
 
 
 def load(text):
@@ -47,20 +49,28 @@ def dump(data):
     return f'{PREFIX}{head},"prices":{{\n' + ',\n'.join(rows) + '\n}};\n'
 
 
+misses = 0  # downloads failed in a row
+
+
 def download(ticker, now):
+    global misses
+    tries = 4 if misses < 4 else 1  # if Yahoo is down, don't keep waiting for every fund
     q = urllib.parse.urlencode({'period1': int(now) - 12 * 366 * 86400, 'period2': int(now) + 86400, 'interval': '1d'})
     last = None
-    for attempt in range(4):
+    for attempt in range(tries):
         host = 'query1' if attempt % 2 == 0 else 'query2'
         try:
             req = urllib.request.Request(f'https://{host}.finance.yahoo.com/v8/finance/chart/{ticker}?{q}',
                                          headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=15) as r:
-                return json.load(r)
+                raw = json.load(r)
+            misses = 0
+            return raw
         except Exception as e:  # network, rate limit or bad JSON: try again
             last = e
-            if attempt < 3:
+            if attempt < tries - 1:
                 time.sleep(5 * 2 ** attempt)
+    misses += 1
     raise RuntimeError(f'download failed: {last}')
 
 
@@ -84,8 +94,9 @@ def parse(raw, now, keep=KEEP):
 
 def check(ticker, new, old, now):
     d, c = new['dates'], new['close']
-    # Newer coins have a shorter history, but it should never shrink.
-    least = min(len(old['dates']) if old else 1500, KEEP_CRYPTO) if ticker in CRYPTO else KEEP
+    # Newer funds and coins have a shorter history, but it should not shrink.
+    keep = KEEP_CRYPTO if ticker in CRYPTO else KEEP
+    least = min(len(old['dates']), keep) - 5 if old else 1500 if ticker in CRYPTO + YOUNG else KEEP
     if len(d) < least:
         raise ValueError(f'only {len(d)} days of prices, expected {least}')
     age = (dt.datetime.fromtimestamp(now, dt.timezone.utc).date() - dt.date.fromisoformat(d[-1])).days

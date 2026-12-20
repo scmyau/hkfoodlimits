@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>均線交叉狀態 | 美股、港股、黃金、原油、比特幣 黃金交叉死亡交叉</title>
-<meta name="description" content="SPY、QQQ、IWM、2800.HK、0050、黃金、白銀、原油等 ETF，同比特幣、以太幣等加密貨幣嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。">
+<meta name="description" content="SPY、QQQ、IWM、2800.HK、0050、黃金、白銀、原油，美股七巨頭、各國指數 ETF 同加密貨幣嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。">
 <link rel="canonical" href="https://tools.simon-yau.com/stocks/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="均線交叉狀態 | 美股、港股、黃金、原油、比特幣 黃金交叉死亡交叉">
-<meta property="og:description" content="SPY、QQQ、IWM、2800.HK、0050、黃金、白銀、原油等 ETF，同比特幣、以太幣等加密貨幣嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。">
+<meta property="og:description" content="SPY、QQQ、IWM、2800.HK、0050、黃金、白銀、原油，美股七巨頭、各國指數 ETF 同加密貨幣嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。">
 <meta property="og:url" content="https://tools.simon-yau.com/stocks/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#3f5f94">
@@ -37,6 +37,7 @@ input{width:84px}label{display:inline-flex;align-items:center;gap:8px;font-size:
 .over{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .over a{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
 .over a:hover{border-color:var(--slate);background:var(--panel)}
+.over h3{grid-column:1/-1;font-size:14.5px;color:var(--mute);margin:10px 0 0;letter-spacing:0}.over h3:first-child{margin-top:0}
 .over b{font-weight:600}.over small{font-size:13.5px;color:var(--mute)}.over small.up{color:#1f7a4d}.over small.down{color:#b23b3b}.over a>:nth-child(2n){text-align:right}
 .card{scroll-margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px}
@@ -52,8 +53,13 @@ td{padding:8px 0;border-top:1px solid var(--rule)}td:last-child{text-align:right
 .key{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:16px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .key b{color:var(--ink);font-weight:600}.key i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px;vertical-align:middle;margin-right:6px}
 .key .day{flex-basis:100%;color:var(--ink);font-weight:600}
-.plot{margin-top:6px;touch-action:pan-y;cursor:crosshair;border-radius:4px}
-.plot svg{display:block;width:100%;overflow:visible}
+.key{min-height:78px;align-content:flex-start}
+.move{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.move button{min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap;flex:none}.move button:disabled{opacity:.45;cursor:default;background:#fff}
+.move span{margin:0 auto;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+.plot{margin-top:8px;overflow-x:auto;overflow-y:hidden;min-height:370px;cursor:grab;border-radius:4px;scrollbar-width:thin;scrollbar-color:#9fb0c6 var(--panel)}
+.plot.drag{cursor:grabbing;user-select:none}.stick{position:sticky;left:0;width:max-content}
+.plot svg{display:block}.about{min-height:3.4em}
 .plot text{font:12px var(--sans);fill:var(--mute)}
 .note{color:var(--mute);font-size:13.5px;margin-top:8px}.up{color:#1f7a4d}.down{color:#b23b3b}
 .read{background:var(--panel);padding-block:clamp(32px,4vw,52px)}.read h2{font-size:24px;margin:0 0 10px}.read p{max-width:46em}
@@ -61,7 +67,7 @@ footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 .msg{color:var(--amber)}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/", "name": "均線交叉狀態", "description": "SPY、QQQ、IWM、2800.HK、0050、黃金、白銀、原油等 ETF，同比特幣、以太幣等加密貨幣嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/", "name": "均線交叉狀態", "description": "SPY、QQQ、IWM、2800.HK、0050、黃金、白銀、原油，美股七巨頭、各國指數 ETF 同加密貨幣嘅均線交叉狀態同走勢圖：自選日數，SMA、EMA、WMA，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header class="sh"><div class="sh-in"><a class="sh-brand" href="../">Simon Yau <span>Tools</span></a></div></header>
@@ -72,10 +78,12 @@ footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 <label>自訂短線 <input id="fast" type="number" min="2" max="1000" value="50"></label>
 <label>長線 <input id="slow" type="number" min="3" max="1500" value="200"></label>
 <select id="type" aria-label="平均類型"><option value="SMA">SMA 簡單平均</option><option value="EMA">EMA 指數平均</option><option value="WMA">WMA 加權平均</option></select>
-<div class="seg" role="group" aria-label="圖表時段"><button data-r="126">半年</button><button data-r="252">1年</button><button data-r="756">3年</button><button data-r="2500">10年</button></div>
+<div class="seg" role="group" aria-label="圖表時段"><button data-r="126">半年</button><button data-r="252">1年</button><button data-r="756">3年</button><button data-r="1260">5年</button><button data-r="2500">10年</button></div>
+<label>圖表截至 <select id="until"><option value="">最新</option></select></label>
+<button id="log" aria-pressed="false" title="相同高度代表相同升跌幅，方便比較好長時間嘅走勢">對數刻度</button>
 </div></div>
 <div class="cards band"><div class="wrap" id="grid"></div></div>
-<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>睇圖先：橙色線係短線平均，藍色線係長線平均，灰色線係調整後收市價。橙線由下面升穿藍線，就係黃金交叉（▲）；由上面跌穿藍線，就係死亡交叉（▼）。下面細圖係兩條線嘅距離：越近零線，越接近下一次交叉。</p><p style="margin-top:12px">交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
+<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>睇圖先：橙色線係短線平均，藍色線係長線平均，灰色線係調整後收市價。橙線由下面升穿藍線，就係黃金交叉（▲）；由上面跌穿藍線，就係死亡交叉（▼）。下面細圖係兩條線嘅距離：越近零線，越接近下一次交叉。左右掃或者拖動圖表，就可以睇返之前嘅日期，價格刻度會跟住嗰段時間自動調整。圖表上面嘅交叉狀態同差距永遠係最新數據。</p><p style="margin-top:12px">交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
 </main>
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 <script src="data.js"></script>
@@ -84,9 +92,10 @@ const D=window.STOCKS,P=D&&D.prices;
 // Funds that share trading days store them once and point to each other.
 for(const t in P||{})if(typeof P[t].dates==='string')P[t].dates=P[P[t].dates].dates.slice(-P[t].close.length);
 // To add a fund, add it here and to MAX_AGE in .github/scripts/update_stocks.py.
-const GROUPS=[['美股',['SPY','QQQ','DIA','IWM']],['亞洲',['2800.HK','0050.TW','EWJ']],['歐洲',['ISF.L','VGK']],['商品',['GLD','SLV','USO']],['債券',['TLT']],['加密貨幣',['BTC-USD','ETH-USD','BNB-USD','SOL-USD','XRP-USD','ADA-USD','DOGE-USD','LTC-USD','ETC-USD','ZEC-USD']]];
-const NAMES={'SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','DIA':'DIA（道瓊斯工業平均 ETF）','IWM':'IWM（羅素2000小型股 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）','EWJ':'EWJ（MSCI日本 ETF）','ISF.L':'ISF（富時100 ETF，倫敦上市，以便士計）','VGK':'VGK（富時歐洲 ETF）','GLD':'GLD（黃金 ETF）','SLV':'SLV（白銀 ETF）','USO':'USO（原油基金，追蹤期貨）','TLT':'TLT（美國20年以上國債 ETF）','BTC-USD':'BTC（比特幣，美元計）','ETH-USD':'ETH（以太幣，美元計）','BNB-USD':'BNB（幣安幣，美元計）','SOL-USD':'SOL（Solana，美元計）','XRP-USD':'XRP（瑞波幣，美元計）','ADA-USD':'ADA（Cardano，美元計）','DOGE-USD':'DOGE（狗狗幣，美元計）','LTC-USD':'LTC（萊特幣，美元計）','ETC-USD':'ETC（以太經典，美元計）','ZEC-USD':'ZEC（Zcash，美元計）'};
-const SHORT={'SPY':'標普500','QQQ':'納指100','DIA':'道指','IWM':'羅素2000','2800.HK':'恒生指數','0050.TW':'台灣50','EWJ':'日本','ISF.L':'富時100','VGK':'歐洲','GLD':'黃金','SLV':'白銀','USO':'原油','TLT':'美國長債','BTC-USD':'比特幣','ETH-USD':'以太幣','BNB-USD':'幣安幣','SOL-USD':'Solana','XRP-USD':'瑞波幣','ADA-USD':'Cardano','DOGE-USD':'狗狗幣','LTC-USD':'萊特幣','ETC-USD':'以太經典','ZEC-USD':'Zcash'};
+const GROUPS=[['美股指數',['SPY','QQQ','DIA','IWM']],['美股七巨頭',['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA']],['香港及中國',['2800.HK','3033.HK','FXI','MCHI','ASHR']],['亞洲其他地區',['EWJ','EWY','0050.TW','INDA','EWS']],['歐洲',['ISF.L','EWG','EWQ','VGK']],['其他地區',['EWA','EWC','EWZ']],['商品',['GLD','SLV','USO']],['債券',['TLT']],['加密貨幣',['BTC-USD','ETH-USD','BNB-USD','SOL-USD','XRP-USD','ADA-USD','DOGE-USD','LTC-USD','ETC-USD','ZEC-USD']]];
+const NAMES={'AAPL':'AAPL（蘋果）','MSFT':'MSFT（微軟）','GOOGL':'GOOGL（Alphabet，Google 母公司）','AMZN':'AMZN（亞馬遜）','NVDA':'NVDA（英偉達）','META':'META（Meta，Facebook 母公司）','TSLA':'TSLA（特斯拉）','3033.HK':'3033.HK（南方恒生科技 ETF）','FXI':'FXI（富時中國50 ETF）','MCHI':'MCHI（MSCI中國 ETF）','ASHR':'ASHR（滬深300 ETF）','EWY':'EWY（MSCI韓國 ETF）','INDA':'INDA（MSCI印度 ETF）','EWS':'EWS（MSCI新加坡 ETF）','EWG':'EWG（MSCI德國 ETF）','EWQ':'EWQ（MSCI法國 ETF）','EWA':'EWA（MSCI澳洲 ETF）','EWC':'EWC（MSCI加拿大 ETF）','EWZ':'EWZ（MSCI巴西 ETF）','SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','DIA':'DIA（道瓊斯工業平均 ETF）','IWM':'IWM（羅素2000小型股 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）','EWJ':'EWJ（MSCI日本 ETF）','ISF.L':'ISF（富時100 ETF，倫敦上市，以便士計）','VGK':'VGK（富時歐洲 ETF）','GLD':'GLD（黃金 ETF）','SLV':'SLV（白銀 ETF）','USO':'USO（原油基金，追蹤期貨）','TLT':'TLT（美國20年以上國債 ETF）','BTC-USD':'BTC（比特幣，美元計）','ETH-USD':'ETH（以太幣，美元計）','BNB-USD':'BNB（幣安幣，美元計）','SOL-USD':'SOL（Solana，美元計）','XRP-USD':'XRP（瑞波幣，美元計）','ADA-USD':'ADA（Cardano，美元計）','DOGE-USD':'DOGE（狗狗幣，美元計）','LTC-USD':'LTC（萊特幣，美元計）','ETC-USD':'ETC（以太經典，美元計）','ZEC-USD':'ZEC（Zcash，美元計）'};
+const SHORT={'AAPL':'蘋果','MSFT':'微軟','GOOGL':'Google','AMZN':'亞馬遜','NVDA':'英偉達','META':'Meta','TSLA':'特斯拉','3033.HK':'恒生科技','FXI':'中國50','MCHI':'中國','ASHR':'滬深300','EWY':'韓國','INDA':'印度','EWS':'新加坡','EWG':'德國','EWQ':'法國','EWA':'澳洲','EWC':'加拿大','EWZ':'巴西','SPY':'標普500','QQQ':'納指100','DIA':'道指','IWM':'羅素2000','2800.HK':'恒生指數','0050.TW':'台灣50','EWJ':'日本','ISF.L':'富時100','VGK':'歐洲','GLD':'黃金','SLV':'白銀','USO':'原油','TLT':'美國長債','BTC-USD':'比特幣','ETH-USD':'以太幣','BNB-USD':'幣安幣','SOL-USD':'Solana','XRP-USD':'瑞波幣','ADA-USD':'Cardano','DOGE-USD':'狗狗幣','LTC-USD':'萊特幣','ETC-USD':'以太經典','ZEC-USD':'Zcash'};
+const NOTE={'香港及中國':'除咗 2800 同 3033 之外，呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','亞洲其他地區':'除咗 0050 之外，呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','歐洲':'除咗 ISF 之外，呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','其他地區':'呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','加密貨幣':'加密貨幣每日都有交易，包括週末，所以均線以曆日計；每日價格以香港時間早上8時為界。價格波動遠比 ETF 大，交叉訊號亦會較頻密。'};
 function ma(c,n,type){const o=new Array(c.length).fill(null);
  if(type==='SMA'){let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];if(i>=n-1)o[i]=s/n}}
  else if(type==='EMA'){const k=2/(n+1);let e=c[0];for(let i=0;i<c.length;i++){e=i?c[i]*k+e*(1-k):c[0];if(i>=n-1)o[i]=e}}
@@ -106,45 +115,75 @@ function say(c,mf,ms,g,u){
  return '短線平均而家喺長線平均'+(up?'之上':'之下')+'，收市價'+pos+'。'+trend;
 }
 function ticks(lo,hi,n){const raw=(hi-lo)/n,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(k=>k*m>=raw)*m,o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-6;v+=st)o.push(+v.toFixed(8));return o}
+function logTicks(lo,hi){const o=[];for(let k=Math.floor(Math.log10(lo));10**k<=hi;k++)for(const m of [1,2,5]){const v=m*10**k;if(v>=lo&&v<=hi)o.push(+v.toPrecision(3))}return o.length<3?ticks(lo,hi,5):o}
+const BACK={};                                 // days each chart is scrolled back from the latest
+let log=null;                                  // null = log scale for the 10-year view only
+const isLog=s=>log===null?days(s)>=2500:log;
+const el=(t,c)=>document.querySelector(`[data-t="${t}"].${c}`);
+const size=t=>{const N=V[t].close.length,n=Math.min(N,span(t,V[t].s));return{N,n,most:N-n}};
+const back=t=>Math.min(BACK[t]||0,size(t).most);
+const R=46,H=220,G0=246,GH=76;
+function legend(t,i){const v=V[t];
+ el(t,'key').innerHTML=`<span class="day">${v.dates[i]}${i===v.close.length-1?'（最新）':''}</span><span><i style="border-color:${PRICE}"></i>調整後收市價 <b>${num(v.close[i])}</b></span><span><i style="border-color:${FAST}"></i>${v.f}日${v.type} <b>${num(v.mf[i])}</b></span><span><i style="border-color:${SLOW}"></i>${v.s}日${v.type} <b>${num(v.ms[i])}</b></span><span>差距 <b>${sign(v.gaps[i])}</b></span>`}
+// Set the scroll width so that the chart moves with the finger, then draw the visible period.
+function setup(t){
+ const box=el(t,'plot'),{n,most}=size(t),W=box.clientWidth;
+ box.firstChild.style.width=W+Math.round(most*(W-R)/n)+'px';
+ box.scrollLeft=most?(1-back(t)/most)*(box.scrollWidth-W):0;
+ rest[t]=box.scrollLeft;                        // ignore the scroll event this causes
+ draw(t);
+}
 function draw(t){
- const v=V[t],box=document.querySelector(`.plot[data-t="${t}"]`),N=v.close.length,i0=Math.max(0,N-span(t,v.s)),W=Math.max(240,box.clientWidth),H=220,G0=246,GH=76,R=46,X=i=>(i-i0)/(N-1-i0)*(W-R);
- const win=a=>a.slice(i0).filter(x=>x!=null),all=[...win(v.close),...win(v.mf),...win(v.ms)];
- let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
- const Y=p=>H-(p-lo)/(hi-lo)*H,gs=win(v.gaps);
+ const v=V[t],box=el(t,'plot'),{N,n,most}=size(t),i1=N-1-back(t),i0=i1-n+1,W=Math.max(240,box.clientWidth),X=i=>(i-i0)/(n-1)*(W-R);
+ const win=a=>a.slice(i0,i1+1).filter(x=>x!=null),all=[...win(v.close),...win(v.mf),...win(v.ms)],lg=isLog(v.s);
+ const L=lg?Math.log:x=>x,E=lg?Math.exp:x=>x;
+ let lo=L(Math.min(...all)),hi=L(Math.max(...all));const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+ const Y=p=>H-(L(p)-lo)/(hi-lo)*H,gs=win(v.gaps);
  let gl=Math.min(0,...gs),gh=Math.max(0,...gs);const gp=(gh-gl)*.08||1;gl-=gp;gh+=gp;
  const GY=g=>G0+GH-(g-gl)/(gh-gl)*GH;
- const path=(a,y)=>{let d='',on=0;for(let i=i0;i<N;i++){if(a[i]==null){on=0;continue}d+=(on?'L':'M')+X(i).toFixed(1)+' '+y(a[i]).toFixed(1);on=1}return d};
+ const path=(a,y)=>{let d='',on=0;for(let i=i0;i<=i1;i++){if(a[i]==null){on=0;continue}d+=(on?'L':'M')+X(i).toFixed(1)+' '+y(a[i]).toFixed(1);on=1}return d};
  const line=(a,y,c,w)=>`<path d="${path(a,y)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
  const grid=(vs,y,fmt)=>vs.map(p=>`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="#e6ebf2"/><text x="${W-R+6}" y="${y(p)+4}">${fmt(p)}</text>`).join('');
- const cross=[];for(let i=i0+1;i<N;i++)if(v.gaps[i]!=null&&v.gaps[i-1]!=null&&(v.gaps[i]>0)!==(v.gaps[i-1]>0))cross.push(i);
+ const cross=[];for(let i=i0+1;i<=i1;i++)if(v.gaps[i]!=null&&v.gaps[i-1]!=null&&(v.gaps[i]>0)!==(v.gaps[i-1]>0))cross.push(i);
  const show=cross.length<=30;
  const marks=show?cross.map(i=>{const u=v.gaps[i]>0,x=X(i),y=Y(v.ms[i]),k=u?1:-1;return `<path d="M${x} ${y-7*k}l6.5 ${12*k}h-13z" fill="${u?UP:DOWN}" stroke="#fff" stroke-width="2" paint-order="stroke"/>`}).join(''):'';
- const nx=W<420?3:5,xt=[];for(let k=0;k<nx;k++){const i=Math.round(i0+(N-1-i0)*k/(nx-1)),x=X(i);xt.push(`<text x="${x}" y="${G0+GH+18}" text-anchor="${k?k===nx-1?'end':'middle':'start'}">${v.dates[i].slice(0,7)}</text>`)}
- const first=v.gaps.findIndex(x=>x!=null),a0=Math.max(i0,first),area=path(v.gaps,GY)+`L${X(N-1)} ${GY(0)}L${X(a0)} ${GY(0)}Z`,id=t.replace(/\W/g,''),z=GY(0);
+ const nx=W<420?3:5,xt=[];for(let k=0;k<nx;k++){const i=Math.round(i0+(n-1)*k/(nx-1));xt.push(`<text x="${X(i)}" y="${G0+GH+18}" text-anchor="${k?k===nx-1?'end':'middle':'start'}">${v.dates[i].slice(0,7)}</text>`)}
+ const z=GY(0),a0=Math.max(i0,v.gaps.findIndex(x=>x!=null)),id=t.replace(/\W/g,'');
+ const area=gs.length?path(v.gaps,GY)+`L${X(i1)} ${z}L${X(a0)} ${z}Z`:'';
  const gt=[...new Set([0,...ticks(gl,gh,3)])].filter(g=>g===0||Math.abs(GY(g)-z)>13);
- box.innerHTML=`<svg width="${W}" height="${G0+GH+24}" viewBox="0 0 ${W} ${G0+GH+24}" aria-hidden="true"><clipPath id="u${id}"><rect x="0" y="${G0}" width="${W}" height="${Math.max(0,z-G0)}"/></clipPath><clipPath id="d${id}"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,G0+GH-z)}"/></clipPath>
- ${grid(ticks(lo,hi,5),Y,p=>p.toLocaleString('en-US',{maximumFractionDigits:4}))}${line(v.close,Y,PRICE,1.25)}${line(v.ms,Y,SLOW,2.25)}${line(v.mf,Y,FAST,2.25)}${marks}
+ box.firstChild.firstChild.innerHTML=`<svg width="${W}" height="${G0+GH+32}" viewBox="0 -8 ${W} ${G0+GH+32}" aria-hidden="true"><clipPath id="u${id}"><rect x="0" y="${G0}" width="${W}" height="${Math.max(0,z-G0)}"/></clipPath><clipPath id="d${id}"><rect x="0" y="${z}" width="${W}" height="${Math.max(0,G0+GH-z)}"/></clipPath>
+ ${grid(lg?logTicks(E(lo),E(hi)):ticks(lo,hi,5),Y,p=>p.toLocaleString('en-US',{maximumFractionDigits:4}))}${line(v.close,Y,PRICE,1.25)}${line(v.ms,Y,SLOW,2.25)}${line(v.mf,Y,FAST,2.25)}${marks}
  ${grid(gt,GY,g=>+g.toFixed(1)+'%')}
  ${[['u',UP],['d',DOWN]].map(([k,c])=>`<g clip-path="url(#${k}${id})"><path d="${area}" fill="${c}" opacity=".16"/>${line(v.gaps,GY,c,1.75)}</g>`).join('')}<line x1="0" x2="${W-R}" y1="${z}" y2="${z}" stroke="#8597b0"/>
  ${xt.join('')}<g class="hair" visibility="hidden"><line y1="0" y2="${G0+GH}" stroke="#56657d" stroke-dasharray="3 3"/><circle r="4.5" fill="${SLOW}" stroke="#fff" stroke-width="2"/><circle r="4.5" fill="${FAST}" stroke="#fff" stroke-width="2"/></g></svg>`;
- const key=document.querySelector(`[data-k="${t}"]`),hair=box.querySelector('.hair');let at=N-1;
- const read=(i,on)=>{at=i;
-  key.innerHTML=`<span class="day">${v.dates[i]}${i===N-1?'（最新）':''}</span><span><i style="border-color:${PRICE}"></i>調整後收市價 <b>${num(v.close[i])}</b></span><span><i style="border-color:${FAST}"></i>${v.f}日${v.type} <b>${num(v.mf[i])}</b></span><span><i style="border-color:${SLOW}"></i>${v.s}日${v.type} <b>${num(v.ms[i])}</b></span><span>差距 <b>${sign(v.gaps[i])}</b></span>`;
-  hair.setAttribute('visibility',on?'visible':'hidden');if(!on)return;
+ const hair=box.querySelector('.hair');let at=i1;
+ const read=(i,on)=>{at=i;legend(t,i);hair.setAttribute('visibility',on?'visible':'hidden');if(!on)return;
   const x=X(i),[l,c1,c2]=hair.children;l.setAttribute('x1',x);l.setAttribute('x2',x);
   [[c1,v.ms],[c2,v.mf]].forEach(([c,a])=>{c.setAttribute('visibility',a[i]==null?'hidden':'inherit');if(a[i]!=null){c.setAttribute('cx',x);c.setAttribute('cy',Y(a[i]))}})};
- read(N-1,false);
- box.onpointermove=box.onpointerdown=e=>{const x=e.clientX-box.getBoundingClientRect().left;read(Math.min(N-1,Math.max(i0,Math.round(i0+x/(W-R)*(N-1-i0)))),true)};
- box.onpointerleave=box.onblur=()=>read(N-1,false);
- box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();read(Math.min(N-1,Math.max(i0,at+d*(e.shiftKey?20:1))),true)}};
- document.querySelector(`[data-n="${t}"]`).innerHTML=(show?cross.length?'<span class="up">▲</span> 黃金交叉　<span class="down">▼</span> 死亡交叉。':'呢段時間內兩條線冇交叉。':`呢段時間有${cross.length}次交叉，太密所以唔逐個標示；揀短啲時段就會見到。`)+'細圖係兩線差距（%），零線以上為黃金交叉。';
+ read(i1,false);
+ const day=e=>Math.min(i1,Math.max(i0,Math.round(i0+(e.clientX-box.getBoundingClientRect().left)/(W-R)*(n-1))));
+ box.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0&&e.offsetY<box.clientHeight){drag={t,x:e.clientX,from:box.scrollLeft};box.setPointerCapture(e.pointerId);box.classList.add('drag')}else read(day(e),true)};
+ box.onpointermove=e=>{if(drag&&drag.t===t)box.scrollLeft=drag.from-(e.clientX-drag.x);else if(e.pointerType==='mouse')read(day(e),true)};
+ box.onpointerup=box.onpointercancel=()=>{drag=null;box.classList.remove('drag')};
+ box.onpointerleave=e=>{if(e.pointerType==='mouse'&&!drag)read(i1,false)};
+ box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();const i=at+d*(e.shiftKey?20:1);if(i<i0||i>i1)move(t,back(t)-d*Math.round(n/4));else read(i,true)};
+ box.onscroll=()=>{if(Math.abs(box.scrollLeft-rest[t])<1)return;rest[t]=-9;const max=box.scrollWidth-box.clientWidth,b=max-box.scrollLeft<2?0:max>0?Math.min(most,Math.max(0,Math.round((1-box.scrollLeft/max)*most))):0;if(b===back(t))return;BACK[t]=b;if(!wait[t]){wait[t]=1;requestAnimationFrame(()=>{wait[t]=0;if(el(t,'plot')===box)draw(t)})}};
+ const nav=el(t,'move'),b=back(t);nav.children[0].disabled=b>=most;nav.children[2].disabled=nav.children[3].disabled=b<=0;
+ nav.children[1].textContent=v.dates[i0].slice(0,7)+' 至 '+v.dates[i1].slice(0,7);
+ el(t,'about').innerHTML=(show?cross.length?'<span class="up">▲</span> 黃金交叉　<span class="down">▼</span> 死亡交叉。':'呢段時間內兩條線冇交叉。':`呢段時間有${cross.length}次交叉，太密所以唔逐個標示；揀短啲時段就會見到。`)+'細圖係兩線差距（%），零線以上為黃金交叉。'+(lg?'價格用對數刻度：相同高度代表相同升跌幅。':'');
 }
+let drag=null;const wait={},rest={};
+function move(t,b){BACK[t]=Math.max(0,Math.min(size(t).most,b));setup(t)}
+// Charts are drawn only when they come near the screen.
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);setup(e.target.dataset.t)}}),{rootMargin:'500px'});
+function show(){near.disconnect();document.querySelectorAll('.plot').forEach(b=>near.observe(b))}
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.move button');if(!b)return;const t=b.parentNode.dataset.t,h=Math.round(size(t).n/2);move(t,b.dataset.m==='0'?0:back(t)+h*b.dataset.m)});
 function render(){
  let f=+document.getElementById('fast').value,s=+document.getElementById('slow').value,type=document.getElementById('type').value;
  if(!(f>=2&&s>f&&s<=1500)){document.getElementById('grid').innerHTML='<p class="msg">請輸入有效日數：短線至少2日，長線要大過短線，最多1500日。</p>';return}
  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===f+','+s));
  let html='',over='';
- for(const[group,list]of GROUPS){const have=list.filter(t=>P[t]);if(!have.length)continue;html+=`<h2 class="grp">${group}</h2>${group==='加密貨幣'?'<p class="gnote">加密貨幣每日都有交易，包括週末，所以均線以曆日計；每日價格以香港時間早上8時為界。價格波動遠比 ETF 大，交叉訊號亦會較頻密。</p>':''}<div class="grid">`;for(const t of have){const{dates,close}=P[t],mf=ma(close,f,type),ms=ma(close,s,type),gaps=[];
+ for(const[group,list]of GROUPS){const have=list.filter(t=>P[t]);if(!have.length)continue;over+=`<h3>${group}</h3>`;html+=`<h2 class="grp">${group}</h2>${NOTE[group]?`<p class="gnote">${NOTE[group]}</p>`:''}<div class="grid">`;for(const t of have){const{dates,close}=P[t],mf=ma(close,f,type),ms=ma(close,s,type),gaps=[];
   for(let i=0;i<close.length;i++)gaps.push(mf[i]!=null&&ms[i]!=null?(mf[i]/ms[i]-1)*100:null);
   const valid=gaps.filter(x=>x!=null),last=valid[valid.length-1],golden=last>0;
   const pct=(valid.filter(x=>x<last).length/valid.length*100).toFixed(1);
@@ -152,9 +191,10 @@ function render(){
   html+=`<section class="card" id="c-${t}"><h3>${NAMES[t]}</h3><div class="state ${golden?'g':'d'}">${golden?'黃金交叉':'死亡交叉'}</div>
   <div class="gap">${last>=0?'+':''}${last.toFixed(2)}%</div><p>${f}日${type}相對${s}日${type}差距</p>
   <p class="say">${say(close,mf,ms,gaps,crypto(t)?'日':'個交易日')}</p>
-  <div class="key" data-k="${t}"></div>
-  <div class="plot" data-t="${t}" tabindex="0" role="img" aria-label="${NAMES[t]} 收市價、${f}日${type}同${s}日${type}走勢圖。可用左右鍵逐日查看。"></div>
-  <p class="note" data-n="${t}"></p>
+  <div class="key" data-t="${t}"></div>
+  <div class="move" data-t="${t}"><button data-m="1">◀ 較早</button><span></span><button data-m="-1">較近 ▶</button><button data-m="0">最新</button></div>
+  <div class="plot" data-t="${t}" tabindex="0" role="group" aria-label="${NAMES[t]} 收市價、${f}日${type}同${s}日${type}走勢圖。可以左右捲動，或用左右鍵逐日查看。"><div class="track"><div class="stick"></div></div></div>
+  <p class="note about" data-t="${t}"></p>
   <table><tr><td>調整後收市價</td><td>${num(close[close.length-1])}</td></tr><tr><td>${f}日${type}</td><td>${num(mf[mf.length-1])}</td></tr>
   <tr><td>${s}日${type}</td><td>${num(ms[ms.length-1])}</td></tr><tr><td>歷史百分位（近${Math.round(dates.length/(crypto(t)?365:250))}年）</td><td>${pct}%</td></tr>
   <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
@@ -162,12 +202,19 @@ function render(){
   over+=`<a href="#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(last)}</span><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
  document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><nav class="over" aria-label="基金一覽">'+over+'</nav>'+html;
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
- for(const t in V)draw(t);
+ document.getElementById('log').setAttribute('aria-pressed',isLog(s));
+ for(const t in V)legend(t,V[t].close.length-1-back(t));
+ show();
  document.getElementById('foot').textContent='數據來源：Yahoo Finance 調整後收市價（ETF 計入股息再投資），最多約10年；部分加密貨幣歷史較短。每日更新。本頁只供資訊，唔構成投資建議。過往表現唔代表將來回報。';
 }
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[f,s]=b.dataset.p.split(',');document.getElementById('fast').value=f;document.getElementById('slow').value=s;render()});
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=+b.dataset.r;render()});
-let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;for(const t in V)if(document.querySelector(`.plot[data-t="${t}"]`))draw(t)}});
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;show()}});
+document.getElementById('log').onclick=()=>{log=!isLog(+document.getElementById('slow').value);render()};
+// Jump every chart to the end of a chosen year.
+if(D){const y=document.getElementById('until'),last=+P.SPY.dates[P.SPY.dates.length-1].slice(0,4);
+ for(let k=last-1;k>=last-8;k--)y.add(new Option(k+'年底',k));
+ y.onchange=()=>{for(const t in V){const d=V[t].dates;BACK[t]=y.value?d.filter(x=>x>y.value+'-12-31').length:0}render()}}
 ['fast','slow','type'].forEach(id=>document.getElementById(id).oninput=render);
 // Warn on the page itself when the daily update has stopped or a fund failed.
 function status(){
