@@ -44,7 +44,7 @@ def dump(data):
         same = next((x for x in full if data['prices'][x]['dates'][-len(v['close']):] == v['dates']), None)
         if not same:
             full.append(t)
-        rows.append(f'{json.dumps(t)}:{json.dumps({"dates": same or v["dates"], "close": v["close"]}, separators=(",", ":"))}')
+        rows.append(f'{json.dumps(t)}:{json.dumps({**v, "dates": same or v["dates"]}, separators=(",", ":"))}')
     head = json.dumps({k: data[k] for k in ('updated', 'checked', 'failed')})[:-1]
     return f'{PREFIX}{head},"prices":{{\n' + ',\n'.join(rows) + '\n}};\n'
 
@@ -80,16 +80,20 @@ def parse(raw, now, keep=KEEP):
     off = meta['gmtoffset']
     day = lambda ts: dt.datetime.fromtimestamp(ts + off, dt.timezone.utc).date().isoformat()
     prices = {day(t): c for t, c in zip(res['timestamp'], res['indicators']['adjclose'][0]['adjclose']) if c}
+    actual = {day(t): c for t, c in zip(res['timestamp'], res['indicators']['quote'][0]['close']) if c}
     # Yahoo sometimes leaves the latest close blank in the history (often for
     # London) but still reports it as the market price.
     latest = day(res['timestamp'][-1])
     if latest not in prices and day(meta['regularMarketTime']) == latest:
-        prices[latest] = meta['regularMarketPrice']
+        prices[latest] = actual[latest] = meta['regularMarketPrice']
     # Leave out today's price while that market is still trading.
     if now < meta['currentTradingPeriod']['regular']['end'] + 1200:
         prices.pop(day(now), None)
     dates = sorted(prices)[-keep:]
-    return {'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates]}
+    # The latest day's change uses actual prices, as quoted in the news. Adjusted
+    # prices would add the dividend on the day a fund pays one.
+    change = round((actual[dates[-1]] / actual[dates[-2]] - 1) * 100, 2)
+    return {'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change}
 
 
 def check(ticker, new, old, now):

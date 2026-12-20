@@ -199,8 +199,8 @@ function render(){
   <tr><td>${s}日${type}</td><td>${num(ms[ms.length-1])}</td></tr><tr><td>歷史百分位（近${Math.round(dates.length/(crypto(t)?365:250))}年）</td><td>${pct}%</td></tr>
   <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
   V[t]={dates,close,mf,ms,gaps,f,s,type};
-  over+=`<a href="#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(last)}</span><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
- document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><nav class="over" aria-label="基金一覽">'+over+'</nav>'+html;
+  over+=`<a href="#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
+ document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">百分比係最新一個交易日嘅升跌，▲ ▼ 係均線交叉狀態。撳一下就會跳去嗰張走勢圖。</p><nav class="over" aria-label="基金一覽">'+over+'</nav>'+html;
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));
  for(const t in V)legend(t,V[t].close.length-1-back(t));
