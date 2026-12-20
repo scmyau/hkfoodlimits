@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
   issues: write
 
 concurrency: update-stocks
@@ -45,7 +44,6 @@ jobs:
           git commit -m 'Update stock prices'
           git pull --rebase
           git push
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
 
       - name: Check the live page has the new data
         run: |
