@@ -1,10 +1,10 @@
-/* Shared header for every page. To add a page to the site, add one line to the
-   right section below, a card on index.html and an entry in sitemap.xml.
-   The rotaxane pages carry their own header and are not listed here. */
+/* Shared header for the food law tools in tools/. To add a tool, add one line
+   below, a card on tools/index.html and an entry in sitemap.xml.
+   The homepage, stocks and rotaxane pages carry their own headers. */
 (function () {
   var SECTIONS = {
     food: {
-      label: 'Food limits', zh: '食物限量', href: '#food',
+      label: 'Food limits', zh: '食物限量',
       pages: [
         ['preservatives', 'Preservatives', '防腐劑', 'preservatives.html'],
         ['pesticides', 'Pesticides', '除害劑', 'pesticides.html'],
@@ -17,7 +17,7 @@
   };
   var EMAIL = 'simon@simon-yau.com';
 
-  // Link home as the bare folder on the live site, so search engines see one homepage address.
+  // Link to the bare tools folder on the live site, so search engines see one address for it.
   var HOME = location.protocol === 'file:' ? 'index.html' : (document.currentScript.dataset.root ? '' : './');
 
   var me = document.currentScript;
@@ -26,11 +26,10 @@
   var page = me.dataset.page || '';
 
   var h = '<header class="sh"><div class="sh-in">' +
-    '<a class="sh-brand" href="' + root + HOME + '">Simon Yau <span>Tools</span></a>' +
     '<nav class="sh-nav" aria-label="Main">';
   Object.keys(SECTIONS).forEach(function (k) {
     var s = SECTIONS[k];
-    h += '<a href="' + root + (s.href.charAt(0) === '#' ? HOME : '') + s.href + '"' + (k === section ? ' aria-current="true"' : '') + '>' + s.label +
+    h += '<a href="' + root + HOME + '"' + (k === section ? ' aria-current="true"' : '') + '>' + s.label +
       (s.zh ? ' <span class="sh-zh" lang="zh-Hant">' + s.zh + '</span>' : '') + '</a>';
   });
   h += '<a class="sh-mail" href="mailto:' + EMAIL + '">Contact</a></nav></div></header>';

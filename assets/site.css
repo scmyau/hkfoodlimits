@@ -32,6 +32,9 @@ body h1,body h2,body h3{font-family:var(--sans);font-weight:600;letter-spacing:-
 .sh-brand{font-weight:600;font-size:18px;letter-spacing:-.02em;padding:10px 0}
 .sh-brand span{color:var(--slate)}
 .sh-nav{display:flex;gap:clamp(14px,2.6vw,32px)}
+/* pages without a site name: links start at the left */
+.sh-nav:only-child{flex:1}
+.sh-nav:only-child .sh-mail{margin-left:auto}
 .sh-nav a{padding:11px 0;font-weight:500}
 .sh-nav a:hover,.sh-nav a[aria-current]{color:var(--slate)}
 .sh-zh{color:var(--mute);font-weight:400}
@@ -44,7 +47,6 @@ body h1,body h2,body h3{font-family:var(--sans);font-weight:600;letter-spacing:-
 .st a[aria-current]{color:var(--slate-deep);border-bottom-color:var(--slate)}
 .st a:focus-visible{outline-offset:-2px}
 @media(max-width:640px){.sh-zh{display:none}.sh-in{min-height:56px}}
-@media(max-width:400px){.sh-mail{display:none}}
 
 /* ---------- food tool pages ---------- */
 body.tool .top{border-top:0;padding-top:40px;padding-bottom:28px}
