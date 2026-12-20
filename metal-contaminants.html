@@ -3,21 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HK metal contaminant limits in food (Cap. 132V) | 食物金屬雜質含量上限</title>
-<meta name="description" content="Find the maximum levels of lead, cadmium, mercury, arsenic and other metals for a food under Hong Kong's Food Adulteration (Metallic Contamination) Regulations, with foods linked to their groups and calculators for dried and compounded food. Unofficial tool based on Cap. 132V.">
+<title>Hong Kong metal contaminant limits in food (Cap. 132V) | 食物金屬雜質含量上限</title>
+<meta name="description" content="Find maximum levels of lead, cadmium, mercury, arsenic and other metals in Hong Kong food, with calculators for dried and compounded food. Cap. 132V.">
+<link rel="canonical" href="https://tools.simon-yau.com/metal-contaminants.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simon Yau Tools">
+<meta property="og:title" content="Hong Kong metal contaminant limits in food (Cap. 132V) | 食物金屬雜質含量上限">
+<meta property="og:description" content="Find maximum levels of lead, cadmium, mercury, arsenic and other metals in Hong Kong food, with calculators for dried and compounded food. Cap. 132V.">
+<meta property="og:url" content="https://tools.simon-yau.com/metal-contaminants.html">
+<meta property="og:image" content="https://tools.simon-yau.com/assets/og-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hong Kong food limits, free search tools by Simon Yau">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tools.simon-yau.com/metal-contaminants.html#app", "url": "https://tools.simon-yau.com/metal-contaminants.html", "name": "Metal contaminant limits in Hong Kong food", "alternateName": "食物金屬雜質含量上限", "description": "Find maximum levels of lead, cadmium, mercury, arsenic and other metals in Hong Kong food, with calculators for dried and compounded food. Cap. 132V.", "inLanguage": ["en", "zh-Hant"], "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "HKD"}, "isBasedOn": {"@type": "Legislation", "legislationIdentifier": "Cap. 132V", "name": "Cap. 132V", "legislationJurisdiction": "HK"}, "creator": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hong Kong food limits", "item": "https://tools.simon-yau.com/"}, {"@type": "ListItem", "position": 2, "name": "Metal contaminant limits in Hong Kong food", "item": "https://tools.simon-yau.com/metal-contaminants.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa8b2);--red:light-dark(#c40f09,#ff6b5e);--slate:light-dark(#2e6f8e,#7fb8d3);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#d4dde2,#2a3a44);--field:light-dark(#ffffff,#0c1418);--amber:light-dark(#8a5a00,#f0b64a)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Source Serif 4","Noto Serif TC","PMingLiU",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1,h2{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
 a{color:var(--slate)}
 button,input,select{font:inherit}
-.home{display:inline-block;font-size:14px;margin-bottom:10px;text-decoration:none}.home:hover{text-decoration:underline}
 .top{border-top:6px solid var(--red);padding-top:22px;padding-bottom:16px}
 .top h1{font-size:clamp(30px,4.2vw,44px);text-wrap:balance}
 .top h1 span{display:block;font-size:.62em;color:var(--mute);margin-top:6px}
@@ -41,7 +54,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--slate);outline-
 .res{padding-top:18px;padding-bottom:20px}
 .sum{font-size:15px;margin:0 0 12px;max-width:100ch}
 h2.sec{font-size:24px;margin:6px 0 6px}
-h2.sec small{display:block;font-family:Inter,"Noto Sans TC",sans-serif;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:4px}
+h2.sec small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:4px}
 h2.sub{font-size:20px;margin:26px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:10px 8px;vertical-align:bottom}
@@ -79,11 +92,12 @@ tr.hd td{padding-top:20px;border-bottom:1px solid var(--ink)}
 .foot h2{font-size:18px;color:var(--ink);margin-bottom:6px}
 .foot p{margin:0 0 8px;max-width:70ch}
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="tool">
+<script src="assets/site.js" data-section="food" data-page="metal-contaminants"></script>
 <header class="band top"><div class="wrap">
-  <a class="home" href="./">&larr; All tools 全部工具</a>
-  <h1>Metal contaminant limits in Hong Kong food<span>食物金屬雜質含量上限</span></h1>
+  <h1>Metal contaminant limits in Hong Kong food<span lang="zh-Hant">食物金屬雜質含量上限</span></h1>
   <p class="src">Part 2 of the Schedule to the Food Adulteration (Metallic Contamination) Regulations (Cap. 132V), English and Chinese texts, with foods linked through the food grouping in Annex I of the Centre for Food Safety's Guidelines (September 2025). Built 17 December 2026 from the verified copy dated 5 September 2025. Not an official publication: check the <a href="https://www.elegislation.gov.hk/hk/cap132V" rel="noopener">current legislation</a>.</p>
 </div></header>
 

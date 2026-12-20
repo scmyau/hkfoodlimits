@@ -3,42 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HK pesticide residue limits search (Cap. 132CM) | 除害劑殘餘限量搜尋</title>
-<meta name="description" content="Search Hong Kong maximum residue limits by pesticide or food, with foods linked to their groups through the CFS food classification guidelines. Unofficial tool based on Cap. 132CM.">
+<title>Hong Kong pesticide residue limits search (Cap. 132CM) | 除害劑殘餘限量搜尋</title>
+<meta name="description" content="Search Hong Kong maximum residue limits (MRLs) by pesticide or food, with each food linked to its groups. Cap. 132CM, in English and Chinese.">
+<link rel="canonical" href="https://tools.simon-yau.com/pesticides.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simon Yau Tools">
+<meta property="og:title" content="Hong Kong pesticide residue limits search (Cap. 132CM) | 除害劑殘餘限量搜尋">
+<meta property="og:description" content="Search Hong Kong maximum residue limits (MRLs) by pesticide or food, with each food linked to its groups. Cap. 132CM, in English and Chinese.">
+<meta property="og:url" content="https://tools.simon-yau.com/pesticides.html">
+<meta property="og:image" content="https://tools.simon-yau.com/assets/og-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hong Kong food limits, free search tools by Simon Yau">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tools.simon-yau.com/pesticides.html#app", "url": "https://tools.simon-yau.com/pesticides.html", "name": "Pesticide residue limits in Hong Kong food", "alternateName": "除害劑殘餘限量搜尋", "description": "Search Hong Kong maximum residue limits (MRLs) by pesticide or food, with each food linked to its groups. Cap. 132CM, in English and Chinese.", "inLanguage": ["en", "zh-Hant"], "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "HKD"}, "isBasedOn": {"@type": "Legislation", "legislationIdentifier": "Cap. 132CM", "name": "Cap. 132CM", "legislationJurisdiction": "HK"}, "creator": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hong Kong food limits", "item": "https://tools.simon-yau.com/"}, {"@type": "ListItem", "position": 2, "name": "Pesticide residue limits in Hong Kong food", "item": "https://tools.simon-yau.com/pesticides.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a bench reference for statutory limits, exact and quiet
-   IDEA the printed schedule read through the CFS classification tables: food first, then its subgroup and group
-   PICTURE the live lookup: chosen food, its classification chain, and the ruled table of limits that apply
-   COLOUR white ground, ink #121212, red #c40f09 for limits, slate #2e6f8e for links and chain, pale #e3ecf0 panel
-   TYPE Source Serif 4 600 titles + Inter text, CJK falls back to system Traditional Chinese faces
-   LAYOUT title band, search panel, chain strip, table; phone stacks inputs and table rows */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa8b2);--red:light-dark(#c40f09,#ff6b5e);--slate:light-dark(#2e6f8e,#7fb8d3);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#d4dde2,#2a3a44);--field:light-dark(#ffffff,#0c1418);--warn:light-dark(#8a5a00,#f0c060);--warnbg:light-dark(#fff4d6,#3a2e10)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Source Serif 4","Noto Serif TC","PMingLiU",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1,h2{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
 a{color:var(--slate)}
 button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="tool">
+<script src="assets/site.js" data-section="food" data-page="pesticides"></script>
 
 <style>
-.home{display:inline-block;font-size:14px;margin-bottom:10px;text-decoration:none}.home:hover{text-decoration:underline}
 .top{border-top:6px solid var(--red);padding-top:22px;padding-bottom:16px}
 .top h1{font-size:clamp(30px,4.2vw,44px);text-wrap:balance}
 .top h1 span{display:block;font-size:.62em;color:var(--mute);margin-top:6px}
 .src{margin:12px 0 0;color:var(--mute);font-size:14px;max-width:76ch}
 </style>
 <header class="band top"><div class="wrap">
-  <a class="home" href="./">&larr; All tools 全部工具</a>
-  <h1>Pesticide residue limits in Hong Kong food<span>食物內除害劑殘餘最高限量</span></h1>
+  <h1>Pesticide residue limits in Hong Kong food<span lang="zh-Hant">食物內除害劑殘餘最高限量</span></h1>
   <p class="src">Searches Schedules 1 and 2 to the Pesticide Residues in Food Regulation (Cap. 132CM), with foods linked through the Centre for Food Safety's Guidelines on Food Classification (August 2018). Built 4 December 2026 from the consolidated text last updated 10 March 2022. Not an official publication: check the <a href="https://www.elegislation.gov.hk/hk/cap132CM" rel="noopener">current legislation</a>.</p>
 </div></header>
 

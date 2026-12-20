@@ -1,0 +1,76 @@
+/* Shared look for the whole site: slate blue and white.
+   Change a colour here and every page follows. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;        /* page */
+  --ink:#1a2b45;       /* headings and text */
+  --mute:#56657d;      /* secondary text */
+  --slate:#3f5f94;     /* links and controls */
+  --slate-deep:#2c4672;/* hover, figures */
+  --night:#1d2f4d;     /* dark bands */
+  --panel:#f3f6fa;     /* pale bands */
+  --tint:#e6edf6;      /* selected, badges */
+  --rule:#dbe3ed;      /* hairlines */
+  --field:#ffffff;
+  --red:#2c4672;       /* the limit figures in the tools */
+  --amber:#7d5710;     /* cautions only */
+  --warn:#7d5710;
+  --warnbg:#fbf4e4;
+  --sans:"Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --shadow:0 1px 2px rgb(26 43 69/.05),0 12px 32px -12px rgb(26 43 69/.18);
+}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body h1,body h2,body h3{font-family:var(--sans);font-weight:600;letter-spacing:-.022em}
+:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+
+/* ---------- header and section tabs (markup comes from site.js) ---------- */
+.sh{background:#fff;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.sh-in,.st-in{max-width:1240px;margin:0 auto}
+.sh,.st{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sh-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.sh a{text-decoration:none;color:var(--ink);white-space:nowrap}
+.sh-brand{font-weight:600;font-size:18px;letter-spacing:-.02em;padding:10px 0}
+.sh-brand span{color:var(--slate)}
+.sh-nav{display:flex;gap:clamp(14px,2.6vw,32px)}
+.sh-nav a{padding:11px 0;font-weight:500}
+.sh-nav a:hover,.sh-nav a[aria-current]{color:var(--slate)}
+.sh-zh{color:var(--mute);font-weight:400}
+.st{background:#fff;border-bottom:1px solid var(--rule)}
+.st-in{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;position:relative}
+.st-in::-webkit-scrollbar{display:none}
+.st a{flex:none;padding:12px 0 10px;border-bottom:2px solid transparent;font-size:14.5px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap}
+.st a span{font-weight:400;opacity:.85}
+.st a:hover{color:var(--ink)}
+.st a[aria-current]{color:var(--slate-deep);border-bottom-color:var(--slate)}
+.st a:focus-visible{outline-offset:-2px}
+@media(max-width:640px){.sh-zh{display:none}.sh-in{min-height:56px}}
+@media(max-width:400px){.sh-mail{display:none}}
+
+/* ---------- food tool pages ---------- */
+body.tool .top{border-top:0;padding-top:40px;padding-bottom:28px}
+body.tool .top h1{font-size:clamp(28px,3.6vw,40px);line-height:1.12}
+body.tool .top h1 span{font-size:.56em;font-weight:500;letter-spacing:0;margin-top:8px}
+body.tool .src{font-size:15px}
+body.tool .panel{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-top:20px;padding-bottom:20px}
+body.tool .res{padding-top:24px;padding-bottom:44px}
+body.tool .seg,body.tool .chip,body.tool .ghost,body.tool .more button,
+body.tool input:not([type=checkbox]),body.tool select{border-color:#c6d1df;border-radius:6px}
+body.tool input[type=checkbox]{accent-color:var(--slate)}
+body.tool input::placeholder{color:#68778e;opacity:1}
+body.tool input:not([type=checkbox]):focus,body.tool select:focus{outline:2px solid var(--slate);outline-offset:0;border-color:var(--slate)}
+body.tool .seg button:not([aria-pressed=true]):hover,body.tool .chip:not([aria-pressed=true]):hover,
+body.tool .ghost:hover,body.tool .more button:hover,body.tool .chips button:hover{background:var(--tint)}
+body.tool .seg button[aria-pressed=true],body.tool .chip[aria-pressed=true]{background:var(--slate);color:#fff;border-color:var(--slate)}
+body.tool th{border-bottom:1px solid #b4c1d3}
+body.tool tr.hd td,body.tool tr.nut td,body.tool tr.cat td{border-bottom-color:#b4c1d3}
+body.tool .box{border:1px solid var(--rule);border-radius:8px;padding:14px 18px}
+body.tool .box.amber,body.tool .nt:is(span),body.tool .tn{border:0;border-radius:6px;background:var(--warnbg)}
+body.tool .box span.nt{background:none}
+body.tool .badge{border-radius:4px}
+body.tool .item{border:1px solid var(--rule);border-radius:8px;padding:18px 20px}
+body.tool .b1{background:var(--ink);border-color:var(--ink);color:#fff}
+body.tool .b2{background:var(--tint);border-color:var(--tint);color:var(--slate-deep)}
+body.tool .calc{border-top:1px solid var(--rule);padding-top:36px;padding-bottom:40px}
+body.tool .foot{padding-top:32px}
+body.tool .calc+.foot{border-top-color:var(--rule)}
+body.tool #foodUI:not(.bar),body.tool #subUI{margin-top:14px}

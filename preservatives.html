@@ -3,41 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HK preservative limits search (Cap. 132BD) | 防腐劑最高准許含量搜尋</title>
-<meta name="description" content="Search the maximum permitted levels of preservatives and antioxidants in Hong Kong food by INS number, additive or food, in English and Chinese. Unofficial tool based on Cap. 132BD Schedule 1.">
+<title>Hong Kong preservative limits search (Cap. 132BD) | 防腐劑最高准許含量搜尋</title>
+<meta name="description" content="Search maximum permitted levels of preservatives and antioxidants in Hong Kong food by INS number, additive or food. Cap. 132BD, in English and Chinese.">
+<link rel="canonical" href="https://tools.simon-yau.com/preservatives.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simon Yau Tools">
+<meta property="og:title" content="Hong Kong preservative limits search (Cap. 132BD) | 防腐劑最高准許含量搜尋">
+<meta property="og:description" content="Search maximum permitted levels of preservatives and antioxidants in Hong Kong food by INS number, additive or food. Cap. 132BD, in English and Chinese.">
+<meta property="og:url" content="https://tools.simon-yau.com/preservatives.html">
+<meta property="og:image" content="https://tools.simon-yau.com/assets/og-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hong Kong food limits, free search tools by Simon Yau">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tools.simon-yau.com/preservatives.html#app", "url": "https://tools.simon-yau.com/preservatives.html", "name": "Preservative and antioxidant limits in Hong Kong food", "alternateName": "防腐劑最高准許含量搜尋", "description": "Search maximum permitted levels of preservatives and antioxidants in Hong Kong food by INS number, additive or food. Cap. 132BD, in English and Chinese.", "inLanguage": ["en", "zh-Hant"], "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "HKD"}, "isBasedOn": {"@type": "Legislation", "legislationIdentifier": "Cap. 132BD", "name": "Cap. 132BD", "legislationJurisdiction": "HK"}, "creator": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hong Kong food limits", "item": "https://tools.simon-yau.com/"}, {"@type": "ListItem", "position": 2, "name": "Preservative and antioxidant limits in Hong Kong food", "item": "https://tools.simon-yau.com/preservatives.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a statutory reference used at the bench, exact and quiet
-   IDEA the printed schedule itself: ruled rows, category headings, notes in the margin
-   PICTURE the live search and its ruled results table, open at the top
-   COLOUR white ground, ink #121212, red #e3120b for limits, slate #2e6f8e for links, pale #e3ecf0 panel
-   TYPE Source Serif 4 600 titles + Inter text, CJK falls back to system Traditional Chinese faces
-   LAYOUT title band, search panel full width, table beneath; phone stacks inputs and rows */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa8b2);--red:light-dark(#c40f09,#ff6b5e);--slate:light-dark(#2e6f8e,#7fb8d3);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#d4dde2,#2a3a44);--field:light-dark(#ffffff,#0c1418)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"Source Serif 4","Noto Serif TC","PMingLiU",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1,h2{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
 a{color:var(--slate)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="tool">
+<script src="assets/site.js" data-section="food" data-page="preservatives"></script>
 
 <style>
-.home{display:inline-block;font-size:14px;margin-bottom:10px;text-decoration:none}.home:hover{text-decoration:underline}
 .top{border-top:6px solid var(--red);padding-top:22px;padding-bottom:18px}
 .top h1{font-size:clamp(30px,4.2vw,44px);text-wrap:balance}
 .top h1 span{display:block;font-size:.62em;color:var(--mute);margin-top:6px}
 .src{margin:12px 0 0;color:var(--mute);font-size:14px;max-width:70ch}
 </style>
 <header class="band top"><div class="wrap">
-  <a class="home" href="./">&larr; All tools 全部工具</a>
-  <h1>Preservative and antioxidant limits in Hong Kong food<span>食物內防腐劑及抗氧化劑最高准許含量</span></h1>
+  <h1>Preservative and antioxidant limits in Hong Kong food<span lang="zh-Hant">食物內防腐劑及抗氧化劑最高准許含量</span></h1>
   <p class="src">A search tool for Schedule 1 to the Preservatives in Food Regulation (Cap. 132BD), English and Chinese texts. Built 4 December 2026 from the text on Hong Kong e-Legislation. Not an official publication: always check the <a href="https://www.elegislation.gov.hk/hk/cap132BD" rel="noopener">current legislation</a>.</p>
 </div></header>
 
@@ -46,17 +53,17 @@ a{color:var(--slate)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 label small{font-weight:400;color:var(--mute)}
-input{width:100%;font:16px Inter,"Noto Sans TC","PingFang TC",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink)}
+input{width:100%;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink)}
 input:focus,button:focus-visible{outline:3px solid var(--slate);outline-offset:1px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
 .count{font-size:15px}.count b{font-variant-numeric:tabular-nums}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--field)}
-.seg button{border:0;background:none;color:var(--ink);font:500 14px Inter,"Noto Sans TC",sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button{border:0;background:none;color:var(--ink);font:500 14px var(--sans);padding:0 14px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ghost{border:1px solid var(--rule);background:var(--field);color:var(--ink);font:500 14px Inter,sans-serif;padding:0 14px;min-height:44px;border-radius:4px;cursor:pointer}
+.ghost{border:1px solid var(--rule);background:var(--field);color:var(--ink);font:500 14px var(--sans);padding:0 14px;min-height:44px;border-radius:4px;cursor:pointer}
 .ghost:hover,.seg button:hover{border-color:var(--slate)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px;color:var(--mute);align-items:center}
-.chips button{border:1px solid var(--rule);background:var(--field);color:var(--slate);border-radius:99px;padding:6px 12px;min-height:36px;font:14px Inter,"Noto Sans TC",sans-serif;cursor:pointer}
+.chips button{border:1px solid var(--rule);background:var(--field);color:var(--slate);border-radius:99px;padding:6px 12px;min-height:36px;font:14px var(--sans);cursor:pointer}
 .insnote{font-size:13px;color:var(--mute);margin-top:4px;min-height:1.2em}
 </style>
 <section class="band panel" aria-label="Search"><div class="wrap">
@@ -89,13 +96,13 @@ th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);border-botto
 td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 tr.cat td{background:var(--bg);padding-top:20px;border-bottom:1px solid var(--ink)}
 .cno{font-weight:600;color:var(--red);margin-right:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cname{font-family:"Source Serif 4","Noto Serif TC",Georgia,serif;font-weight:600;font-size:17px}
+.cname{font-family:var(--sans);font-weight:600;font-size:17px}
 .path{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .alt{display:block;color:var(--mute);font-size:14px}
 .lvl{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .lvl.gmp{font-weight:500;color:var(--mute)}
 .insc{font-size:14px;max-width:22ch}
-.nb{border:1px solid var(--rule);background:var(--field);color:var(--slate);border-radius:3px;font:500 13px Inter,sans-serif;padding:3px 7px;margin:0 4px 4px 0;cursor:pointer;min-height:30px}
+.nb{border:1px solid var(--rule);background:var(--field);color:var(--slate);border-radius:3px;font:500 13px var(--sans);padding:3px 7px;margin:0 4px 4px 0;cursor:pointer;min-height:30px}
 .nb[aria-expanded=true]{background:var(--slate);color:var(--bg);border-color:var(--slate)}
 tr.nt td{background:var(--panel);font-size:14px;padding:10px 12px}
 tr.nt p{margin:0 0 6px;white-space:pre-line}
