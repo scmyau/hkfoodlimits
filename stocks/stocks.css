@@ -1,0 +1,51 @@
+/* 均線交叉各頁共用樣式 */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px}
+.top{padding-block:clamp(32px,4vw,52px) 26px}.top p{max-width:46em;color:var(--mute)}
+.top .status{display:inline-block;margin-top:16px;font-size:14.5px}
+.top .status.warn{background:var(--warnbg);color:var(--amber);padding:10px 14px;border-radius:6px;font-weight:600}
+.panel{background:var(--panel);border-block:1px solid var(--rule);padding-block:18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);border:1px solid #c6d1df;border-radius:6px}
+button{cursor:pointer;font-variant-numeric:tabular-nums}button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+input{width:84px}label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.cards{padding-block:clamp(24px,3vw,40px)}
+.grp{font-size:24px;margin:clamp(28px,3.5vw,44px) 0 14px}
+.gnote{color:var(--mute);font-size:14.5px;max-width:52em;margin:-6px 0 14px}
+.over{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.over a{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.over a:hover{border-color:var(--slate);background:var(--panel)}
+.over h3{grid-column:1/-1;font-size:14.5px;color:var(--mute);margin:10px 0 0;letter-spacing:0}.over h3:first-child{margin-top:0}
+.over b{font-weight:600}.over small{font-size:13.5px;color:var(--mute)}.over small.up{color:#1f7a4d}.over small.down{color:#b23b3b}.over span,.over small.up,.over small.down{text-align:right}.over strong{grid-column:1/-1;font-size:18px;font-weight:600;line-height:1.5}
+.card{scroll-margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow)}
+.card h3{font-size:20px;margin:0 0 10px}
+.state{display:inline-block;padding:3px 10px;border-radius:4px;font-weight:600;font-size:15px}
+.g{background:#e3f2ea;color:#17603c}.d{background:#fbe9e9;color:#962f2f}
+.gap{font-size:42px;line-height:1.1;font-weight:600;letter-spacing:-.03em;margin-top:14px;font-variant-numeric:tabular-nums}
+.gap+p{color:var(--mute);font-size:15px;margin-top:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:15px}
+td{padding:8px 0;border-top:1px solid var(--rule)}td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.say{font-size:15px;margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:16px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.key b{color:var(--ink);font-weight:600}.key i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px;vertical-align:middle;margin-right:6px}
+.key .day{flex-basis:100%;color:var(--ink);font-weight:600}
+.key{min-height:78px;align-content:flex-start}
+.move{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.move button{min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap;flex:none}.move button:disabled{opacity:.45;cursor:default;background:#fff}
+.move span{margin:0 auto;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+.plot{margin-top:8px;overflow-x:auto;overflow-y:hidden;min-height:370px;cursor:grab;border-radius:4px;scrollbar-width:thin;scrollbar-color:#9fb0c6 var(--panel)}
+.plot.drag{cursor:grabbing;user-select:none}.stick{position:sticky;left:0;width:max-content}
+.plot svg{display:block}.about{min-height:3.4em}
+.plot text{font:12px var(--sans);fill:var(--mute)}
+.note{color:var(--mute);font-size:13.5px;margin-top:8px}.up{color:#1f7a4d}.down{color:#b23b3b}
+.read{background:var(--panel);padding-block:clamp(32px,4vw,52px)}.read h2{font-size:24px;margin:0 0 10px}.read p{max-width:46em}
+footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
+.msg{color:var(--amber)}
+[hidden]{display:none!important}
+.read p+p{margin-top:12px}

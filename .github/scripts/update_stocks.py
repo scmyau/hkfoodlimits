@@ -18,7 +18,7 @@ KEEP = 2500          # trading days kept per fund
 KEEP_CRYPTO = 3650   # crypto trades every day, so ten years is more days
 # The funds, and the days without a new price before it counts as a fault: long
 # enough for each market's longest holiday (Lunar New Year in Taiwan).
-# To add a fund, add it here (or to CRYPTO) and to GROUPS, NAMES and SHORT in stocks/index.html.
+# To add a fund, add it here (or to CRYPTO) and to ALL, NAMES and SHORT in stocks/stocks.js.
 US = ['SPY', 'QQQ', 'DIA', 'IWM', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'FXI', 'MCHI', 'ASHR',
       'EWJ', 'EWY', 'INDA', 'EWS', 'EWG', 'EWQ', 'VGK', 'EWA', 'EWC', 'EWZ', 'GLD', 'SLV', 'USO', 'TLT']
 MAX_AGE = {**{t: 6 for t in US}, '2800.HK': 9, '3033.HK': 9, '0050.TW': 14, 'ISF.L': 7}

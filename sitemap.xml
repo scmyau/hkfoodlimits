@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tools.simon-yau.com/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://tools.simon-yau.com/stocks/</loc></url>
+  <url><loc>https://tools.simon-yau.com/stocks/us.html</loc></url>
+  <url><loc>https://tools.simon-yau.com/stocks/world.html</loc></url>
+  <url><loc>https://tools.simon-yau.com/stocks/commodities.html</loc></url>
+  <url><loc>https://tools.simon-yau.com/stocks/crypto.html</loc></url>
   <url><loc>https://tools.simon-yau.com/tools/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://tools.simon-yau.com/tools/preservatives.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://tools.simon-yau.com/tools/pesticides.html</loc><lastmod>2026-12-20</lastmod></url>

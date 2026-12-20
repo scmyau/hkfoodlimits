@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加密貨幣均線交叉 | 比特幣、以太幣、SOL、XRP 黃金交叉死亡交叉</title>
+<meta name="description" content="比特幣 BTC、以太幣 ETH、BNB、SOL、XRP、ADA、DOGE、LTC、ETC、ZEC 嘅均線交叉狀態同走勢圖，自選日數，SMA、EMA、WMA，每日更新。">
+<link rel="canonical" href="https://tools.simon-yau.com/stocks/crypto.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="加密貨幣均線交叉 | 比特幣、以太幣、SOL、XRP 黃金交叉死亡交叉">
+<meta property="og:description" content="比特幣 BTC、以太幣 ETH、BNB、SOL、XRP、ADA、DOGE、LTC、ETC、ZEC 嘅均線交叉狀態同走勢圖，自選日數，SMA、EMA、WMA，每日更新。">
+<meta property="og:url" content="https://tools.simon-yau.com/stocks/crypto.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stocks.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/crypto.html", "name": "加密貨幣均線交叉", "description": "比特幣 BTC、以太幣 ETH、BNB、SOL、XRP、ADA、DOGE、LTC、ETC、ZEC 嘅均線交叉狀態同走勢圖，自選日數，SMA、EMA、WMA，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+</head>
+<body data-page="crypto">
+<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="../">AI 生圖指令</a><a href="./" aria-current="true">均線交叉</a></nav></div></header>
+<nav class="st" aria-label="市場"><div class="st-in"><a href="./">一覽</a><a href="us.html">美股</a><a href="world.html">港股及環球</a><a href="commodities.html">商品及債券</a><a href="crypto.html" aria-current="page">加密貨幣</a></div></nav>
+<main>
+<div class="top band"><div class="wrap"><h1>加密貨幣均線交叉</h1><p>十隻主流加密貨幣嘅短線、長線平均走勢，同埋每次黃金交叉、死亡交叉嘅位置。</p><p id="status" class="status" role="status"></p></div></div>
+<div class="panel band"><div class="wrap controls">
+<div class="seg" role="group" aria-label="均線組合"><button data-p="5,20">5/20</button><button data-p="10,50">10/50</button><button data-p="20,50">20/50</button><button data-p="50,200">50/200</button><button data-p="100,200">100/200</button></div>
+<label>自訂短線 <input id="fast" type="number" min="2" max="1000" value="50"></label>
+<label>長線 <input id="slow" type="number" min="3" max="1500" value="200"></label>
+<select id="type" aria-label="平均類型"><option value="SMA">SMA 簡單平均</option><option value="EMA">EMA 指數平均</option><option value="WMA">WMA 加權平均</option></select>
+<div class="seg" role="group" aria-label="圖表時段"><button data-r="126">半年</button><button data-r="252">1年</button><button data-r="756">3年</button><button data-r="1260">5年</button><button data-r="2500">10年</button></div>
+<label>圖表截至 <select id="until"><option value="">最新</option></select></label>
+<button id="log" aria-pressed="false" title="相同高度代表相同升跌幅，方便比較好長時間嘅走勢">對數刻度</button>
+</div></div>
+<div class="cards band"><div class="wrap" id="grid"></div></div>
+<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>睇圖先：橙色線係短線平均，藍色線係長線平均，灰色線係每日價格。橙線由下面升穿藍線，就係黃金交叉（▲）；由上面跌穿藍線，就係死亡交叉（▼）。下面細圖係兩條線嘅距離：越近零線，越接近下一次交叉。左右掃或者拖動圖表，就可以睇返之前嘅日期，價格刻度會跟住嗰段時間自動調整。圖表上面嘅交叉狀態同差距永遠係最新數據。</p><p>交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。差距越闊趨勢越成熟，百分位越接近0或100狀態越極端。</p></div></div>
+</main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script src="data.js"></script>
+<script src="stocks.js"></script>
+</body>
+</html>
