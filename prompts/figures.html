@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公仔及貼圖 AI 生圖指令：盒裝公仔、扭蛋、WhatsApp 貼圖 | 2026</title>
+<meta name="description" content="把自己做成盒裝公仔、扭蛋、電子寵物機和九款 WhatsApp、LINE 表情貼圖，或者在照片上加手繪小人。繁體中文 prompt，直接複製到 ChatGPT 或 Gemini。">
+<link rel="canonical" href="https://tools.simon-yau.com/prompts/figures.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="公仔及貼圖 AI 生圖指令：盒裝公仔、扭蛋、WhatsApp 貼圖 | 2026">
+<meta property="og:description" content="把自己做成盒裝公仔、扭蛋、電子寵物機和九款 WhatsApp、LINE 表情貼圖，或者在照片上加手繪小人。繁體中文 prompt，直接複製到 ChatGPT 或 Gemini。">
+<meta property="og:url" content="https://tools.simon-yau.com/prompts/figures.html">
+<meta property="og:image" content="https://tools.simon-yau.com/assets/og-prompts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="公仔及貼圖 AI 生圖指令">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px}
+.top{padding-block:clamp(32px,4vw,52px) 26px}.top p{max-width:46em;color:var(--mute)}
+.panel{background:var(--panel);border-block:1px solid var(--rule);padding-block:18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg>span{font-size:15px;margin-right:2px}
+button,input,textarea,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);border:1px solid #c6d1df;border-radius:6px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}button:hover,.btn:hover{background:var(--tint)}
+button[aria-pressed=true],button.main{background:var(--slate);border-color:var(--slate);color:#fff}button.main:hover{background:var(--slate-deep)}
+input[type=search]{width:100%;font-size:17px;min-height:50px;margin-bottom:14px;-webkit-appearance:none}
+input::placeholder{color:#68778e;opacity:1}
+.list{padding-block:22px clamp(40px,5vw,64px)}
+.count{color:var(--mute);font-size:15px;margin-bottom:14px}
+.card{border:1px solid var(--rule);border-radius:10px;background:#fff;scroll-margin-top:16px}
+.card:target{border-color:var(--slate)}
+[hidden]{display:none!important}
+.about{background:var(--panel);padding-block:clamp(32px,4vw,52px)}.about h2{font-size:24px;margin:0 0 10px}.about p{max-width:46em}.about p+p{margin-top:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:6px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:99}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 32px;margin:0 0 22px;padding-left:1.3em;font-size:15.5px}.how a{color:var(--slate)}
+.rows{display:grid;gap:18px}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.card.pic{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr)}
+figure{margin:0;background:var(--panel);border-right:1px solid var(--rule)}figure a{display:block}figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 14px;font-size:14px;color:var(--mute)}
+.side{padding:22px 24px}.side h2{font-size:22px;line-height:1.3;margin:0 0 6px}
+.need{color:var(--mute);font-size:14.5px;margin-top:6px}
+.fill{display:grid;gap:10px;margin-top:14px}.fill label{font-size:14.5px;font-weight:500}.fill input{display:block;width:100%;margin-top:3px;font-size:16px}
+.side .main{margin-top:18px;width:100%}
+pre{margin:0;background:var(--panel);border-left:1px solid var(--rule);padding:22px 24px;font:inherit;font-size:15.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+mark,[data-ratio]{background:#fdf0c4;color:inherit;border-radius:3px;padding:1px 3px}
+.more{padding-block:clamp(32px,4vw,52px)}.more h2{font-size:24px;margin:0 0 16px}
+.more .wrap>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px}
+.more h3{font-size:17px;margin:0 0 4px}.more ul{list-style:none;margin:0;padding:0}.more a{color:var(--slate);text-decoration:none}.more a:hover{text-decoration:underline}.more li a{display:block;padding:5px 0;font-size:15.5px}
+.list{padding-bottom:0}
+@media(max-width:1000px){.card.pic{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card.pic pre{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:760px){.card,.card.pic{grid-template-columns:minmax(0,1fr)}figure{border-right:0;border-bottom:1px solid var(--rule)}.side{padding:20px 18px}pre{border-left:0;border-top:1px solid var(--rule);padding:18px}}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://tools.simon-yau.com/prompts/figures.html", "name": "公仔及貼圖 AI 生圖指令", "description": "把自己做成盒裝公仔、扭蛋、電子寵物機和九款 WhatsApp、LINE 表情貼圖，或者在照片上加手繪小人。繁體中文 prompt，直接複製到 ChatGPT 或 Gemini。", "inLanguage": "zh-Hant", "mainEntity": {"@type": "ItemList", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "我的盒裝公仔", "url": "https://tools.simon-yau.com/prompts/figures.html#figure"}, {"@type": "ListItem", "position": 2, "name": "扭蛋版的我", "url": "https://tools.simon-yau.com/prompts/figures.html#gacha"}, {"@type": "ListItem", "position": 3, "name": "我的專屬電子寵物機", "url": "https://tools.simon-yau.com/prompts/figures.html#tamagotchi"}, {"@type": "ListItem", "position": 4, "name": "我的表情貼圖", "url": "https://tools.simon-yau.com/prompts/figures.html#sticker"}, {"@type": "ListItem", "position": 5, "name": "相片加手繪小人", "url": "https://tools.simon-yau.com/prompts/figures.html#doodle"}]}}</script>
+</head>
+<body>
+<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="../" aria-current="true">AI 生圖指令</a><a href="../stocks/">均線交叉</a></nav></div></header>
+<nav class="st" aria-label="指令分類"><div class="st-in"><a href="../">搞笑劇場</a><a href="../prompts/portrait.html">人像風格</a><a href="../prompts/figures.html" aria-current="page">公仔及貼圖</a><a href="../prompts/pets.html">寵物及食物</a></div></nav>
+<main>
+<div class="top band"><div class="wrap"><h1>公仔及貼圖 AI 生圖指令</h1><p>把自己做成盒裝公仔、扭蛋和表情貼圖，或者在照片上加一群手繪小人。</p></div></div>
+<div class="panel band"><div class="wrap">
+<div class="seg" role="group" aria-label="圖片比例"><span>圖片比例</span><button type="button" data-ar="4:5" aria-pressed="true">4:5</button><button type="button" data-ar="1:1" aria-pressed="false">1:1</button><button type="button" data-ar="9:16" aria-pressed="false">9:16</button><button type="button" data-ar="16:9" aria-pressed="false">16:9</button></div>
+</div></div>
+<div class="list band"><div class="wrap"><ol class="how"><li>改好底色字的部分，按「複製指令」。</li><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> 或 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>，上載照片再貼上。</li><li>不滿意就直接叫它改，例如「臉再像我一點」。</li></ol>
+<div class="rows">
+<article class="card" id="figure"><div class="side"><h2>我的盒裝公仔</h2><p>把自己變成玩具店貨架上的收藏公仔。</p><p class="need">需要：一張自己的全身或半身照</p><div class="fill"><label>配件<input value="珍珠奶茶、筆記型電腦、一個環保袋" data-i="0" maxlength="120"></label><label>公仔名稱<input value="週一返工俠" data-i="1" maxlength="120"></label><label>副標題<input value="附送黑眼圈" data-i="2" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">根據我上傳的照片，製作一款以我為原型的收藏公仔，裝在透明吸塑包裝盒裡。
+
+公仔保留我的髮型、五官特徵、眼鏡和衣着。盒內另外放三件代表我的配件：<mark data-v="0">珍珠奶茶、筆記型電腦、一個環保袋</mark>。
+
+紙卡包裝用鮮明的復古玩具配色，上方大字印着「<mark data-v="1">週一返工俠</mark>」，下方小字印着「<mark data-v="2">附送黑眼圈</mark>」。文字必須清晰正確，使用繁體中文。
+
+產品攝影風格，正面拍攝，柔和棚燈，淨色背景，比例 <span data-ratio>4:5</span>。</pre></article>
+<article class="card" id="gacha"><div class="side"><h2>扭蛋版的我</h2><p>五款表情，隱藏版是崩潰。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>五款動作<input value="滑手機、吃飯、扮工、瞓覺、崩潰" data-i="0" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">以我上傳的照片為原型，設計一套五款的扭蛋小公仔，排成一列拍攝，旁邊放一個打開的透明扭蛋殼。
+
+五款分別是：<mark data-v="0">滑手機、吃飯、扮工、瞓覺、崩潰</mark>。每款都要一眼認得出是我，保留髮型和衣着特色，比例約兩頭身。
+
+迷你模型質感，看得到塑膠接縫和細小塗裝，微距攝影，淨色背景，比例 <span data-ratio>4:5</span>。不要加文字。</pre></article>
+<article class="card" id="tamagotchi"><div class="side"><h2>我的專屬電子寵物機</h2><p>螢幕裡是像素版的你，機身跟你的衣服撞色。</p><p class="need">需要：一張看得清楚穿搭的照片</p><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">參考我上傳的照片，設計一部復古掌上電子寵物機。
+
+螢幕裡是我的像素版小人，保留髮型、衣着和一件配飾，旁邊有愛心、飯碗和睡覺的像素圖示。機身的顏色、圖案和按鍵材質取自我的衣着，例如格仔衫就變成格仔外殼。機身上有一條可愛掛繩。
+
+電子寵物機放在一張雜亂但溫馨的書桌上，用直射閃光燈拍攝，像千禧年代的數碼相機照片，比例 <span data-ratio>4:5</span>。不要出現任何品牌名稱。</pre></article>
+<article class="card" id="sticker"><div class="side"><h2>我的表情貼圖</h2><p>九款貼圖，可以剪開做 WhatsApp 或 LINE 貼圖。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>九句文字<input value="收到、OK、笑死、先不要、加班中、救命、多謝、晚安、已讀" data-i="0" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">根據我上傳的照片，設計一張 3×3 的表情貼圖，共九款，每款都是我的 Q 版角色。
+
+九款表情和文字依次是：<mark data-v="0">收到、OK、笑死、先不要、加班中、救命、多謝、晚安、已讀</mark>。
+
+九款的髮型、臉型和衣着要一致。線條乾淨，顏色簡單，每款外圍有白色描邊，背景純白，彼此有足夠間距方便剪開。文字必須是正確的繁體中文。方形 1:1。</pre></article>
+<article class="card" id="doodle"><div class="side"><h2>相片加手繪小人</h2><p>保留原相，上面多了一群小人在搗蛋。</p><p class="need">需要：任何一張生活照</p><div class="fill"><label>小人數量<input value="六" data-i="0" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">保留我上傳的照片原樣，不要改動人物、背景或顏色。
+
+在照片上面加入白色手繪線條插畫：幾個簡單可愛的小人正在跟照片裡的東西互動，例如爬上杯子、拉着衣角、在桌邊釣魚。小人數量約<mark data-v="0">六</mark>個，不要遮住人臉。
+
+線條像白色油漆筆，粗細自然、帶點手震。保持原圖比例，不要加文字。</pre></article>
+</div></div></div>
+<div class="more band"><div class="wrap"><h2>其他指令</h2><div><section><h3><a href="../">搞笑劇場</a></h3><ul><li><a href="../#museum">我是博物館文物</a></li><li><a href="../#movie">港產片海報主角</a></li><li><a href="../#drama">八點檔名場面</a></li><li><a href="../#news">突發新聞：我起床了</a></li><li><a href="../#emperor">古裝版我的日常</a></li><li><a href="../#wrongjob">選錯職業的我</a></li><li><a href="../#elder">長輩早安圖</a></li></ul></section><section><h3><a href="../prompts/portrait.html">人像風格</a></h3><ul><li><a href="../prompts/portrait.html#animal">我最像哪種動物</a></li><li><a href="../prompts/portrait.html#eighties">80年代的我</a></li><li><a href="../prompts/portrait.html#y2k">Y2K 魚眼仰拍</a></li><li><a href="../prompts/portrait.html#tarot">今日運勢塔羅牌</a></li><li><a href="../prompts/portrait.html#blueprint">拆解我的靈魂</a></li></ul></section><section><h3><a href="../prompts/pets.html">寵物及食物</a></h3><ul><li><a href="../prompts/pets.html#petceo">我家毛孩是總裁</a></li><li><a href="../prompts/pets.html#pethuman">如果毛孩是人</a></li><li><a href="../prompts/pets.html#petid">寵物證件照</a></li><li><a href="../prompts/pets.html#catcity">巨貓佔領城市</a></li><li><a href="../prompts/pets.html#animaloffice">動物上班族</a></li><li><a href="../prompts/pets.html#foodworld">食物微縮世界</a></li><li><a href="../prompts/pets.html#foodluxury">平民小吃變名牌廣告</a></li></ul></section></div></div></div>
+<div class="about band"><div class="wrap"><h2>玩之前</h2>
+<p>只用自己的照片，或者先得到對方同意。不要上載證件、小朋友的照片，或者有地址和車牌的照片。</p>
+<p>同一個指令每次的結果都不同。中文字偶爾會出錯，可以叫 AI 只改那幾個字，或者自己在手機補回。</p>
+<p>玩法參考 Threads 上流行的題材，指令由本站自行編寫。成品發佈時最好註明是 AI 生成。</p></div></div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('已複製')}catch(e){const a=document.createElement('textarea');a.value=s;(document.querySelector('dialog[open]')||document.body).append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'已複製':'複製不到，請長按文字自行複製')}}
+
+const setAr=r=>{$$('[data-ar]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ar===r));$$('[data-ratio]').forEach(x=>x.textContent=r)};
+$$('[data-ar]').forEach(b=>b.onclick=()=>{setAr(b.dataset.ar);try{sessionStorage.ar=b.dataset.ar}catch(e){}});
+try{if($(`[data-ar="${sessionStorage.ar}"]`))setAr(sessionStorage.ar)}catch(e){}
+$$('.fill input').forEach(i=>{const d=i.value,m=$(`mark[data-v="${i.dataset.i}"]`,i.closest('.card'));i.oninput=()=>m.textContent=i.value.trim()||d;i.oninput()});
+$('.rows').onclick=e=>{const b=e.target.closest('[data-copy]');if(b)copy($('pre',b.closest('.card')).textContent)};
+</script>
+</body>
+</html>
