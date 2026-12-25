@@ -52,10 +52,10 @@ def dump(data):
 misses = 0  # downloads failed in a row
 
 
-def download(ticker, now):
+def download(ticker, now, days=12 * 366, interval='1d'):
     global misses
     tries = 4 if misses < 4 else 1  # if Yahoo is down, don't keep waiting for every fund
-    q = urllib.parse.urlencode({'period1': int(now) - 12 * 366 * 86400, 'period2': int(now) + 86400, 'interval': '1d'})
+    q = urllib.parse.urlencode({'period1': int(now) - days * 86400, 'period2': int(now) + 86400, 'interval': interval})
     last = None
     for attempt in range(tries):
         host = 'query1' if attempt % 2 == 0 else 'query2'
@@ -72,6 +72,36 @@ def download(ticker, now):
                 time.sleep(5 * 2 ** attempt)
     misses += 1
     raise RuntimeError(f'download failed: {last}')
+
+
+def fill_yesterday(raw, ticker, now, fetch):
+    """Yahoo leaves a coin's daily close blank for some hours after the day ends
+    (midnight UTC). Until it appears, use the last hourly price of that day. The
+    next update replaces it with the daily close."""
+    res = raw['chart']['result'][0]
+    today = int(now) // 86400 * 86400
+    start = today - 86400
+    closes, adjusted = res['indicators']['quote'][0]['close'], res['indicators']['adjclose'][0]['adjclose']
+    if any(start <= t < today and c and a for t, c, a in zip(res['timestamp'], closes, adjusted)):
+        return
+    try:
+        hourly = fetch(ticker, now, 3, '1h')['chart']['result'][0]
+        last = [c for t, c in zip(hourly['timestamp'], hourly['indicators']['quote'][0]['close'])
+                if today - 3600 <= t < today and c]
+    except Exception as e:
+        print(f'NOTE   {ticker}: no hourly prices ({e})')
+        return
+    if not last:
+        print(f'NOTE   {ticker}: no hourly price for the end of yesterday')
+        return
+    at = next((i for i, t in enumerate(res['timestamp']) if t >= start), len(closes))
+    if at < len(closes) and res['timestamp'][at] < today:  # the day is listed, but blank
+        closes[at] = adjusted[at] = last[-1]
+    else:
+        res['timestamp'].insert(at, start)
+        closes.insert(at, last[-1])
+        adjusted.insert(at, last[-1])
+    print(f'NOTE   {ticker}: yesterday\'s close taken from hourly prices')
 
 
 def parse(raw, now, keep=KEEP):
@@ -128,7 +158,10 @@ def run(fetch=download, now=None, out=OUT):
     failed = {}
     for t in MAX_AGE:
         try:
-            new = parse(fetch(t, now), now, KEEP_CRYPTO if t in CRYPTO else KEEP)
+            raw = fetch(t, now)
+            if t in CRYPTO:
+                fill_yesterday(raw, t, now, fetch)
+            new = parse(raw, now, KEEP_CRYPTO if t in CRYPTO else KEEP)
             check(t, new, data['prices'].get(t), now)
             data['prices'][t] = new
             print(f'OK     {t}: up to {new["dates"][-1]}')
