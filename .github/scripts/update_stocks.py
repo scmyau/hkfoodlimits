@@ -52,7 +52,7 @@ def dump(data):
         if not same:
             full.append(t)
         rows.append(f'{json.dumps(t)}:{json.dumps({**v, "dates": same or v["dates"]}, separators=(",", ":"))}')
-    head = json.dumps({k: data[k] for k in ('updated', 'checked', 'failed')})[:-1]
+    head = json.dumps({k: data[k] for k in ('updated', 'checked', 'failed', 'vix') if k in data})[:-1]
     return f'{PREFIX}{head},"prices":{{\n' + ',\n'.join(rows) + '\n}};\n'
 
 
@@ -168,6 +168,45 @@ def check(ticker, new, old, now):
             raise ValueError(f'does not agree with the prices already shown ({len(bad)} of {len(both)} recent days differ)')
 
 
+def update_vix(fetch, now, out):
+    """stocks/vix-data.js: VIX closes and SPY adjusted closes since SPY began in 1993."""
+    vix, spy = (dict(zip(x['dates'], x['close'])) for x in
+                (parse(fetch(t, now, 36 * 366), now, 99999) for t in ('%5EVIX', 'SPY')))
+    dates = sorted(set(vix) & set(spy))  # VIX is also quoted on some US holidays
+    new = {'dates': dates, 'vix': [round(vix[d], 2) for d in dates], 'spy': [round(spy[d], 3) for d in dates]}
+    text = out.read_text(encoding='utf-8') if out.exists() else ''
+    old = json.loads(text[len('window.VIX='):].rstrip().rstrip(';')) if text else None
+    if len(dates) < (len(old['dates']) if old else 8500) - 5:
+        raise ValueError(f'only {len(dates)} days of prices')
+    age = (dt.datetime.fromtimestamp(now, dt.timezone.utc).date() - dt.date.fromisoformat(dates[-1])).days
+    if age > 6:
+        raise ValueError(f'latest price is {dates[-1]}, {age} days old')
+    if not all(5 < v < 150 for v in new['vix']):
+        raise ValueError('a VIX close is outside 5 to 150')
+    s = new['spy']
+    if any(max(a / b, b / a) > 1.35 for a, b in zip(s, s[1:])):
+        raise ValueError('SPY changes too much in a day, possibly an unadjusted split')
+    if old:
+        if dates[-1] < old['dates'][-1]:
+            raise ValueError(f'latest price {dates[-1]} is older than the {old["dates"][-1]} already shown')
+        have = dict(zip(old['dates'], old['vix']))
+        bad = [d for d, v in zip(dates, new['vix']) if d in have and abs(v - have[d]) > 0.05]
+        if len(bad) > 5:
+            raise ValueError(f'VIX does not agree with the closes already shown ({len(bad)} days differ)')
+    term = {}  # the 9-day and 3-month versions; the page leaves them out if missing
+    for name in ('VIX9D', 'VIX3M'):
+        try:
+            x = parse(fetch('%5E' + name, now, 30), now)
+            if x['dates'][-1] == dates[-1]:
+                term[name] = round(x['close'][-1], 2)
+        except Exception as e:
+            print(f'NOTE   {name}: not available ({e})')
+    stamp = dt.datetime.fromtimestamp(now, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    out.write_text(f'window.VIX={json.dumps({"updated": stamp, "term": term, **new}, separators=(",", ":"))};\n', encoding='utf-8', newline='\n')
+    print(f'OK     VIX: up to {dates[-1]}')
+    return {'date': dates[-1], 'close': new['vix'][-1]}
+
+
 def run(fetch=download, now=None, out=OUT):
     now = now or time.time()
     data = load(out.read_text(encoding='utf-8'))
@@ -189,8 +228,13 @@ def run(fetch=download, now=None, out=OUT):
         except Exception as e:
             failed[t] = str(e) or repr(e)
             print(f'FAILED {t}: {failed[t]}')
+    try:
+        data['vix'] = update_vix(fetch, now, out.with_name('vix-data.js'))
+    except Exception as e:
+        failed['VIX'] = str(e) or repr(e)
+        print(f'FAILED VIX: {failed["VIX"]}')
     stamp = dt.datetime.fromtimestamp(now, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    if len(failed) < len(MAX_AGE):
+    if any(t not in failed for t in MAX_AGE):
         data['updated'] = stamp
     data['checked'], data['failed'] = stamp, sorted(failed)
     out.write_text(dump(data), encoding='utf-8', newline='\n')

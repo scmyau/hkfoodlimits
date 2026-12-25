@@ -74,6 +74,8 @@ function say(c,mf,ms,g,u){
  const pos=p>Math.max(a,b)?'高過兩條平均線':p<Math.min(a,b)?'低過兩條平均線':'喺兩條平均線之間';
  return '短線平均而家喺長線平均'+(up?'之上':'之下')+'，收市價'+pos+'。'+trend;
 }
+// VIX on the overview. The rule itself is on vix.html.
+const vixBar=({close:v,date})=>`<a class="vixbar" href="vix.html"><span>VIX 恐慌指數 <b>${v.toFixed(2)}</b> ${v>40?'高過40：加注區':v>30?'高過30：買入區':v<=14?'14或以下：賣出區':'未到買入位30'}<br><small>${date} 收市 · 30買入、40加注、14賣出</small></span>${v>30?'<img src="vix-meme.svg" width="640" height="400" alt="「只是技術調整，不用怕」">':''}</a>`;
 function ticks(lo,hi,n){const raw=(hi-lo)/n,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(k=>k*m>=raw)*m,o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-6;v+=st)o.push(+v.toFixed(8));return o}
 function logTicks(lo,hi){const o=[];for(let k=Math.floor(Math.log10(lo));10**k<=hi;k++)for(const m of [1,2,5]){const v=m*10**k;if(v>=lo&&v<=hi)o.push(+v.toPrecision(3))}return o.length<3?ticks(lo,hi,5):o}
 const BACK={};                                 // days each chart is scrolled back from the latest
@@ -161,7 +163,7 @@ function render(){
   V[t]={dates,close,mf,ms,gaps,f,s,type};
   over+=`<a href="${HOME?page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'未夠數據':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
  const tip='價錢係最新實際收市價（未就股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比係當日升跌，▲ ▼ 係均線交叉狀態。'+(REF?'底行係2026年9月21日（CNBC 報道名單當日）收市價，同埋由嗰日到而家嘅升跌，未計股息。':'')+(HOME?'撳一下就會打開嗰張走勢圖。':'撳一下就會跳去嗰張走勢圖。');
- document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(REF?'<div id="exp"></div>':'')+(HOME?'':html);
+ document.getElementById('grid').innerHTML=(HOME&&D.vix?vixBar(D.vix):'')+'<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(REF?'<div id="exp"></div>':'')+(HOME?'':html);
  if(REF)experiment(document.getElementById('exp'));
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));

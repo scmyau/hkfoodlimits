@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIX 恐慌指數買賣規則 | 30買入、40加注、14賣出 回測</title>
+<meta name="description" content="VIX 恐慌指數最新收市、每日買賣狀態，同埋「升穿30買入、升穿40加注、跌到14賣出」規則由1993年至今嘅回測、走勢圖同每次買賣紀錄，每日更新。">
+<link rel="canonical" href="https://tools.simon-yau.com/stocks/vix.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VIX 恐慌指數買賣規則 | 30買入、40加注、14賣出 回測">
+<meta property="og:description" content="VIX 恐慌指數最新收市、每日買賣狀態，同埋「升穿30買入、升穿40加注、跌到14賣出」規則由1993年至今嘅回測、走勢圖同每次買賣紀錄，每日更新。">
+<meta property="og:url" content="https://tools.simon-yau.com/stocks/vix.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3f5f94">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stocks.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://tools.simon-yau.com/stocks/vix.html", "name": "VIX 恐慌指數：30買、40加、14賣", "description": "VIX 恐慌指數最新收市、每日買賣狀態，同埋「升穿30買入、升穿40加注、跌到14賣出」規則由1993年至今嘅回測、走勢圖同每次買賣紀錄，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+</head>
+<body data-page="vix">
+<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="../">AI 生圖指令</a><a href="./" aria-current="true">均線交叉</a></nav></div></header>
+<nav class="st" aria-label="市場"><div class="st-in"><a href="./">一覽</a><a href="us.html">美股</a><a href="vintage.html">大摩15隻</a><a href="world.html">港股及環球</a><a href="commodities.html">商品及債券</a><a href="crypto.html">加密貨幣</a><a href="vix.html" aria-current="page">VIX</a></div></nav>
+<main>
+<div class="top band"><div class="wrap"><h1>VIX 恐慌指數：30買、40加、14賣</h1><p>恐慌嗰陣買，平靜嗰陣賣：VIX 收市升穿30買入，升穿40再加注，跌到14就賣出。</p><p id="status" class="status" role="status"></p></div></div>
+<div class="cards band"><div class="wrap"><div id="now"></div><div id="result"></div>
+<section id="chart"><h2 class="grp">VIX 同 SPY 走勢</h2>
+<div class="seg" role="group" aria-label="圖表時段"><button data-v="252">1年</button><button data-v="1260">5年</button><button data-v="2520">10年</button><button data-v="99999">全部</button></div>
+<div class="key" id="vkey"></div><div id="vplot" tabindex="0" role="group" aria-label="上圖係 VIX，下圖係 SPY 同買賣位置。可用左右鍵逐日查看。"></div></section>
+<div id="rounds"></div>
+<h2 class="grp">五個常見 VIX 用法，數據點講？</h2><p class="gnote">以下係市場上常聽到嘅講法，逐個用標普500 ETF（SPY）測試。訊號以收市計，下一個交易日收市成交，未計交易費、稅項同現金利息。測試數據由1993年1月至2026年12月24日，唔會每日更新。</p><div class="grid"><section class="card"><h3>恐慌時分段買入</h3><div class="state n">部分支持</div><p class="say"><b>講法：</b>VIX 升到35至40，多數已接近短期底部。</p><p class="say"><b>結果：</b>VIX 有19次由平靜（25以下）升穿35。有足一年數據嘅18次之中，15次一年後錄得升幅，平均升18.8%；任何一日買入嘅平均係12.1%。</p><p class="say"><b>但係：</b>19次之中有7次，買入後一年內再跌超過10%，2008年嗰次再跌42.5%。所以「分段」比「撈底」重要。</p></section><section class="card"><h3>VIX 太低要小心</h3><div class="state d">數據唔支持</div><p class="say"><b>講法：</b>VIX 長時間低過14，一有壞消息跌幅就會放大。</p><p class="say"><b>結果：</b>VIX 喺14或以下時，之後三個月曾經跌10%以上嘅機會係4%，所有日子平均係14%。連續60日低過14之後，未試過三個月內跌10%。</p><p class="say"><b>但係：</b>平靜期可以突然完結，而且呢類時段唔多。低 VIX 唔代表危險，亦唔係加槓桿嘅理由。</p></section><section class="card"><h3>用 VIX 調節注碼</h3><div class="state g">支持：減少跌幅</div><p class="say"><b>講法：</b>VIX 15或以下時持有正常倉位，升到30就減半。</p><p class="say"><b>結果：</b>最大跌幅明顯細咗，代價係回報亦低咗。</p><p class="say"><div class="etab"><table><thead><tr><th></th><th>平均每年</th><th>最大跌幅</th></tr></thead><tbody><tr><td>一直持有</td><td>+10.6%</td><td>-55%</td></tr><tr><td>按 VIX 減注</td><td>+7.8%</td><td>-37%</td></tr></tbody></table></div></p><p class="say"><b>簡化版：</b>每月儲 US$1,000，VIX 高過25先唔買，升穿35或回落到25先再買。結果同每月照買幾乎一樣（348萬對351萬美元），冇著數。</p></section><section class="card"><h3>短期恐慌高過長期就減倉</h3><div class="state n">部分支持</div><p class="say"><b>講法：</b>9日 VIX（VIX9D）高過 VIX，代表恐慌集中喺眼前，要即刻減倉。平時應該係 VIX9D 低過 VIX，VIX 又低過三個月嘅 VIX3M。</p><p class="say"><b>結果：</b>2011年至今，減半倉位令最大跌幅細咗，但回報亦低咗。</p><p class="say"><div class="etab"><table><thead><tr><th></th><th>平均每年</th><th>最大跌幅</th></tr></thead><tbody><tr><td>一直持有</td><td>+13.7%</td><td>-34%</td></tr><tr><td>出現時減半</td><td>+11.6%</td><td>-21%</td></tr><tr><td>出現時清倉</td><td>+9.1%</td><td>-17%</td></tr></tbody></table></div></p><p class="say"><b>但係：</b>有26%嘅日子都出現呢個情況，之後三個月平均仲升4.9%，高過平時嘅3.0%。佢唔係可靠嘅危機訊號。</p><p class="say"><span id="term"></span></p></section><section class="card"><h3>平時買保險，貴時賣保險</h3><div class="state n">只能測試一半</div><p class="say"><b>講法：</b>VIX 低時期權平，適合買認沽期權（put）對沖；VIX 高時期權貴，適合賣備兌認購期權（covered call）。</p><p class="say"><b>賣 covered call：</b>用 covered call ETF（XYLD）粗略代替，2013年至今回報都低過一直持有 SPY，因為恐慌之後嘅反彈亦賣咗出去。</p><p class="say"><div class="etab"><table><thead><tr><th></th><th>平均每年</th><th>最大跌幅</th></tr></thead><tbody><tr><td>一直持有 SPY</td><td>+14.0%</td><td>-34%</td></tr><tr><td>VIX 高過30先轉 XYLD</td><td>+12.5%</td><td>-34%</td></tr><tr><td>VIX 高過20先轉 XYLD</td><td>+11.3%</td><td>-34%</td></tr><tr><td>一直持有 XYLD</td><td>+8.2%</td><td>-33%</td></tr></tbody></table></div></p><p class="say"><b>買 put：</b>冇歷史期權價，未能測試。VIX 低只代表保費相對平，唔代表對沖一定抵。<span id="cheap"></span></p></section></div></div></div>
+<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>VIX 反映市場預期標普500未來30日嘅波幅，俗稱恐慌指數。通常股市急跌嗰陣 VIX 會急升，平靜嗰陣就會慢慢回落。</p><p>VIX 高唔代表已經見底。2007年8月嗰次升穿30之後，跟規則買入嘅貨帳面一度蝕超過四成，要等到2012年先跌返到14。</p><p>30、40同14係睇返歷史先揀得出嘅數字，而且次數好少，所以過往每次賺錢都唔代表下次會一樣。VIX 本身唔可以直接買賣，呢頁用 SPY 計算。</p></div></div>
+</main>
+<footer class="band"><div class="wrap" id="foot">數據來源：Yahoo Finance，VIX 收市指數及 SPY 調整後收市價（計入股息再投資），由1993年1月起。每日更新。本頁只供資訊，唔構成投資建議。過往表現唔代表將來回報。</div></footer>
+<script src="vix-data.js"></script>
+<script src="vix.js"></script>
+</body>
+</html>

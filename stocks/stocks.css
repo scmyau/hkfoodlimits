@@ -56,3 +56,16 @@ footer{padding-block:26px 36px;font-size:14px;color:var(--mute)}
 .msg{color:var(--amber)}
 [hidden]{display:none!important}
 .read p+p{margin-top:12px}
+/* VIX */
+.vnow{display:grid;gap:24px 40px;align-items:center}.vnow.hot{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.vnow>div{max-width:640px}
+.vnow figure{margin:0}.vnow img,.vixbar img{display:block;width:100%;height:auto;border-radius:8px}
+.scale{position:relative;height:12px;margin:26px 0 50px}.scale i{position:absolute;inset-block:0}.scale span{position:absolute;top:18px;transform:translateX(-50%);font-size:13.5px;line-height:1.35;text-align:center;color:var(--mute)}.scale b{position:absolute;top:-6px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.demo{background:var(--warnbg);color:var(--amber);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:18px}.demo a{color:inherit}
+.lead{max-width:46em}#chart{scroll-margin-top:12px}#chart .key{min-height:52px}.key i.hold{height:12px;border:0;background:#e3eaf5}
+#vplot{margin-top:10px;touch-action:pan-y}#vplot svg{display:block}#vplot text{font:12px var(--sans);fill:var(--mute)}
+.lnk{min-height:36px;padding:0;border:0;background:none;color:var(--slate);text-decoration:underline;font:inherit}.lnk:hover{background:none;color:var(--ink)}
+.vixbar{display:grid;gap:14px;max-width:640px;margin-bottom:28px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);text-decoration:none}.vixbar:hover{border-color:var(--slate);background:var(--panel)}.vixbar b{font-size:20px;font-weight:600;margin-inline:4px}
+#chart+#rounds~.grid,.wrap>.grid{align-items:start}.card .etab table{margin:10px 0 4px}
+.key i.dot{width:10px;height:10px;border:0;border-radius:50%}.dt,#rounds td{white-space:nowrap}@media(max-width:560px){.dt span{display:none}}
+.from{align-items:center;margin-bottom:18px}.from span{margin-right:6px;font-size:15px}
+@media(max-width:560px){.from span{flex-basis:100%}}
