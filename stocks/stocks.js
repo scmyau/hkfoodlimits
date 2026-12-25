@@ -7,6 +7,7 @@ for(const t in P||{})if(typeof P[t].dates==='string')P[t].dates=P[P[t].dates].da
 const ALL=[
  ['us','美股指數',['SPY','QQQ','DIA','IWM']],
  ['us','美股七巨頭',['AAPL','MSFT','GOOGL','AMZN','NVDA','META','TSLA']],
+ ['vintage','Morgan Stanley 15 Vintage Values 2027',['GOOGL','AMZN','AAPL','KO','DT','LLY','EQIX','HONA','KEYS','FWONK','LPLA','MCK','TRU','V','WMB']],
  ['world','香港及中國',['2800.HK','3033.HK','FXI','MCHI','ASHR']],
  ['world','亞洲其他地區',['EWJ','EWY','0050.TW','INDA','EWS']],
  ['world','歐洲',['ISF.L','EWG','EWQ','VGK']],
@@ -16,9 +17,12 @@ const ALL=[
  ['crypto','加密貨幣',['BTC-USD','ETH-USD','BNB-USD','SOL-USD','XRP-USD','ADA-USD','DOGE-USD','LTC-USD','ETC-USD','ZEC-USD']]
 ];
 const PAGE=document.body.dataset.page,HOME=PAGE==='index',GROUPS=ALL.filter(g=>HOME||g[0]===PAGE),MINE=GROUPS.flatMap(g=>g[2]),CLOSE=PAGE==='crypto'?'每日價格':'調整後收市價';
-const NAMES={'AAPL':'AAPL（蘋果）','MSFT':'MSFT（微軟）','GOOGL':'GOOGL（Alphabet，Google 母公司）','AMZN':'AMZN（亞馬遜）','NVDA':'NVDA（英偉達）','META':'META（Meta，Facebook 母公司）','TSLA':'TSLA（特斯拉）','3033.HK':'3033.HK（南方恒生科技 ETF）','FXI':'FXI（富時中國50 ETF）','MCHI':'MCHI（MSCI中國 ETF）','ASHR':'ASHR（滬深300 ETF）','EWY':'EWY（MSCI韓國 ETF）','INDA':'INDA（MSCI印度 ETF）','EWS':'EWS（MSCI新加坡 ETF）','EWG':'EWG（MSCI德國 ETF）','EWQ':'EWQ（MSCI法國 ETF）','EWA':'EWA（MSCI澳洲 ETF）','EWC':'EWC（MSCI加拿大 ETF）','EWZ':'EWZ（MSCI巴西 ETF）','SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','DIA':'DIA（道瓊斯工業平均 ETF）','IWM':'IWM（羅素2000小型股 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）','EWJ':'EWJ（MSCI日本 ETF）','ISF.L':'ISF（富時100 ETF，倫敦上市，以便士計）','VGK':'VGK（富時歐洲 ETF）','GLD':'GLD（黃金 ETF）','SLV':'SLV（白銀 ETF）','USO':'USO（原油基金，追蹤期貨）','TLT':'TLT（美國20年以上國債 ETF）','BTC-USD':'BTC（比特幣，美元計）','ETH-USD':'ETH（以太幣，美元計）','BNB-USD':'BNB（幣安幣，美元計）','SOL-USD':'SOL（Solana，美元計）','XRP-USD':'XRP（瑞波幣，美元計）','ADA-USD':'ADA（Cardano，美元計）','DOGE-USD':'DOGE（狗狗幣，美元計）','LTC-USD':'LTC（萊特幣，美元計）','ETC-USD':'ETC（以太經典，美元計）','ZEC-USD':'ZEC（Zcash，美元計）'};
-const SHORT={'AAPL':'蘋果','MSFT':'微軟','GOOGL':'Google','AMZN':'亞馬遜','NVDA':'英偉達','META':'Meta','TSLA':'特斯拉','3033.HK':'恒生科技','FXI':'中國50','MCHI':'中國','ASHR':'滬深300','EWY':'韓國','INDA':'印度','EWS':'新加坡','EWG':'德國','EWQ':'法國','EWA':'澳洲','EWC':'加拿大','EWZ':'巴西','SPY':'標普500','QQQ':'納指100','DIA':'道指','IWM':'羅素2000','2800.HK':'恒生指數','0050.TW':'台灣50','EWJ':'日本','ISF.L':'富時100','VGK':'歐洲','GLD':'黃金','SLV':'白銀','USO':'原油','TLT':'美國長債','BTC-USD':'比特幣','ETH-USD':'以太幣','BNB-USD':'幣安幣','SOL-USD':'Solana','XRP-USD':'瑞波幣','ADA-USD':'Cardano','DOGE-USD':'狗狗幣','LTC-USD':'萊特幣','ETC-USD':'以太經典','ZEC-USD':'Zcash'};
+const NAMES={'KO':'KO（可口可樂）','DT':'DT（Dynatrace，軟件監察）','LLY':'LLY（禮來，製藥）','EQIX':'EQIX（Equinix，數據中心）','HONA':'HONA（Honeywell Aerospace，航空航天）','KEYS':'KEYS（是德科技，測試儀器）','FWONK':'FWONK（Liberty Formula One，一級方程式）','LPLA':'LPLA（LPL Financial，理財平台）','MCK':'MCK（麥克森，藥品分銷）','TRU':'TRU（環聯 TransUnion，信貸資料）','V':'V（Visa）','WMB':'WMB（Williams，天然氣管道）','AAPL':'AAPL（蘋果）','MSFT':'MSFT（微軟）','GOOGL':'GOOGL（Alphabet，Google 母公司）','AMZN':'AMZN（亞馬遜）','NVDA':'NVDA（英偉達）','META':'META（Meta，Facebook 母公司）','TSLA':'TSLA（特斯拉）','3033.HK':'3033.HK（南方恒生科技 ETF）','FXI':'FXI（富時中國50 ETF）','MCHI':'MCHI（MSCI中國 ETF）','ASHR':'ASHR（滬深300 ETF）','EWY':'EWY（MSCI韓國 ETF）','INDA':'INDA（MSCI印度 ETF）','EWS':'EWS（MSCI新加坡 ETF）','EWG':'EWG（MSCI德國 ETF）','EWQ':'EWQ（MSCI法國 ETF）','EWA':'EWA（MSCI澳洲 ETF）','EWC':'EWC（MSCI加拿大 ETF）','EWZ':'EWZ（MSCI巴西 ETF）','SPY':'SPY（標普500 ETF）','QQQ':'QQQ（納斯達克100 ETF）','DIA':'DIA（道瓊斯工業平均 ETF）','IWM':'IWM（羅素2000小型股 ETF）','2800.HK':'2800.HK（盈富基金）','0050.TW':'0050（元大台灣50）','EWJ':'EWJ（MSCI日本 ETF）','ISF.L':'ISF（富時100 ETF，倫敦上市，以便士計）','VGK':'VGK（富時歐洲 ETF）','GLD':'GLD（黃金 ETF）','SLV':'SLV（白銀 ETF）','USO':'USO（原油基金，追蹤期貨）','TLT':'TLT（美國20年以上國債 ETF）','BTC-USD':'BTC（比特幣，美元計）','ETH-USD':'ETH（以太幣，美元計）','BNB-USD':'BNB（幣安幣，美元計）','SOL-USD':'SOL（Solana，美元計）','XRP-USD':'XRP（瑞波幣，美元計）','ADA-USD':'ADA（Cardano，美元計）','DOGE-USD':'DOGE（狗狗幣，美元計）','LTC-USD':'LTC（萊特幣，美元計）','ETC-USD':'ETC（以太經典，美元計）','ZEC-USD':'ZEC（Zcash，美元計）'};
+const SHORT={'KO':'可口可樂','DT':'Dynatrace','LLY':'禮來','EQIX':'Equinix','HONA':'航空航天','KEYS':'是德科技','FWONK':'F1','LPLA':'LPL','MCK':'麥克森','TRU':'環聯','V':'Visa','WMB':'Williams','AAPL':'蘋果','MSFT':'微軟','GOOGL':'Google','AMZN':'亞馬遜','NVDA':'英偉達','META':'Meta','TSLA':'特斯拉','3033.HK':'恒生科技','FXI':'中國50','MCHI':'中國','ASHR':'滬深300','EWY':'韓國','INDA':'印度','EWS':'新加坡','EWG':'德國','EWQ':'法國','EWA':'澳洲','EWC':'加拿大','EWZ':'巴西','SPY':'標普500','QQQ':'納指100','DIA':'道指','IWM':'羅素2000','2800.HK':'恒生指數','0050.TW':'台灣50','EWJ':'日本','ISF.L':'富時100','VGK':'歐洲','GLD':'黃金','SLV':'白銀','USO':'原油','TLT':'美國長債','BTC-USD':'比特幣','ETH-USD':'以太幣','BNB-USD':'幣安幣','SOL-USD':'Solana','XRP-USD':'瑞波幣','ADA-USD':'Cardano','DOGE-USD':'狗狗幣','LTC-USD':'萊特幣','ETC-USD':'以太經典','ZEC-USD':'Zcash'};
 const NOTE={'香港及中國':'除咗 2800 同 3033 之外，呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','亞洲其他地區':'除咗 0050 之外，呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','歐洲':'除咗 ISF 之外，呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','其他地區':'呢組 ETF 喺美國上市、以美元計價，所以走勢同時反映當地股市同匯率變化。','加密貨幣':'加密貨幣每日都有交易，包括週末，所以均線以曆日計；每日價格以香港時間早上8時為界。價格波動遠比 ETF 大，交叉訊號亦會較頻密。'};
+// Closing price on the day CNBC covered the list, shown on that page only.
+const REF=PAGE==='vintage'?'2026-09-21':'',since21=t=>(P[t].price/P[t].ref-1)*100;
+const refPrice=t=>money({price:P[t].ref,currency:P[t].currency});
 function ma(c,n,type){const o=new Array(c.length).fill(null);
  if(type==='SMA'){let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];if(i>=n-1)o[i]=s/n}}
  else if(type==='EMA'){const k=2/(n+1);let e=c[0];for(let i=0;i<c.length;i++){e=i?c[i]*k+e*(1-k):c[0];if(i>=n-1)o[i]=e}}
@@ -95,7 +99,7 @@ function draw(t){
  box.onscroll=()=>{if(Math.abs(box.scrollLeft-rest[t])<1)return;rest[t]=-9;const max=box.scrollWidth-box.clientWidth,b=max-box.scrollLeft<2?0:max>0?Math.min(most,Math.max(0,Math.round((1-box.scrollLeft/max)*most))):0;if(b===back(t))return;BACK[t]=b;if(!wait[t]){wait[t]=1;requestAnimationFrame(()=>{wait[t]=0;if(el(t,'plot')===box)draw(t)})}};
  const nav=el(t,'move'),b=back(t);nav.children[0].disabled=b>=most;nav.children[2].disabled=nav.children[3].disabled=b<=0;
  nav.children[1].textContent=v.dates[i0].slice(0,7)+' 至 '+v.dates[i1].slice(0,7);
- el(t,'about').innerHTML=(show?cross.length?'<span class="up">▲</span> 黃金交叉　<span class="down">▼</span> 死亡交叉。':'呢段時間內兩條線冇交叉。':`呢段時間有${cross.length}次交叉，太密所以唔逐個標示；揀短啲時段就會見到。`)+'細圖係兩線差距（%），零線以上為黃金交叉。'+(lg?'價格用對數刻度：相同高度代表相同升跌幅。':'');
+ el(t,'about').innerHTML=(show?cross.length?'<span class="up">▲</span> 黃金交叉　<span class="down">▼</span> 死亡交叉。':gs.length?'呢段時間內兩條線冇交叉。':'未有足夠日數計長線平均。':`呢段時間有${cross.length}次交叉，太密所以唔逐個標示；揀短啲時段就會見到。`)+'細圖係兩線差距（%），零線以上為黃金交叉。'+(lg?'價格用對數刻度：相同高度代表相同升跌幅。':'');
 }
 let drag=null;const wait={},rest={};
 function move(t,b){BACK[t]=Math.max(0,Math.min(size(t).most,b));setup(t)}
@@ -110,22 +114,22 @@ function render(){
  let html='',over='';
  for(const[page,group,list]of GROUPS){const have=list.filter(t=>P[t]);if(!have.length)continue;over+=`<h3>${group}</h3>`;html+=`<h2 class="grp">${group}</h2>${NOTE[group]?`<p class="gnote">${NOTE[group]}</p>`:''}<div class="grid">`;for(const t of have){const{dates,close}=P[t],mf=ma(close,f,type),ms=ma(close,s,type),gaps=[];
   for(let i=0;i<close.length;i++)gaps.push(mf[i]!=null&&ms[i]!=null?(mf[i]/ms[i]-1)*100:null);
-  const valid=gaps.filter(x=>x!=null),last=valid[valid.length-1],golden=last>0;
-  const pct=(valid.filter(x=>x<last).length/valid.length*100).toFixed(1);
+  const valid=gaps.filter(x=>x!=null),last=valid[valid.length-1],golden=last>0,few=last==null;   // few = too new for the long average
+  const pct=few?'–':(valid.filter(x=>x<last).length/valid.length*100).toFixed(1)+'%';
   let since=dates[dates.length-1];for(let i=gaps.length-1;i>0;i--){if(gaps[i]==null||gaps[i-1]==null)break;if((gaps[i]>0)!==(gaps[i-1]>0)){since=dates[i];break}since=dates[i-1]}
-  html+=`<section class="card" id="c-${t}"><h3>${NAMES[t]}</h3><div class="state ${golden?'g':'d'}">${golden?'黃金交叉':'死亡交叉'}</div>
-  <div class="gap">${last>=0?'+':''}${last.toFixed(2)}%</div><p>${f}日${type}相對${s}日${type}差距</p>
-  <p class="say">${say(close,mf,ms,gaps,crypto(t)?'日':'個交易日')}</p>
+  html+=`<section class="card" id="c-${t}"><h3>${NAMES[t]}</h3><div class="state ${few?'n':golden?'g':'d'}">${few?'未夠數據':golden?'黃金交叉':'死亡交叉'}</div>
+  <div class="gap">${sign(last)}</div><p>${f}日${type}相對${s}日${type}差距</p>
+  <p class="say">${few?`上市至今只有${close.length}個交易日，未夠計${s}日平均。可以揀日數較短嘅組合。`:say(close,mf,ms,gaps,crypto(t)?'日':'個交易日')}</p>
   <div class="key" data-t="${t}"></div>
   <div class="move" data-t="${t}"><button data-m="1">◀ 較早</button><span></span><button data-m="-1">較近 ▶</button><button data-m="0">最新</button></div>
   <div class="plot" data-t="${t}" tabindex="0" role="group" aria-label="${NAMES[t]} 收市價、${f}日${type}同${s}日${type}走勢圖。可以左右捲動，或用左右鍵逐日查看。"><div class="track"><div class="stick"></div></div></div>
   <p class="note about" data-t="${t}"></p>
-  <table><tr><td>${CLOSE}</td><td>${num(close[close.length-1])}</td></tr><tr><td>${f}日${type}</td><td>${num(mf[mf.length-1])}</td></tr>
-  <tr><td>${s}日${type}</td><td>${num(ms[ms.length-1])}</td></tr><tr><td>歷史百分位（近${Math.round(dates.length/(crypto(t)?365:250))}年）</td><td>${pct}%</td></tr>
-  <tr><td>今次狀態自</td><td>${since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
+  <table>${REF&&P[t].ref?`<tr><td>${REF} 收市價（參考）</td><td>${refPrice(t)}</td></tr><tr><td>最新收市價</td><td>${money(P[t])}</td></tr><tr><td>自 ${REF} 升跌</td><td class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</td></tr>`:''}<tr><td>${CLOSE}</td><td>${num(close[close.length-1])}</td></tr><tr><td>${f}日${type}</td><td>${num(mf[mf.length-1])}</td></tr>
+  <tr><td>${s}日${type}</td><td>${num(ms[ms.length-1])}</td></tr><tr><td>歷史百分位（近${Math.round(dates.length/(crypto(t)?365:250))}年）</td><td>${pct}</td></tr>
+  <tr><td>今次狀態自</td><td>${few?'–':since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
   V[t]={dates,close,mf,ms,gaps,f,s,type};
-  over+=`<a href="${HOME?page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${golden?'up':'down'}">${golden?'▲ 黃金':'▼ 死亡'}</small></a>`;}html+='</div>'}
- const tip='價錢係最新實際收市價（未就股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比係當日升跌，▲ ▼ 係均線交叉狀態。'+(HOME?'撳一下就會打開嗰張走勢圖。':'撳一下就會跳去嗰張走勢圖。');
+  over+=`<a href="${HOME?page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'未夠數據':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
+ const tip='價錢係最新實際收市價（未就股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比係當日升跌，▲ ▼ 係均線交叉狀態。'+(REF?'底行係2026年9月21日（CNBC 報道名單當日）收市價，同埋由嗰日到而家嘅升跌，未計股息。':'')+(HOME?'撳一下就會打開嗰張走勢圖。':'撳一下就會跳去嗰張走勢圖。');
  document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(HOME?'':html);
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));

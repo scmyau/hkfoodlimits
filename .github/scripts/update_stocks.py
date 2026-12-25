@@ -21,13 +21,19 @@ KEEP_CRYPTO = 3650   # crypto trades every day, so ten years is more days
 # To add a fund, add it here (or to CRYPTO) and to ALL, NAMES and SHORT in stocks/stocks.js.
 US = ['SPY', 'QQQ', 'DIA', 'IWM', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'FXI', 'MCHI', 'ASHR',
       'EWJ', 'EWY', 'INDA', 'EWS', 'EWG', 'EWQ', 'VGK', 'EWA', 'EWC', 'EWZ', 'GLD', 'SLV', 'USO', 'TLT']
-MAX_AGE = {**{t: 6 for t in US}, '2800.HK': 9, '3033.HK': 9, '0050.TW': 14, 'ISF.L': 7}
-YOUNG = ['3033.HK']  # less than ten years old
+# Morgan Stanley Vintage Values 2027, apart from GOOGL, AMZN and AAPL above.
+VINTAGE = ['KO', 'DT', 'LLY', 'EQIX', 'HONA', 'KEYS', 'FWONK', 'LPLA', 'MCK', 'TRU', 'V', 'WMB']
+# The page compares them with the actual closing price on the day CNBC covered the list.
+REF_DAY = '2026-09-21'
+REF = VINTAGE + ['GOOGL', 'AMZN', 'AAPL']
+MAX_AGE = {**{t: 6 for t in US + VINTAGE}, '2800.HK': 9, '3033.HK': 9, '0050.TW': 14, 'ISF.L': 7}
+# Less than ten years old, with the fewest days of prices to accept the first time.
+YOUNG = {'3033.HK': 1500, 'DT': 1500, 'HONA': 100}  # HONA was listed in June 2026
 CRYPTO = ['BTC-USD', 'ETH-USD', 'BNB-USD', 'SOL-USD', 'XRP-USD', 'ADA-USD', 'DOGE-USD', 'LTC-USD', 'ETC-USD', 'ZEC-USD']
 MAX_AGE.update({t: 4 for t in CRYPTO})
 # A price that changes by more than this many times in a day, up or down, is
 # treated as bad data. These have had very large real moves.
-MAX_JUMP = {**{t: 1.6 for t in ('SLV', 'USO', 'EWZ', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA')}, **{t: 5 for t in CRYPTO}}
+MAX_JUMP = {**{t: 1.6 for t in ('SLV', 'USO', 'EWZ', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', *VINTAGE)}, **{t: 5 for t in CRYPTO}}
 
 
 def load(text):
@@ -123,7 +129,7 @@ def parse(raw, now, keep=KEEP):
     # The latest price and the day's change use actual prices, as quoted in the news. Adjusted
     # prices would add the dividend on the day a fund pays one.
     change = round((actual[dates[-1]] / actual[dates[-2]] - 1) * 100, 2)
-    return {'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change,
+    return {'ref': actual.get(REF_DAY), 'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change,
             'price': round(actual[dates[-1]], 4 if actual[dates[-1]] >= 10 else 6), 'currency': meta['currency']}
 
 
@@ -131,7 +137,7 @@ def check(ticker, new, old, now):
     d, c = new['dates'], new['close']
     # Newer funds and coins have a shorter history, but it should not shrink.
     keep = KEEP_CRYPTO if ticker in CRYPTO else KEEP
-    least = min(len(old['dates']), keep) - 5 if old else 1500 if ticker in CRYPTO + YOUNG else KEEP
+    least = min(len(old['dates']), keep) - 5 if old else 1500 if ticker in CRYPTO else YOUNG.get(ticker, KEEP)
     if len(d) < least:
         raise ValueError(f'only {len(d)} days of prices, expected {least}')
     age = (dt.datetime.fromtimestamp(now, dt.timezone.utc).date() - dt.date.fromisoformat(d[-1])).days
@@ -148,7 +154,7 @@ def check(ticker, new, old, now):
         a, b = dict(zip(d, c)), dict(zip(old['dates'], old['close']))
         both = [x for x in d if x in b][-250:]
         bad = [y for x, y in zip(both, both[1:]) if abs(a[y] / a[x] - b[y] / b[x]) > 0.005]
-        if len(both) < 200 or len(bad) > 5:
+        if len(both) < min(200, len(old['dates']) - 5) or len(bad) > 5:
             raise ValueError(f'does not agree with the prices already shown ({len(bad)} of {len(both)} recent days differ)')
 
 
@@ -163,6 +169,11 @@ def run(fetch=download, now=None, out=OUT):
                 fill_yesterday(raw, t, now, fetch)
             new = parse(raw, now, KEEP_CRYPTO if t in CRYPTO else KEEP)
             check(t, new, data['prices'].get(t), now)
+            ref = new.pop('ref')
+            if t in REF:
+                if not ref:
+                    raise ValueError(f'no closing price for {REF_DAY}')
+                new['ref'] = round(ref, 4)
             data['prices'][t] = new
             print(f'OK     {t}: up to {new["dates"][-1]}')
         except Exception as e:
