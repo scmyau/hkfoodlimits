@@ -25,7 +25,8 @@ US = ['SPY', 'QQQ', 'DIA', 'IWM', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META
 VINTAGE = ['KO', 'DT', 'LLY', 'EQIX', 'HONA', 'KEYS', 'FWONK', 'LPLA', 'MCK', 'TRU', 'V', 'WMB']
 # The page compares them with the actual closing price on the day CNBC covered the list.
 REF_DAY = '2026-09-21'
-REF = VINTAGE + ['GOOGL', 'AMZN', 'AAPL']
+REF = VINTAGE + ['GOOGL', 'AMZN', 'AAPL', 'SPY']
+END_DAY = '2027-09-21'  # the page's experiment runs from REF_DAY to this day
 MAX_AGE = {**{t: 6 for t in US + VINTAGE}, '2800.HK': 9, '3033.HK': 9, '0050.TW': 14, 'ISF.L': 7}
 # Less than ten years old, with the fewest days of prices to accept the first time.
 YOUNG = {'3033.HK': 1500, 'DT': 1500, 'HONA': 100}  # HONA was listed in June 2026
@@ -61,7 +62,7 @@ misses = 0  # downloads failed in a row
 def download(ticker, now, days=12 * 366, interval='1d'):
     global misses
     tries = 4 if misses < 4 else 1  # if Yahoo is down, don't keep waiting for every fund
-    q = urllib.parse.urlencode({'period1': int(now) - days * 86400, 'period2': int(now) + 86400, 'interval': interval})
+    q = urllib.parse.urlencode({'period1': int(now) - days * 86400, 'period2': int(now) + 86400, 'interval': interval, 'events': 'div,split'})
     last = None
     for attempt in range(tries):
         host = 'query1' if attempt % 2 == 0 else 'query2'
@@ -129,7 +130,16 @@ def parse(raw, now, keep=KEEP):
     # The latest price and the day's change use actual prices, as quoted in the news. Adjusted
     # prices would add the dividend on the day a fund pays one.
     change = round((actual[dates[-1]] / actual[dates[-2]] - 1) * 100, 2)
-    return {'ref': actual.get(REF_DAY), 'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change,
+    # For the experiment: actual closes from REF_DAY, dividends after it, and how many
+    # shares one share has become. Yahoo restates old prices and dividends after a split.
+    events, split = res.get('events', {}), 1
+    for s in events.get('splits', {}).values():
+        if day(s['date']) > REF_DAY:
+            split *= s['numerator'] / s['denominator']
+    div = sorted([day(x['date']), round(x['amount'], 6)] for x in events.get('dividends', {}).values()
+                 if REF_DAY < day(x['date']) <= END_DAY)
+    track = [round(actual[d], 4) for d in dates if REF_DAY <= d <= END_DAY]
+    return {'ref': {'ref': actual.get(REF_DAY), 'track': track, 'div': div, 'split': split}, 'dates': dates, 'close': [round(prices[d], 4 if prices[d] >= 10 else 6) for d in dates], 'change': change,
             'price': round(actual[dates[-1]], 4 if actual[dates[-1]] >= 10 else 6), 'currency': meta['currency']}
 
 
@@ -171,9 +181,9 @@ def run(fetch=download, now=None, out=OUT):
             check(t, new, data['prices'].get(t), now)
             ref = new.pop('ref')
             if t in REF:
-                if not ref:
+                if not ref['ref']:
                     raise ValueError(f'no closing price for {REF_DAY}')
-                new['ref'] = round(ref, 4)
+                new.update(ref, ref=round(ref['ref'], 4))
             data['prices'][t] = new
             print(f'OK     {t}: up to {new["dates"][-1]}')
         except Exception as e:

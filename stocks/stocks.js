@@ -23,6 +23,37 @@ const NOTE={'香港及中國':'除咗 2800 同 3033 之外，呢組 ETF 喺美�
 // Closing price on the day CNBC covered the list, shown on that page only.
 const REF=PAGE==='vintage'?'2026-09-21':'',since21=t=>(P[t].price/P[t].ref-1)*100;
 const refPrice=t=>money({price:P[t].ref,currency:P[t].currency});
+// ---- experiment: EACH US dollars in each stock at the REF closing price, whole shares only ----
+const EACH=5000,END='2027-09-21',usd=v=>(v<0?'-':'')+'US$'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0}),gain=v=>(v>=0?'+':'')+usd(v),tone=v=>v>=0?'up':'down';
+function hold(t,budget){
+ const p=P[t],k=p.split||1,n=Math.floor(budget/(p.ref*k)+1e-9)*k,cost=n*p.ref,d=p.dates.filter(x=>x>=REF&&x<=END);
+ return{t,n,cost,cash:budget-cost,at:day=>{let i=d.length-1;while(i>0&&d[i]>day)i--;return n*p.track[i]},div:day=>n*p.div.reduce((s,[x,a])=>x<=day?s+a:s,0)};
+}
+function experiment(box){
+ const list=GROUPS[0][2];if(![...list,'SPY'].every(t=>P[t]&&P[t].track&&P[t].track.length>1))return;
+ const h=list.map(t=>hold(t,EACH)),all=EACH*list.length,spy=hold('SPY',all),days=P.SPY.dates.filter(x=>x>=REF&&x<=END),last=days[days.length-1];
+ const sum=f=>h.reduce((s,x)=>s+f(x),0),mine=days.map(d=>sum(x=>x.at(d)+x.div(d)+x.cash)),other=days.map(d=>spy.at(d)+spy.div(d)+spy.cash);
+ const now=mine[mine.length-1],vs=other[other.length-1],pc=v=>(v/all-1)*100,done=last>=END,gone=Math.round((new Date(last)-new Date(REF))/864e5);
+ const rows=h.map(x=>({...x,v:x.at(last),d:x.div(last)})).map(x=>({...x,g:x.v+x.d-x.cost})).sort((a,b)=>b.g/b.cost-a.g/a.cost);
+ const tr=(a,n,c,v,d,g,b)=>`<tr${b||''}><td>${a}</td><td>${n}</td><td>${usd(c)}</td><td>${usd(v)}</td><td>${d?usd(d):'–'}</td><td class="${g==null?'':tone(g)}">${g==null?'–':gain(g)+'<br>'+sign(g/c*100)}</td></tr>`;
+ box.innerHTML=`<h2 class="grp">模擬實驗：每隻投入 ${usd(EACH)}</h2>
+ <p class="gnote">假設喺2026年9月21日以收市價，每隻股票用 ${usd(EACH)} 買入最多嘅整數股，之後唔再買賣，持有到2027年9月21日。買剩嘅錢當現金保留，股息收到後亦當現金。未計稅項同交易費。</p>
+ <div class="sum"><div><small>${done?'一年後總值':'而家總值'}</small><b>${usd(now)}</b><span>投入 ${usd(all)}</span></div><div><small>${done?'一年回報':'至今回報'}</small><b class="${tone(now-all)}">${sign(pc(now))}</b><span>${gain(now-all)}</span></div><div><small>同一筆錢買標普500（SPY）</small><b class="${tone(vs-all)}">${sign(pc(vs))}</b><span>${gain(vs-all)}</span></div><div><small>進度</small><b>${done?'已完成':gone+' 日'}</b><span>${done?'2027年9月21日結算':'共365日，數據至 '+last}</span></div></div>
+ <div class="key" id="ekey"></div><div id="eplot" tabindex="0" role="img" aria-label="15隻股票組合同標普500總值走勢圖。組合而家${usd(now)}，標普500 ${usd(vs)}。"></div>
+ <div class="etab"><table><thead><tr><th>股票</th><th>股數</th><th>成本</th><th>現值</th><th>股息</th><th>賺蝕</th></tr></thead><tbody>${rows.map(x=>tr(`<b>${x.t}</b> <small>${SHORT[x.t]}</small>`,+x.n.toFixed(4),x.cost,x.v,x.d,x.g)).join('')}${tr('買剩現金','',sum(x=>x.cash),sum(x=>x.cash),0,null)}${tr('<b>總計</b>','',all,sum(x=>x.at(last)+x.cash),sum(x=>x.div(last)),now-all,' class="tot"')}</tbody></table></div>`;
+ const plot=document.getElementById('eplot'),key=document.getElementById('ekey'),W=Math.max(240,plot.clientWidth),HH=200,rw=52,n=days.length,X=i=>i/(n-1)*(W-rw);
+ let lo=Math.min(all,...mine,...other),hi=Math.max(all,...mine,...other);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const Y=v=>HH-(v-lo)/(hi-lo)*HH,path=(a,c)=>`<path d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round"/>`;
+ const nx=Math.min(n,W<420?3:5);
+ plot.innerHTML=`<svg width="${W}" height="${HH+32}" viewBox="0 -8 ${W} ${HH+32}" aria-hidden="true">${ticks(lo,hi,4).map(v=>`<line x1="0" x2="${W-rw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6ebf2"/><text x="${W-rw+6}" y="${Y(v)+4}">${v.toLocaleString('en-US')}</text>`).join('')}<line x1="0" x2="${W-rw}" y1="${Y(all)}" y2="${Y(all)}" stroke="#8597b0" stroke-dasharray="4 4"/>${path(other,FAST)}${path(mine,SLOW)}${[...Array(nx)].map((_,k)=>{const i=Math.round((n-1)*k/(nx-1));return `<text x="${X(i)}" y="${HH+18}" text-anchor="${k?k===nx-1?'end':'middle':'start'}">${days[i].slice(5)}</text>`}).join('')}<g visibility="hidden"><line y1="0" y2="${HH}" stroke="#56657d" stroke-dasharray="3 3"/></g></svg>`;
+ const hair=plot.querySelector('g');let at=n-1;
+ const read=(i,on)=>{at=i;hair.setAttribute('visibility',on?'visible':'hidden');hair.firstChild.setAttribute('x1',X(i));hair.firstChild.setAttribute('x2',X(i));
+  key.innerHTML=`<span class="day">${days[i]}${i===n-1?'（最新）':''}</span><span><i style="border-color:${SLOW}"></i>15隻股票 <b>${usd(mine[i])}</b>（${sign(pc(mine[i]))}）</span><span><i style="border-color:${FAST}"></i>標普500 <b>${usd(other[i])}</b>（${sign(pc(other[i]))}）</span><span>虛線：投入 ${usd(all)}</span>`};
+ read(n-1,false);
+ plot.onpointermove=plot.onpointerdown=e=>read(Math.min(n-1,Math.max(0,Math.round((e.clientX-plot.getBoundingClientRect().left)/(W-rw)*(n-1)))),true);
+ plot.onpointerleave=()=>read(n-1,false);
+ plot.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();read(Math.min(n-1,Math.max(0,at+d)),true)}};
+}
 function ma(c,n,type){const o=new Array(c.length).fill(null);
  if(type==='SMA'){let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];if(i>=n-1)o[i]=s/n}}
  else if(type==='EMA'){const k=2/(n+1);let e=c[0];for(let i=0;i<c.length;i++){e=i?c[i]*k+e*(1-k):c[0];if(i>=n-1)o[i]=e}}
@@ -130,7 +161,8 @@ function render(){
   V[t]={dates,close,mf,ms,gaps,f,s,type};
   over+=`<a href="${HOME?page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'未夠數據':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
  const tip='價錢係最新實際收市價（未就股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比係當日升跌，▲ ▼ 係均線交叉狀態。'+(REF?'底行係2026年9月21日（CNBC 報道名單當日）收市價，同埋由嗰日到而家嘅升跌，未計股息。':'')+(HOME?'撳一下就會打開嗰張走勢圖。':'撳一下就會跳去嗰張走勢圖。');
- document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(HOME?'':html);
+ document.getElementById('grid').innerHTML='<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(REF?'<div id="exp"></div>':'')+(HOME?'':html);
+ if(REF)experiment(document.getElementById('exp'));
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));
  if(!HOME)for(const t in V)legend(t,V[t].close.length-1-back(t));
