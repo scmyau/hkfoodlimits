@@ -70,7 +70,7 @@ jobs:
       - name: Open a warning issue
         if: failure()
         run: |
-          { echo "@$GITHUB_REPOSITORY_OWNER the daily update of https://tools.simon-yau.com/stocks/ had a problem."
+          { echo "@$GITHUB_REPOSITORY_OWNER the daily update of https://tools.simon-yau.com/ had a problem."
             echo; echo '```'; cat result.txt 2>/dev/null || echo 'Stopped before any prices were fetched'; echo '```'; echo
             echo "Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo; echo 'Funds that failed keep their last good prices. This issue closes itself after the next good update.'

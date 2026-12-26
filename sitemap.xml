@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tools.simon-yau.com/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tools.simon-yau.com/</loc></url>
+  <url><loc>https://tools.simon-yau.com/prompts/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://tools.simon-yau.com/prompts/portrait.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.simon-yau.com/prompts/figures.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://tools.simon-yau.com/prompts/pets.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tools.simon-yau.com/stocks/</loc></url>
   <url><loc>https://tools.simon-yau.com/stocks/us.html</loc></url>
   <url><loc>https://tools.simon-yau.com/stocks/vintage.html</loc></url>
   <url><loc>https://tools.simon-yau.com/stocks/screen.html</loc></url>

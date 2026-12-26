@@ -75,7 +75,8 @@ function say(c,mf,ms,g,u){
  return '短線平均而家喺長線平均'+(up?'之上':'之下')+'，收市價'+pos+'。'+trend;
 }
 // VIX on the overview. The rule itself is on vix.html.
-const vixBar=({close:v,date})=>`<a class="vixbar" href="vix.html"><span>VIX 恐慌指數 <b>${v.toFixed(2)}</b> ${v>40?'高過40：加注區':v>30?'高過30：買入區':v<=14?'14或以下：賣出區':'未到買入位30'}<br><small>${date} 收市 · 30買入、40加注、14賣出</small></span>${v>30?'<img src="vix-meme.svg" width="640" height="400" alt="「只是技術調整，不用怕」">':''}</a>`;
+const B=document.body.dataset.page==='index'?'stocks/':'';   // the overview is the site's homepage, one folder up
+const vixBar=({close:v,date})=>`<a class="vixbar" href="${B}vix.html"><span>VIX 恐慌指數 <b>${v.toFixed(2)}</b> ${v>40?'高過40：加注區':v>30?'高過30：買入區':v<=14?'14或以下：賣出區':'未到買入位30'}<br><small>${date} 收市 · 30買入、40加注、14賣出</small></span>${v>30?'<img src="${B}vix-meme.svg" width="640" height="400" alt="「只是技術調整，不用怕」">':''}</a>`;
 function ticks(lo,hi,n){const raw=(hi-lo)/n,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(k=>k*m>=raw)*m,o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-6;v+=st)o.push(+v.toFixed(8));return o}
 function logTicks(lo,hi){const o=[];for(let k=Math.floor(Math.log10(lo));10**k<=hi;k++)for(const m of [1,2,5]){const v=m*10**k;if(v>=lo&&v<=hi)o.push(+v.toPrecision(3))}return o.length<3?ticks(lo,hi,5):o}
 const BACK={};                                 // days each chart is scrolled back from the latest
@@ -161,7 +162,7 @@ function render(){
   <tr><td>${s}日${type}</td><td>${num(ms[ms.length-1])}</td></tr><tr><td>歷史百分位（近${Math.round(dates.length/(crypto(t)?365:250))}年）</td><td>${pct}</td></tr>
   <tr><td>今次狀態自</td><td>${few?'–':since}</td></tr><tr><td>數據日期</td><td>${dates[dates.length-1]}</td></tr></table></section>`;
   V[t]={dates,close,mf,ms,gaps,f,s,type};
-  over+=`<a href="${HOME?page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'未夠數據':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
+  over+=`<a href="${HOME?B+page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'未夠數據':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
  const tip='價錢係最新實際收市價（未就股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比係當日升跌，▲ ▼ 係均線交叉狀態。'+(REF?'底行係2026年9月21日（CNBC 報道名單當日）收市價，同埋由嗰日到而家嘅升跌，未計股息。':'')+(HOME?'撳一下就會打開嗰張走勢圖。':'撳一下就會跳去嗰張走勢圖。');
  document.getElementById('grid').innerHTML=(HOME&&D.vix?vixBar(D.vix):'')+'<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(REF?'<div id="exp"></div>':'')+(HOME?'':html);
  if(REF)experiment(document.getElementById('exp'));
@@ -192,7 +193,7 @@ function status(){
   :'最後更新：'+hk(D.updated)+'（香港時間）';
 }
 // Links to a chart from before the pages were split, such as stocks/#c-BTC-USD.
-if(HOME&&location.hash.startsWith('#c-')){const g=ALL.find(g=>g[2].includes(location.hash.slice(3)));if(g)location.replace(g[0]+'.html'+location.hash)}
+if(HOME&&location.hash.startsWith('#c-')){const g=ALL.find(g=>g[2].includes(location.hash.slice(3)));if(g)location.replace(B+g[0]+'.html'+location.hash)}
 try{const o=JSON.parse(sessionStorage.getItem('ma'));if(o){document.getElementById('fast').value=o.f;document.getElementById('slow').value=o.s;document.getElementById('type').value=o.type;range=o.range;log=o.log}}catch(e){}
 const row=document.querySelector('.st-in'),cur=row.querySelector('[aria-current]');row.scrollLeft=cur.offsetLeft-(row.clientWidth-cur.offsetWidth)/2;
 if(D){status();render()}else{const e=document.getElementById('status');e.className='status warn';e.textContent='未能載入價格數據，請稍後再試。'}

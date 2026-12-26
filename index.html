@@ -1,143 +1,45 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
+<script>if(["museum", "movie", "drama", "news", "emperor", "wrongjob", "elder", "animal", "eighties", "y2k", "tarot", "blueprint", "figure", "gacha", "tamagotchi", "sticker", "doodle", "petceo", "pethuman", "petid", "catcity", "animaloffice", "foodworld", "foodluxury"].includes(location.hash.slice(1)))location.replace('prompts/'+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>搞笑 AI 生圖指令：Threads 玩法，ChatGPT、Gemini 直接複製 | 2026</title>
-<meta name="description" content="把自己變成博物館文物、港產片海報主角、八點檔名場面、搞笑新聞和長輩早安圖。繁體中文 AI 生圖 prompt，改幾個字，複製貼上就玩得到。">
+<title>均線交叉狀態 | 美股、港股、黃金、加密貨幣 黃金交叉死亡交叉</title>
+<meta name="description" content="一頁睇晒54隻 ETF、股票同加密貨幣嘅最新價格、當日升跌同均線交叉狀態：美股、港股、各國指數、黃金、原油、比特幣。自選日數，每日更新。">
 <link rel="canonical" href="https://tools.simon-yau.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="搞笑 AI 生圖指令：Threads 玩法，ChatGPT、Gemini 直接複製 | 2026">
-<meta property="og:description" content="把自己變成博物館文物、港產片海報主角、八點檔名場面、搞笑新聞和長輩早安圖。繁體中文 AI 生圖 prompt，改幾個字，複製貼上就玩得到。">
+<meta property="og:title" content="均線交叉狀態 | 美股、港股、黃金、加密貨幣 黃金交叉死亡交叉">
+<meta property="og:description" content="一頁睇晒54隻 ETF、股票同加密貨幣嘅最新價格、當日升跌同均線交叉狀態：美股、港股、各國指數、黃金、原油、比特幣。自選日數，每日更新。">
 <meta property="og:url" content="https://tools.simon-yau.com/">
-<meta property="og:image" content="https://tools.simon-yau.com/assets/og-prompts.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="搞笑 AI 生圖指令">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#3f5f94">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip}
-.band{padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px}
-.top{padding-block:clamp(32px,4vw,52px) 26px}.top p{max-width:46em;color:var(--mute)}
-.panel{background:var(--panel);border-block:1px solid var(--rule);padding-block:18px}
-.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg>span{font-size:15px;margin-right:2px}
-button,input,textarea,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);border:1px solid #c6d1df;border-radius:6px}
-button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}button:hover,.btn:hover{background:var(--tint)}
-button[aria-pressed=true],button.main{background:var(--slate);border-color:var(--slate);color:#fff}button.main:hover{background:var(--slate-deep)}
-input[type=search]{width:100%;font-size:17px;min-height:50px;margin-bottom:14px;-webkit-appearance:none}
-input::placeholder{color:#68778e;opacity:1}
-.list{padding-block:22px clamp(40px,5vw,64px)}
-.count{color:var(--mute);font-size:15px;margin-bottom:14px}
-.card{border:1px solid var(--rule);border-radius:10px;background:#fff;scroll-margin-top:16px}
-.card:target{border-color:var(--slate)}
-[hidden]{display:none!important}
-.about{background:var(--panel);padding-block:clamp(32px,4vw,52px)}.about h2{font-size:24px;margin:0 0 10px}.about p{max-width:46em}.about p+p{margin-top:10px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:6px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:99}
-#toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 32px;margin:0 0 22px;padding-left:1.3em;font-size:15.5px}.how a{color:var(--slate)}
-.rows{display:grid;gap:18px}
-.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
-.card.pic{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr)}
-figure{margin:0;background:var(--panel);border-right:1px solid var(--rule)}figure a{display:block}figure img{display:block;width:100%;height:auto}
-figure.two a+a{margin-top:4px}
-figcaption{padding:8px 14px;font-size:14px;color:var(--mute)}
-.side{padding:22px 24px}.side h2{font-size:22px;line-height:1.3;margin:0 0 6px}
-.need{color:var(--mute);font-size:14.5px;margin-top:6px}
-.fill{display:grid;gap:10px;margin-top:14px}.fill label{font-size:14.5px;font-weight:500}.fill input{display:block;width:100%;margin-top:3px;font-size:16px}
-.side .main{margin-top:18px;width:100%}
-pre{margin:0;background:var(--panel);border-left:1px solid var(--rule);padding:22px 24px;font:inherit;font-size:15.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-mark,[data-ratio]{background:#fdf0c4;color:inherit;border-radius:3px;padding:1px 3px}
-.more{padding-block:clamp(32px,4vw,52px)}.more h2{font-size:24px;margin:0 0 16px}
-.more .wrap>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px}
-.more h3{font-size:17px;margin:0 0 4px}.more ul{list-style:none;margin:0;padding:0}.more a{color:var(--slate);text-decoration:none}.more a:hover{text-decoration:underline}.more li a{display:block;padding:5px 0;font-size:15.5px}
-.list{padding-bottom:0}
-@media(max-width:1000px){.card.pic{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card.pic pre{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
-@media(max-width:760px){.card,.card.pic{grid-template-columns:minmax(0,1fr)}figure{border-right:0;border-bottom:1px solid var(--rule)}figure.two{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}figure.two a+a{margin:0}.two figcaption{grid-column:1/-1}.side{padding:20px 18px}pre{border-left:0;border-top:1px solid var(--rule);padding:18px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stocks/stocks.css">
 <link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tools.simon-yau.com/#site", "url": "https://tools.simon-yau.com/", "name": "AI 生圖指令", "inLanguage": ["zh-Hant", "en"], "publisher": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}}, {"@type": "CollectionPage", "url": "https://tools.simon-yau.com/", "name": "搞笑 AI 生圖指令", "description": "把自己變成博物館文物、港產片海報主角、八點檔名場面、搞笑新聞和長輩早安圖。繁體中文 AI 生圖 prompt，改幾個字，複製貼上就玩得到。", "inLanguage": "zh-Hant", "mainEntity": {"@type": "ItemList", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "我是博物館文物", "url": "https://tools.simon-yau.com/#museum"}, {"@type": "ListItem", "position": 2, "name": "港產片海報主角", "url": "https://tools.simon-yau.com/#movie"}, {"@type": "ListItem", "position": 3, "name": "八點檔名場面", "url": "https://tools.simon-yau.com/#drama"}, {"@type": "ListItem", "position": 4, "name": "突發新聞：我起床了", "url": "https://tools.simon-yau.com/#news"}, {"@type": "ListItem", "position": 5, "name": "古裝版我的日常", "url": "https://tools.simon-yau.com/#emperor"}, {"@type": "ListItem", "position": 6, "name": "選錯職業的我", "url": "https://tools.simon-yau.com/#wrongjob"}, {"@type": "ListItem", "position": 7, "name": "長輩早安圖", "url": "https://tools.simon-yau.com/#elder"}]}, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tools.simon-yau.com/#site", "url": "https://tools.simon-yau.com/", "name": "均線交叉", "inLanguage": ["zh-Hant", "en"], "publisher": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}}, {"@type": "WebApplication", "url": "https://tools.simon-yau.com/", "name": "均線交叉狀態", "description": "一頁睇晒54隻 ETF、股票同加密貨幣嘅最新價格、當日升跌同均線交叉狀態：美股、港股、各國指數、黃金、原油、比特幣。自選日數，每日更新。", "inLanguage": "zh-Hant-HK", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}]}</script>
 </head>
-<body>
-<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="./" aria-current="page">AI 生圖指令</a><a href="stocks/">均線交叉</a></nav></div></header>
-<nav class="st" aria-label="指令分類"><div class="st-in"><a href="./" aria-current="page">搞笑劇場</a><a href="prompts/portrait.html">人像風格</a><a href="prompts/figures.html">公仔及貼圖</a><a href="prompts/pets.html">寵物及食物</a></div></nav>
+<body data-page="index">
+<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="./" aria-current="page">均線交叉</a><a href="prompts/">AI 生圖指令</a></nav></div></header>
+<nav class="st" aria-label="市場"><div class="st-in"><a href="./" aria-current="page">一覽</a><a href="stocks/us.html">美股</a><a href="stocks/vintage.html">大摩15隻</a><a href="stocks/world.html">港股及環球</a><a href="stocks/commodities.html">商品及債券</a><a href="stocks/crypto.html">加密貨幣</a><a href="stocks/screen.html">15倍選股</a><a href="stocks/vix.html">VIX</a></div></nav>
 <main>
-<div class="top band"><div class="wrap"><h1>搞笑 AI 生圖指令</h1><p>把自己放進博物館、港產片和八點檔。繁體中文 prompt，改幾個字就可以複製貼上。</p></div></div>
-<div class="panel band"><div class="wrap">
-<div class="seg" role="group" aria-label="圖片比例"><span>圖片比例</span><button type="button" data-ar="4:5" aria-pressed="true">4:5</button><button type="button" data-ar="1:1" aria-pressed="false">1:1</button><button type="button" data-ar="9:16" aria-pressed="false">9:16</button><button type="button" data-ar="16:9" aria-pressed="false">16:9</button></div>
+<div class="top band"><div class="wrap"><h1>均線交叉狀態</h1><p>短線平均高於長線平均為「黃金交叉」，低於為「死亡交叉」。呢頁一次過睇晒所有市場，揀上面嘅分頁可以睇走勢圖。</p><p id="status" class="status" role="status"></p></div></div>
+<div class="panel band"><div class="wrap controls">
+<div class="seg" role="group" aria-label="均線組合"><button data-p="5,20">5/20</button><button data-p="10,50">10/50</button><button data-p="20,50">20/50</button><button data-p="50,200">50/200</button><button data-p="100,200">100/200</button></div>
+<label>自訂短線 <input id="fast" type="number" min="2" max="1000" value="50"></label>
+<label>長線 <input id="slow" type="number" min="3" max="1500" value="200"></label>
+<select id="type" aria-label="平均類型"><option value="SMA">SMA 簡單平均</option><option value="EMA">EMA 指數平均</option><option value="WMA">WMA 加權平均</option></select>
+<div class="seg" role="group" aria-label="圖表時段" hidden><button data-r="126">半年</button><button data-r="252">1年</button><button data-r="756">3年</button><button data-r="1260">5年</button><button data-r="2500">10年</button></div>
+<label hidden>圖表截至 <select id="until"><option value="">最新</option></select></label>
+<button id="log" aria-pressed="false" title="相同高度代表相同升跌幅，方便比較好長時間嘅走勢" hidden>對數刻度</button>
 </div></div>
-<div class="list band"><div class="wrap"><ol class="how"><li>改好底色字的部分，按「複製指令」。</li><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> 或 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>，上載照片再貼上。</li><li>不滿意就直接叫它改，例如「臉再像我一點」。</li></ol>
-<div class="rows">
-<article class="card pic" id="museum"><figure><a href="prompts/img/museum.webp" target="_blank" rel="noopener"><img src="prompts/img/museum.webp" width="1100" height="1375" alt="我是博物館文物示例圖：千年後的人類參觀「打工仔」雕像。"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>我是博物館文物</h2><p>千年後的人類參觀「打工仔」雕像。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>動作<input value="癱坐在辦公椅上看着電腦" data-i="0" maxlength="120"></label><label>說明牌<input value="打工仔，約二十一世紀，死因：開會" data-i="1" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">把我變成一尊古代雕像，放在未來博物館的玻璃展櫃裡。
-
-雕像的動作是<mark data-v="0">癱坐在辦公椅上看着電腦</mark>，臉部明顯是我，表情疲倦。材質是有裂紋的大理石。幾個未來遊客正圍着拍照。
-
-展櫃前有一塊說明牌，寫着：「<mark data-v="1">打工仔，約二十一世紀，死因：開會</mark>」。文字必須是正確的繁體中文。
-
-博物館射燈，寫實攝影，比例 <span data-ratio>4:5</span>。</pre></article>
-<article class="card pic" id="movie"><figure><a href="prompts/img/movie.webp" target="_blank" rel="noopener"><img src="prompts/img/movie.webp" width="788" height="1400" alt="港產片海報主角示例圖：把生活小事拍成警匪大片。" loading="lazy"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>港產片海報主角</h2><p>把生活小事拍成警匪大片。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>劇情<input value="為了搶最後一個蛋撻，他賭上一切" data-i="0" maxlength="120"></label><label>片名<input value="蛋撻風雲" data-i="1" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">以我為主角，設計一張1990年代香港警匪片風格的手繪電影海報。
-
-劇情是：<mark data-v="0">為了搶最後一個蛋撻，他賭上一切</mark>。我站在正中，眼神堅定，手拿關鍵道具；四周有爆炸火光、霓虹燈街景和幾個震驚的路人。
-
-片名用巨大的毛筆字寫「<mark data-v="1">蛋撻風雲</mark>」，文字必須是正確的繁體中文。片名以外不要出現其他文字，也不要畫任何真實演員。
-
-保留我的五官和髮型。手繪廣告畫質感，顏色濃烈，比例 <span data-ratio>4:5</span>。</pre></article>
-<article class="card pic" id="drama"><figure><a href="prompts/img/drama.webp" target="_blank" rel="noopener"><img src="prompts/img/drama.webp" width="1100" height="619" alt="八點檔名場面示例圖：為了小事哭到肝腸寸斷。" loading="lazy"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>八點檔名場面</h2><p>為了小事哭到肝腸寸斷。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>引發衝突的東西<input value="被吃掉的布丁" data-i="0" maxlength="120"></label><label>字幕<input value="那是我留到最後才要吃的！" data-i="1" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">把我放進一齣台灣鄉土劇的截圖。
-
-我在客廳激動得雙眼含淚，一手按住胸口，一手指着<mark data-v="0">被吃掉的布丁</mark>。背後兩位虛構的家人張大嘴巴，非常震驚。
-
-鏡頭是突然推近的特寫，燈光偏平，畫面像2000年代的電視節目。底部有一行白字黑邊字幕：「<mark data-v="1">那是我留到最後才要吃的！</mark>」文字必須是正確的繁體中文。
-
-保留我的五官和髮型，橫式 16:9。不要出現電視台標誌。</pre></article>
-<article class="card pic" id="news"><figure><a href="prompts/img/news.webp" target="_blank" rel="noopener"><img src="prompts/img/news.webp" width="1100" height="619" alt="突發新聞：我起床了示例圖：把無聊小事變成頭條。明顯虛構，別拿來騙人。" loading="lazy"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>突發新聞：我起床了</h2><p>把無聊小事變成頭條。明顯虛構，別拿來騙人。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>地點<input value="自己的睡房" data-i="0" maxlength="120"></label><label>標題<input value="市民今早成功起床，專家：非常罕見" data-i="1" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">製作一張搞笑的虛構電視新聞畫面。
-
-我是受訪者，對着麥克風一臉認真，背景是<mark data-v="0">自己的睡房</mark>。畫面下方標題寫着：「<mark data-v="1">市民今早成功起床，專家：非常罕見</mark>」。左上角寫「搞笑新聞」。
-
-文字必須是正確的繁體中文。不要使用任何真實電視台的名稱、標誌或主播。
-
-保留我的五官和髮型，寫實新聞攝影風格，橫式 16:9。</pre></article>
-<article class="card pic" id="emperor"><figure><a href="prompts/img/emperor.webp" target="_blank" rel="noopener"><img src="prompts/img/emperor.webp" width="1100" height="1375" alt="古裝版我的日常示例圖：皇上今天也在滑手機。" loading="lazy"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>古裝版我的日常</h2><p>皇上今天也在滑手機。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>現代物品<input value="手機和珍珠奶茶" data-i="0" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">把我畫成一幅中國古代宮廷肖像畫：我身穿龍袍端坐龍椅，神情莊嚴，手上卻拿着<mark data-v="0">手機和珍珠奶茶</mark>。
-
-旁邊兩位侍從假裝沒看見。畫風仿照絹本工筆人物畫，有泛黃的絹布紋理和細緻線條。
-
-保留我的五官、臉型和眼鏡，比例 <span data-ratio>4:5</span>。不要出現文字或印章。</pre></article>
-<article class="card pic" id="wrongjob"><figure><a href="prompts/img/wrongjob.webp" target="_blank" rel="noopener"><img src="prompts/img/wrongjob.webp" width="1100" height="1100" alt="選錯職業的我示例圖：四個平行宇宙裡的你。" loading="lazy"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>選錯職業的我</h2><p>四個平行宇宙裡的你。</p><p class="need">需要：一張自己的清晰照片</p><div class="fill"><label>四個職業<input value="茶餐廳老闆、太空人、廟會乩童、貓咖店長" data-i="0" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">用我上傳的照片，生成一張 2×2 的四格照片，展示我在四個平行宇宙裡的職業：<mark data-v="0">茶餐廳老闆、太空人、廟會乩童、貓咖店長</mark>。
-
-每格的服裝、場景和道具都要配合職業，但四格的表情完全一樣：一臉後悔。
-
-四格都要一眼認得出是同一個我，保留五官和髮型。寫實攝影，格與格之間留白邊，方形 1:1，不要加文字。</pre></article>
-<article class="card pic" id="elder"><figure><a href="prompts/img/elder.webp" target="_blank" rel="noopener"><img src="prompts/img/elder.webp" width="1100" height="1100" alt="長輩早安圖示例圖：蓮花、日出、彩色大字，缺一不可。" loading="lazy"></a><figcaption>AI 生成示例，按圖放大</figcaption></figure><div class="side"><h2>長輩早安圖</h2><p>蓮花、日出、彩色大字，缺一不可。</p><p class="need">不用上載照片</p><div class="fill"><label>背景<input value="日出、蓮花和一隻鴿子" data-i="0" maxlength="120"></label><label>大字<input value="早安" data-i="1" maxlength="120"></label><label>小字<input value="今日不想上班，也要平安喜樂" data-i="2" maxlength="120"></label></div><button type="button" class="main" data-copy>複製指令</button></div><pre tabindex="0" aria-label="指令內容">設計一張經典的長輩早安圖。
-
-背景是<mark data-v="0">日出、蓮花和一隻鴿子</mark>，顏色非常飽和，有光暈和閃光效果。正中有彩色漸層大字「<mark data-v="1">早安</mark>」，下方一行小字：「<mark data-v="2">今日不想上班，也要平安喜樂</mark>」。
-
-文字要有描邊和陰影，必須是正確的繁體中文。故意帶一點過時的美感，方形 1:1。</pre></article>
-</div></div></div>
-<div class="more band"><div class="wrap"><h2>其他指令</h2><div><section><h3><a href="prompts/portrait.html">人像風格</a></h3><ul><li><a href="prompts/portrait.html#animal">我最像哪種動物</a></li><li><a href="prompts/portrait.html#eighties">80年代的我</a></li><li><a href="prompts/portrait.html#y2k">Y2K 魚眼仰拍</a></li><li><a href="prompts/portrait.html#tarot">今日運勢塔羅牌</a></li><li><a href="prompts/portrait.html#blueprint">拆解我的靈魂</a></li></ul></section><section><h3><a href="prompts/figures.html">公仔及貼圖</a></h3><ul><li><a href="prompts/figures.html#figure">我的盒裝公仔</a></li><li><a href="prompts/figures.html#gacha">扭蛋版的我</a></li><li><a href="prompts/figures.html#tamagotchi">我的專屬電子寵物機</a></li><li><a href="prompts/figures.html#sticker">我的表情貼圖</a></li><li><a href="prompts/figures.html#doodle">相片加手繪小人</a></li></ul></section><section><h3><a href="prompts/pets.html">寵物及食物</a></h3><ul><li><a href="prompts/pets.html#petceo">我家毛孩是總裁</a></li><li><a href="prompts/pets.html#pethuman">如果毛孩是人</a></li><li><a href="prompts/pets.html#petid">寵物證件照</a></li><li><a href="prompts/pets.html#catcity">巨貓佔領城市</a></li><li><a href="prompts/pets.html#animaloffice">動物上班族</a></li><li><a href="prompts/pets.html#foodworld">食物微縮世界</a></li><li><a href="prompts/pets.html#foodluxury">平民小吃變名牌廣告</a></li></ul></section></div></div></div>
-<div class="about band"><div class="wrap"><h2>玩之前</h2>
-<p>只用自己的照片，或者先得到對方同意。不要上載證件、小朋友的照片，或者有地址和車牌的照片。</p>
-<p>同一個指令每次的結果都不同。中文字偶爾會出錯，可以叫 AI 只改那幾個字，或者自己在手機補回。</p>
-<p>玩法參考 Threads 上流行的題材，指令由本站自行編寫。成品發佈時最好註明是 AI 生成。</p></div></div>
+<div class="cards band"><div class="wrap" id="grid"></div></div>
+<div class="read band"><div class="wrap"><h2>點樣讀？</h2><p>交叉係落後指標：佢確認趨勢已經行咗一段，唔係預測轉勢。短線日數越細，訊號越快但假訊號越多；50/200 係最常用嘅慢速組合。歷史回測顯示呢類規則主要減少大跌市回撤，唔係提高長期回報。</p></div></div>
 </main>
-<div id="toast" role="status"></div>
-<script>
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
-async function copy(s){try{await navigator.clipboard.writeText(s);toast('已複製')}catch(e){const a=document.createElement('textarea');a.value=s;(document.querySelector('dialog[open]')||document.body).append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'已複製':'複製不到，請長按文字自行複製')}}
-const MOVED={"animal": "prompts/portrait.html", "eighties": "prompts/portrait.html", "y2k": "prompts/portrait.html", "tarot": "prompts/portrait.html", "blueprint": "prompts/portrait.html", "figure": "prompts/figures.html", "gacha": "prompts/figures.html", "tamagotchi": "prompts/figures.html", "sticker": "prompts/figures.html", "doodle": "prompts/figures.html", "petceo": "prompts/pets.html", "pethuman": "prompts/pets.html", "petid": "prompts/pets.html", "catcity": "prompts/pets.html", "animaloffice": "prompts/pets.html", "foodworld": "prompts/pets.html", "foodluxury": "prompts/pets.html"};const go=()=>{const p=MOVED[location.hash.slice(1)];if(p)location.replace(p+location.hash)};go();addEventListener("hashchange",go);
-const setAr=r=>{$$('[data-ar]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ar===r));$$('[data-ratio]').forEach(x=>x.textContent=r)};
-$$('[data-ar]').forEach(b=>b.onclick=()=>{setAr(b.dataset.ar);try{sessionStorage.ar=b.dataset.ar}catch(e){}});
-try{if($(`[data-ar="${sessionStorage.ar}"]`))setAr(sessionStorage.ar)}catch(e){}
-$$('.fill input').forEach(i=>{const d=i.value,m=$(`mark[data-v="${i.dataset.i}"]`,i.closest('.card'));i.oninput=()=>m.textContent=i.value.trim()||d;i.oninput()});
-$('.rows').onclick=e=>{const b=e.target.closest('[data-copy]');if(b)copy($('pre',b.closest('.card')).textContent)};
-</script>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script src="stocks/data.js"></script>
+<script src="stocks/stocks.js"></script>
 </body>
 </html>
