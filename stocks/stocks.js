@@ -29,6 +29,7 @@ function hold(t,budget){
  const p=P[t],k=p.split||1,n=Math.floor(budget/(p.ref*k)+1e-9)*k,cost=n*p.ref,d=p.dates.filter(x=>x>=REF&&x<=END);
  return{t,n,cost,cash:budget-cost,at:day=>{let i=d.length-1;while(i>0&&d[i]>day)i--;return n*p.track[i]},div:day=>n*p.div.reduce((s,[x,a])=>x<=day?s+a:s,0)};
 }
+const PAST=document.getElementById('past');   // earlier lists, written by build.py, shown under the experiment
 function experiment(box){
  const list=GROUPS[0][2];if(![...list,'SPY'].every(t=>P[t]&&P[t].track&&P[t].track.length>1))return;
  const h=list.map(t=>hold(t,EACH)),all=EACH*list.length,spy=hold('SPY',all),days=P.SPY.dates.filter(x=>x>=REF&&x<=END),last=days[days.length-1];
@@ -165,7 +166,7 @@ function render(){
   over+=`<a href="${HOME?B+page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'未夠數據':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
  const tip='價錢係最新實際收市價（未就股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比係當日升跌，▲ ▼ 係均線交叉狀態。'+(REF?'底行係2026年9月21日（CNBC 報道名單當日）收市價，同埋由嗰日到而家嘅升跌，未計股息。':'')+(HOME?'撳一下就會打開嗰張走勢圖。':'撳一下就會跳去嗰張走勢圖。');
  document.getElementById('grid').innerHTML=(HOME&&D.vix?vixBar(D.vix):'')+'<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收市價（未就股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(REF?'<div id="exp"></div>':'')+(HOME?'':html);
- if(REF)experiment(document.getElementById('exp'));
+ if(REF){const x=document.getElementById('exp');if(PAST)x.after(PAST);experiment(x)}
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));
  if(!HOME)for(const t in V)legend(t,V[t].close.length-1-back(t));
