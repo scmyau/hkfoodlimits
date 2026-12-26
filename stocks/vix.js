@@ -23,38 +23,38 @@ function simulate({dates:d,vix:v,spy:s},from=0){
 }
 function status(){
  const e=$('status'),hk=new Date(D.updated).toLocaleString('zh-HK',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}),late=Date.now()-new Date(D.updated)>48*36e5;
- e.className='status'+(late?' warn':'');e.textContent=late?`注意：數據已超過兩日未能更新。最後成功更新：${hk}（香港時間）。以下可能唔係最新狀態。`:`最後更新：${hk}（香港時間）`;
+ e.className='status'+(late?' warn':'');e.textContent=late?`注意：數據已超過兩天未能更新。最後成功更新：${hk}（香港時間）。以下可能不是最新狀態。`:`最後更新：${hk}（香港時間）`;
 }
 function now(){
  const n=D.dates.length-1,demo=+new URLSearchParams(location.search).get('demo')||0,x=demo||D.vix[n],was=D.vix[n-1],r=ALL.rounds[ALL.rounds.length-1],open=r&&(r.out==null||r.out>n);
  let state,cls='n',text;
- if(x>MORE){state='加注區';cls='d';text='VIX 收市高過40。按規則，要買入第二注。'}
- else if(x>BUY){state='買入區';cls='d';text='VIX 收市高過30。按規則，要買入第一注；如果之後升穿40就加注。'}
- else if(x<=SELL){state='賣出區';cls='g';text='VIX 收市跌到14或以下。按規則，持貨就全部賣出；冇貨就等下次升穿30。'}
- else if(open){state='持有中';text=`${D.dates[r.s1]} VIX 收市升穿30，已經買入第一注${r.s2!=null?`，${D.dates[r.s2]} 升穿40加咗注`:''}。而家要等跌到14先賣出，仲差 ${(x-SELL).toFixed(2)} 點${r.s2==null?'；如果升穿40就加注':''}。`}
- else{state='等緊機會';text=`而家冇持貨，要等 VIX 收市升穿30先買，仲差 ${(BUY-x).toFixed(2)} 點。`}
+ if(x>MORE){state='加碼區';cls='d';text='VIX 收盤高於40。按規則，應買入第二批。'}
+ else if(x>BUY){state='買入區';cls='d';text='VIX 收盤高於30。按規則，應買入第一批；如果之後突破40便加碼。'}
+ else if(x<=SELL){state='賣出區';cls='g';text='VIX 收盤跌至14或以下。按規則，如有持倉便全部賣出；沒有持倉則等待下次突破30。'}
+ else if(open){state='持有中';text=`${D.dates[r.s1]} VIX 收盤突破30，已買入第一批${r.s2!=null?`，${D.dates[r.s2]} 突破40後已加碼`:''}。現在要等跌至14才賣出，還差 ${(x-SELL).toFixed(2)} 點${r.s2==null?'；如果突破40便加碼':''}。`}
+ else{state='等待時機';text=`目前沒有持倉，要等 VIX 收盤突破30才買入，還差 ${(BUY-x).toFixed(2)} 點。`}
  const at=v=>Math.min(100,Math.max(0,(v-5)/50*100));
- $('now').innerHTML=`${demo?'<p class="demo">示範畫面：假設 VIX 收市係 '+x.toFixed(2)+'，並非真實數據。<a href="vix.html">返回真實數據</a></p>':''}
- <div class="vnow${x>BUY?' hot':''}"><div><div class="state ${cls}">${state}</div><div class="gap">${x.toFixed(2)}</div><p>${demo?'示範數字':`VIX 收市 · ${D.dates[n]} · 比前一日 ${x>=was?'升':'跌'} ${Math.abs(x-was).toFixed(2)}`}</p><p class="say">${text}</p>
- <div class="scale" role="img" aria-label="VIX ${x.toFixed(2)}，賣出位14，買入位30，加注位40"><i style="left:0;width:${at(14)}%;background:#cfe8da"></i><i style="left:${at(14)}%;width:${at(30)-at(14)}%;background:#e6ebf2"></i><i style="left:${at(30)}%;width:${at(40)-at(30)}%;background:#f6d9c0"></i><i style="left:${at(40)}%;right:0;background:#f0bcbc"></i>${[[14,'賣出'],[30,'買入'],[40,'加注']].map(([v,t])=>`<span style="left:${at(v)}%">${v}<br>${t}</span>`).join('')}<b style="left:${at(x)}%"></b></div></div>
- ${x>BUY?'<figure><img src="vix-meme.svg" width="640" height="400" alt="大時代式場面：股市大跌，人人驚慌，西裝男淡定咁講「只是技術調整，不用怕」"></figure>':''}</div>`;
+ $('now').innerHTML=`${demo?'<p class="demo">示範畫面：假設 VIX 收盤為 '+x.toFixed(2)+'，並非真實數據。<a href="vix.html">返回真實數據</a></p>':''}
+ <div class="vnow${x>BUY?' hot':''}"><div><div class="state ${cls}">${state}</div><div class="gap">${x.toFixed(2)}</div><p>${demo?'示範數字':`VIX 收盤 · ${D.dates[n]} · 較前一日 ${x>=was?'上升':'下跌'} ${Math.abs(x-was).toFixed(2)}`}</p><p class="say">${text}</p>
+ <div class="scale" role="img" aria-label="VIX ${x.toFixed(2)}，賣出水平14，買入水平30，加碼水平40"><i style="left:0;width:${at(14)}%;background:#cfe8da"></i><i style="left:${at(14)}%;width:${at(30)-at(14)}%;background:#e6ebf2"></i><i style="left:${at(30)}%;width:${at(40)-at(30)}%;background:#f6d9c0"></i><i style="left:${at(40)}%;right:0;background:#f0bcbc"></i>${[[14,'賣出'],[30,'買入'],[40,'加碼']].map(([v,t])=>`<span style="left:${at(v)}%">${v}<br>${t}</span>`).join('')}<b style="left:${at(x)}%"></b></div></div>
+ ${x>BUY?'<figure><img src="vix-meme.svg" width="640" height="400" alt="香港電視劇《大時代》式場面：股市大跌，人人驚慌，西裝男子淡定地說「只是技術調整，不用怕」"></figure>':''}</div>`;
 }
 function result(){
  const c=T.curve,s=D.spy.slice(FROM),n=c.length-1,end=D.dates.length-1,yrs=(new Date(D.dates[end])-new Date(D.dates[FROM]))/(365.25*864e5),hold=START*s[n]/s[0],yr=v=>((v/START)**(1/yrs)-1)*100;
  const dd=a=>{let p=0,m=0;for(const x of a){p=Math.max(p,x);m=Math.min(m,x/p-1)}return m*100},done=T.rounds.filter(r=>r.out<=end),win=done.filter(r=>r.ret>0).length;
- $('result').innerHTML=`<h2 class="grp">照做到而家會點？</h2><div class="seg from" role="group" aria-label="由邊年開始計"><span>由邊年開始</span>${YEARS.map(y=>`<button data-y="${y}" aria-pressed="${y===YEAR}">${y}</button>`).join('')}</div><p class="gnote">假設 ${D.dates[FROM]} 有 ${usd(START)}，買賣標普500 ETF（SPY）。每次 VIX 收市升穿30用一半資金買入，升穿40用埋另一半，跌到14全部賣出。訊號收市後先確定，所以用下一個交易日收市價成交。計入股息再投資，未計交易費、稅項同現金利息。</p>
- <div class="sum"><div><small>已完成嘅買賣</small><b>${done.length} 次</b><span>${win} 次賺錢</span></div><div><small>跟 VIX 規則</small><b>${usd(c[n])}</b><span>平均每年 ${pct(yr(c[n]))}，最大跌幅 ${dd(c).toFixed(0)}%</span></div><div><small>一直持有 SPY</small><b>${usd(hold)}</b><span>平均每年 ${pct(yr(hold))}，最大跌幅 ${dd(s).toFixed(0)}%</span></div><div><small>有持貨嘅日子</small><b>${(T.held*100).toFixed(0)}%</b><span>其餘時間揸現金</span></div></div>
- <p class="lead">${win===done.length?'每次完成嘅買賣都賺錢':`${done.length}次之中有${win}次賺錢`}，但總結果${c[n]<hold?`<b>${c[n]<hold/2?'遠遠不及':'仍然不及'}一直持有</b>。`+'原因係等 VIX 升穿30可以等好幾年，期間資金冇參與升市；第一注之後，股市亦可以再跌好多。':'好過一直持有。'}${YEAR>2008?`由${YEAR}年開始計，就冇計入2008年金融海嘯，嗰次跟規則買入嘅貨帳面最多蝕四成半，所以結果會靚啲。`:''}</p>`;
+ $('result').innerHTML=`<h2 class="grp">如果一直跟隨這套規則，結果會如何？</h2><div class="seg from" role="group" aria-label="由哪一年開始計算"><span>起始年份</span>${YEARS.map(y=>`<button data-y="${y}" aria-pressed="${y===YEAR}">${y}</button>`).join('')}</div><p class="gnote">假設 ${D.dates[FROM]} 有 ${usd(START)}，買賣標普500 ETF（SPY）。每次 VIX 收盤突破30便以一半資金買入，突破40再投入另一半，跌至14便全部賣出。訊號在收盤後才確定，因此按下一個交易日的收盤價成交。計入股息再投資，未計交易費用、稅項及現金利息。</p>
+ <div class="sum"><div><small>已完成的買賣</small><b>${done.length} 次</b><span>${win} 次獲利</span></div><div><small>按 VIX 規則</small><b>${usd(c[n])}</b><span>平均每年 ${pct(yr(c[n]))}，最大跌幅 ${dd(c).toFixed(0)}%</span></div><div><small>一直持有 SPY</small><b>${usd(hold)}</b><span>平均每年 ${pct(yr(hold))}，最大跌幅 ${dd(s).toFixed(0)}%</span></div><div><small>持倉時間佔比</small><b>${(T.held*100).toFixed(0)}%</b><span>其餘時間持有現金</span></div></div>
+ <p class="lead">${win===done.length?'每次完成的買賣都獲利':`${done.length}次之中有${win}次獲利`}，但整體結果${c[n]<hold?`<b>${c[n]<hold/2?'遠遠不及':'仍然不及'}一直持有</b>。`+'原因是等待 VIX 突破30可能要好幾年，期間資金沒有參與升市；買入第一批之後，股市也可能再大跌。':'優於一直持有。'}${YEAR>2008?`由${YEAR}年開始計算，便沒有計入2008年金融海嘯；那次按規則買入的持倉，帳面最多虧損四成半，因此結果會較好看。`:''}</p>`;
  const last=end;
- $('rounds').innerHTML=`<h2 class="grp">每次買賣紀錄</h2><p class="gnote">日期係 VIX 收市發出訊號嗰日，回報按下一個交易日收市價計。「最差時」係持貨期間帳面最大虧損。撳日期可以喺圖度睇返嗰次。</p><div class="etab"><table><thead><tr><th>升穿30<br>買入</th><th>升穿40<br>加注</th><th>跌到14<br>賣出</th><th>持有</th><th>最差時</th><th>回報</th></tr></thead><tbody>${T.rounds.map((r,k)=>[r,k]).reverse().map(([r,k])=>{
+ $('rounds').innerHTML=`<h2 class="grp">每次買賣紀錄</h2><p class="gnote">日期為 VIX 收盤發出訊號當日，報酬按下一個交易日的收盤價計算。「最大虧損」是持倉期間的帳面最大虧損。點選日期可在圖表查看該次買賣。</p><div class="etab"><table><thead><tr><th>突破30<br>買入</th><th>突破40<br>加碼</th><th>跌至14<br>賣出</th><th>持有</th><th>最大<br>虧損</th><th>報酬</th></tr></thead><tbody>${T.rounds.map((r,k)=>[r,k]).reverse().map(([r,k])=>{
   const days=r.b1>last?0:Math.round((new Date(D.dates[Math.min(last,r.out??last)])-new Date(D.dates[r.b1]))/864e5);
-  return `<tr><td><button class="lnk" data-k="${k}">${dt(r.s1)}</button></td><td>${r.s2!=null?dt(r.s2):'–'}</td><td>${r.s3!=null?dt(r.s3):'持有中'}</td><td>${days>=730?(days/365.25).toFixed(1)+'年':days+'日'}</td><td>${r.low<-.05?r.low.toFixed(1)+'%':'–'}</td><td class="${r.ret==null?'':tone(r.ret)}">${r.ret==null?'未成交':pct(r.ret)}</td></tr>`}).join('')}</tbody></table></div>`;
+  return `<tr><td><button class="lnk" data-k="${k}">${dt(r.s1)}</button></td><td>${r.s2!=null?dt(r.s2):'–'}</td><td>${r.s3!=null?dt(r.s3):'持有中'}</td><td>${days>=730?(days/365.25).toFixed(1)+'年':days+'天'}</td><td>${r.low<-.05?r.low.toFixed(1)+'%':'–'}</td><td class="${r.ret==null?'':tone(r.ret)}">${r.ret==null?'未成交':pct(r.ret)}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 // Today's figures inside the cards about common uses of VIX.
 function today(){
  const n=D.dates.length-1,x=D.vix[n],a=D.term.VIX9D,b=D.term.VIX3M,year=D.vix.slice(-252),low=year.filter(v=>v<x).length;
- if(a&&b)$('term').innerHTML=`<b>而家：</b>VIX9D ${a.toFixed(2)}、VIX ${x.toFixed(2)}、VIX3M ${b.toFixed(2)}，${a>x?'短期恐慌高過長期。':x<b?'次序正常。':'VIX 高過 VIX3M，次序唔正常。'}`;
- $('cheap').textContent=`最近252個交易日之中，有${low}日 VIX 低過而家嘅 ${x.toFixed(2)}。`;
+ if(a&&b)$('term').innerHTML=`<b>目前：</b>VIX9D ${a.toFixed(2)}、VIX ${x.toFixed(2)}、VIX3M ${b.toFixed(2)}，${a>x?'短期恐慌高於長期。':x<b?'次序正常。':'VIX 高於 VIX3M，次序不正常。'}`;
+ $('cheap').textContent=`最近252個交易日之中，有${low}天的 VIX 低於目前的 ${x.toFixed(2)}。`;
 }
 const dt=i=>`<span class="dt"><span>${D.dates[i].slice(0,2)}</span>${D.dates[i].slice(2)}</span>`;   // phones hide the century
 let win=[0,0];
@@ -77,7 +77,7 @@ function draw(){
  const grid=(long?logTicks(Math.exp(lo),Math.exp(hi)):ticks(lo,hi,3)).map(v=>`<line x1="0" x2="${W-RW}" y1="${S(v)}" y2="${S(v)}" stroke="#e6ebf2"/><text x="${W-RW+6}" y="${S(v)+4}">${v}</text>`).join('');
  box.innerHTML=`<svg width="${W}" height="${Y0+H2+32}" viewBox="0 -8 ${W} ${Y0+H2+32}" aria-hidden="true">${bands}${lines}${more}<path d="${path(D.vix,Y)}" fill="none" stroke="${VC}" stroke-width="1.5" stroke-linejoin="round"/>${grid}<path d="${path(D.spy,S)}" fill="none" stroke="${SC}" stroke-width="1.75" stroke-linejoin="round"/>${most>1?marks.map(m=>m[2]).join(''):marks.map(m=>m[0]).join('')+marks.map(m=>m[1]).join('')}${xt}<g visibility="hidden"><line y1="0" y2="${Y0+H2}" stroke="#56657d" stroke-dasharray="3 3"/></g></svg>`;
  const hair=box.querySelector('g');let at=i1;
- const read=(i,on)=>{at=i;hair.setAttribute('visibility',on?'visible':'hidden');hair.firstChild.setAttribute('x1',X(i));hair.firstChild.setAttribute('x2',X(i));$('vkey').innerHTML=`<span class="day">${D.dates[i]}${i===last?'（最新）':''}</span><span><i style="border-color:${VC}"></i>VIX 收市 <b>${D.vix[i].toFixed(2)}</b></span><span><i style="border-color:${SC}"></i>SPY 調整後收市價 <b>${D.spy[i].toFixed(2)}</b></span><span><i class="hold"></i>持貨期間</span>${[['買入',AMBER],['加注',DOWN],['賣出',UP]].map(([t,c])=>`<span><i class="dot" style="background:${c}"></i>${t}</span>`).join('')}`};
+ const read=(i,on)=>{at=i;hair.setAttribute('visibility',on?'visible':'hidden');hair.firstChild.setAttribute('x1',X(i));hair.firstChild.setAttribute('x2',X(i));$('vkey').innerHTML=`<span class="day">${D.dates[i]}${i===last?'（最新）':''}</span><span><i style="border-color:${VC}"></i>VIX 收盤 <b>${D.vix[i].toFixed(2)}</b></span><span><i style="border-color:${SC}"></i>SPY 調整後收盤價 <b>${D.spy[i].toFixed(2)}</b></span><span><i class="hold"></i>持倉期間</span>${[['買入',AMBER],['加碼',DOWN],['賣出',UP]].map(([t,c])=>`<span><i class="dot" style="background:${c}"></i>${t}</span>`).join('')}`};
  read(i1,false);
  box.onpointermove=box.onpointerdown=e=>read(Math.min(i1,Math.max(i0,Math.round(i0+(e.clientX-box.getBoundingClientRect().left)/(W-RW)*(n-1)))),true);
  box.onpointerleave=()=>read(i1,false);
