@@ -29,7 +29,7 @@ function hold(t,budget){
  const p=P[t],k=p.split||1,n=Math.floor(budget/(p.ref*k)+1e-9)*k,cost=n*p.ref,d=p.dates.filter(x=>x>=REF&&x<=END);
  return{t,n,cost,cash:budget-cost,at:day=>{let i=d.length-1;while(i>0&&d[i]>day)i--;return n*p.track[i]},div:day=>n*p.div.reduce((s,[x,a])=>x<=day?s+a:s,0)};
 }
-const PAST=document.getElementById('past');   // earlier lists, written by build.py, shown under the experiment
+const PAST=[...document.querySelectorAll('#past,#calls')];   // earlier lists, written by build.py, shown under the experiment
 function experiment(box){
  const list=GROUPS[0][2];if(![...list,'SPY'].every(t=>P[t]&&P[t].track&&P[t].track.length>1))return;
  const h=list.map(t=>hold(t,EACH)),all=EACH*list.length,spy=hold('SPY',all),days=P.SPY.dates.filter(x=>x>=REF&&x<=END),last=days[days.length-1];
@@ -166,7 +166,7 @@ function render(){
   over+=`<a href="${HOME?B+page+'.html':''}#c-${t}"><b>${t.split(/[.-]/)[0]}</b><span>${sign(P[t].change)}</span><strong>${money(P[t])}</strong><small>${SHORT[t]}</small><small class="${few?'':golden?'up':'down'}">${few?'數據不足':golden?'▲ 黃金':'▼ 死亡'}</small>${REF&&P[t].ref?`<span class="ref"><small>9月21日 ${refPrice(t)}</small><small class="${since21(t)>=0?'up':'down'}">${sign(since21(t))}</small></span>`:''}</a>`;}html+='</div>'}
  const tip='價格為最新實際收盤價（未按股息調整'+(MINE.includes('ISF.L')?'；ISF 以便士報價':'')+'），百分比為當日漲跌，▲ ▼ 表示均線交叉狀態。綠色代表上漲或黃金交叉，紅色代表下跌或死亡交叉。'+(REF?'最後一行是2026年9月21日（CNBC 報導名單當日）的收盤價，以及由當日至今的漲跌，未計股息。':'')+(HOME?'點選即可開啟該走勢圖。':'點選即可跳至該走勢圖。');
  document.getElementById('grid').innerHTML=(HOME&&D.vix?vixBar(D.vix):'')+'<h2 class="grp" style="margin-top:0">一覽</h2><p class="gnote">'+(PAGE==='crypto'?tip.replace('收盤價（未按股息調整）','價格'):tip)+'</p><nav class="over" aria-label="一覽">'+over+'</nav>'+(REF?'<div id="exp"></div>':'')+(HOME?'':html);
- if(REF){const x=document.getElementById('exp');if(PAST)x.after(PAST);experiment(x)}
+ if(REF){const x=document.getElementById('exp');x.after(...PAST);experiment(x)}
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===days(s)));
  document.getElementById('log').setAttribute('aria-pressed',isLog(s));
  if(!HOME)for(const t in V)legend(t,V[t].close.length-1-back(t));

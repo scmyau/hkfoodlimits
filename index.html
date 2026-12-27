@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>if(["museum", "movie", "drama", "news", "emperor", "wrongjob", "elder", "animal", "eighties", "y2k", "tarot", "blueprint", "figure", "gacha", "tamagotchi", "sticker", "doodle", "petceo", "pethuman", "petid", "catcity", "animaloffice", "foodworld", "foodluxury"].includes(location.hash.slice(1)))location.replace('prompts/'+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>均線交叉狀態 | 美股、港股、台股、黃金、加密貨幣 黃金交叉與死亡交叉</title>
+<title>股票市場一覽 | 美股、港股、台股、黃金、加密貨幣均線交叉</title>
 <meta name="description" content="一頁看完54檔 ETF、股票與加密貨幣的最新價格、當日漲跌及均線交叉狀態：美股、港股、台灣50、各國指數、黃金、原油、比特幣。可自訂天數，每日更新。">
 <link rel="canonical" href="https://tools.simon-yau.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="均線交叉狀態 | 美股、港股、台股、黃金、加密貨幣 黃金交叉與死亡交叉">
+<meta property="og:title" content="股票市場一覽 | 美股、港股、台股、黃金、加密貨幣均線交叉">
 <meta property="og:description" content="一頁看完54檔 ETF、股票與加密貨幣的最新價格、當日漲跌及均線交叉狀態：美股、港股、台灣50、各國指數、黃金、原油、比特幣。可自訂天數，每日更新。">
 <meta property="og:url" content="https://tools.simon-yau.com/">
 <meta name="twitter:card" content="summary">
@@ -19,13 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stocks/stocks.css">
 <link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tools.simon-yau.com/#site", "url": "https://tools.simon-yau.com/", "name": "均線交叉", "inLanguage": ["zh-Hant", "en"], "publisher": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}}, {"@type": "WebApplication", "url": "https://tools.simon-yau.com/", "name": "均線交叉狀態", "description": "一頁看完54檔 ETF、股票與加密貨幣的最新價格、當日漲跌及均線交叉狀態：美股、港股、台灣50、各國指數、黃金、原油、比特幣。可自訂天數，每日更新。", "inLanguage": "zh-Hant", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tools.simon-yau.com/#site", "url": "https://tools.simon-yau.com/", "name": "股票市場一覽", "inLanguage": ["zh-Hant", "en"], "publisher": {"@type": "Person", "@id": "https://tools.simon-yau.com/#simon", "name": "Simon Yau", "url": "https://tools.simon-yau.com/"}}, {"@type": "WebApplication", "url": "https://tools.simon-yau.com/", "name": "股票市場一覽", "description": "一頁看完54檔 ETF、股票與加密貨幣的最新價格、當日漲跌及均線交叉狀態：美股、港股、台灣50、各國指數、黃金、原油、比特幣。可自訂天數，每日更新。", "inLanguage": "zh-Hant", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "isPartOf": {"@id": "https://tools.simon-yau.com/#site"}}]}</script>
 </head>
 <body data-page="index">
-<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="./" aria-current="page">均線交叉</a><a href="prompts/">AI 生圖指令</a></nav></div></header>
+<header class="sh"><div class="sh-in"><nav class="sh-nav" aria-label="主要頁面"><a href="./" aria-current="page">股票</a><a href="prompts/">AI 生圖指令</a></nav></div></header>
 <nav class="st" aria-label="市場"><div class="st-in"><a href="./" aria-current="page">一覽</a><a href="stocks/us.html">美股</a><a href="stocks/vintage.html">大摩15檔</a><a href="stocks/world.html">港股及環球</a><a href="stocks/commodities.html">商品及債券</a><a href="stocks/crypto.html">加密貨幣</a><a href="stocks/screen.html">15倍選股</a><a href="stocks/vix.html">VIX</a></div></nav>
 <main>
-<div class="top band"><div class="wrap"><h1>均線交叉狀態</h1><p>短期均線高於長期均線為「黃金交叉」，低於則為「死亡交叉」。本頁列出所有市場的狀態，選擇上方分頁可查看走勢圖。</p><p id="status" class="status" role="status"></p></div></div>
+<div class="top band"><div class="wrap"><h1>股票市場一覽</h1><p>短期均線高於長期均線為「黃金交叉」，低於則為「死亡交叉」。本頁列出所有市場的狀態，選擇上方分頁可查看走勢圖。</p><p id="status" class="status" role="status"></p></div></div>
 <div class="panel band"><div class="wrap controls">
 <div class="seg" role="group" aria-label="均線組合"><button data-p="5,20">5/20</button><button data-p="10,50">10/50</button><button data-p="20,50">20/50</button><button data-p="50,200">50/200</button><button data-p="100,200">100/200</button></div>
 <label>自訂短期 <input id="fast" type="number" min="2" max="1000" value="50"></label>
