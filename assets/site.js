@@ -1,10 +1,11 @@
 /* Shared header for the food law tools in tools/. To add a tool, add one line
    below, a card on tools/index.html and an entry in sitemap.xml.
-   The homepage, stocks and rotaxane pages carry their own headers. */
+   The homepage, stocks, prompts and rotaxane pages carry their own headers:
+   keep the main menu (股票, AI 生圖指令, 香港法例工具) the same in all of them. */
 (function () {
   var SECTIONS = {
     food: {
-      label: 'Food limits', zh: '食物限量',
+      label: 'Hong Kong law tools', menu: '香港法例工具',
       pages: [
         ['preservatives', 'Preservatives', '防腐劑', 'preservatives.html'],
         ['pesticides', 'Pesticides', '除害劑', 'pesticides.html'],
@@ -26,13 +27,13 @@
   var page = me.dataset.page || '';
 
   var h = '<header class="sh"><div class="sh-in">' +
-    '<nav class="sh-nav" aria-label="Main">';
+    '<nav class="sh-nav" lang="zh-Hant" aria-label="主要頁面">' +
+    '<a href="' + root + '../">股票</a><a href="' + root + '../prompts/">AI 生圖指令</a>';
   Object.keys(SECTIONS).forEach(function (k) {
     var s = SECTIONS[k];
-    h += '<a href="' + root + HOME + '"' + (k === section ? ' aria-current="true"' : '') + '>' + s.label +
-      (s.zh ? ' <span class="sh-zh" lang="zh-Hant">' + s.zh + '</span>' : '') + '</a>';
+    h += '<a href="' + root + HOME + '"' + (k === section ? ' aria-current="true"' : '') + '>' + s.menu + '</a>';
   });
-  h += '<a class="sh-mail" href="mailto:' + EMAIL + '">Contact</a></nav></div></header>';
+  h += '<a class="sh-mail" href="mailto:' + EMAIL + '" lang="en">Contact</a></nav></div></header>';
 
   var pages = SECTIONS[section] ? SECTIONS[section].pages : [];
   if (pages.length) {
